@@ -29,7 +29,7 @@ Each service has its own tone and tint (`O` in `discover.js`), used only inside 
 
 - **Bodoni** (`--serif`, `display.woff`/`italic.woff`) for `h1` and `h2`: weight 400, tight tracking (−0.065em).
 - **DM** (`text.woff`/`bold.woff`) for everything else. Section titles are DM 700 uppercase with wide tracking (`.section-top h2`).
-- **Montserrat 700** (`word.woff`) only for the `LE MEOW` wordmark.
+- The logo is `assets/discover/logo.png` (the Le Meow script with the cat), used in the header, footer and menu. Favicons and app icons are the same logo. Do not use the reference's LE MEOW text wordmark or its cat favicon.
 - Overlines: 14–18 px uppercase, 0.21em tracking (`.overline`).
 
 ## Parts to reuse

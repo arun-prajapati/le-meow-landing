@@ -443,11 +443,11 @@
   const stores = () => `<div class="stores"><a target="_blank" rel="noopener noreferrer" href="${IOS}"><svg viewBox="0 0 24 24" width="28" fill="currentColor" aria-hidden="true"><path d="M16.4.7c.12 1.23-.44 2.47-1.16 3.34-.74.9-1.98 1.53-3.14 1.43-.15-1.16.43-2.42 1.14-3.21C14.01 1.34 15.33.74 16.4.7ZM20.8 17.6c-.42 1.08-.88 2.04-1.56 3.01-1.02 1.47-1.91 2.69-3.43 2.7-1.39.02-1.81-.86-3.61-.85-1.77.01-2.24.86-3.62.86-1.43-.02-2.44-1.38-3.45-2.86C2.24 16.24 1.93 11.23 3.8 8.34 5.12 6.31 7.24 5.5 9.03 5.5c1.45 0 2.38.91 3.55.91 1.14 0 1.84-.91 3.54-.91 1.65 0 3.43.89 4.67 2.46-4.07 2.4-3.42 7.95.01 9.64Z"></path></svg><span><small>Download on the</small>App Store</span></a><a target="_blank" rel="noopener noreferrer" href="${ANDROID}"><svg viewBox="0 0 27 30" width="27" aria-hidden="true"><path d="M1 1.3V29L15 15Z" fill="#58bdff"></path><path d="M1 1.3L18.8 11.2 15 15Z" fill="#62d996"></path><path d="M1 29L18.8 18.8 15 15Z" fill="#f56d74"></path><path d="M18.8 11.2 26 15 18.8 18.8 15 15Z" fill="#ffdb62"></path></svg><span><small>GET IT ON</small>Google Play</span></a></div>`;
 
   function renderApp(el) {
-    el.innerHTML = `<div class="appsheet"><div class="store-icon"><img width="65" height="65" alt="" src="${A}favicon.svg"></div><h2>Get Le Meow</h2><p>Choose your app store to download Le Meow for iPhone or Android.</p>${stores()}</div>`;
+    el.innerHTML = `<div class="appsheet"><div class="store-icon"><img width="72" height="72" alt="" src="/apple-touch-icon.png"></div><h2>Get Le Meow</h2><p>Choose your app store to download Le Meow for iPhone or Android.</p>${stores()}</div>`;
   }
 
   function renderMenu(el) {
-    el.innerHTML = `<div class="mobile-menu"><a class="wordmark" href="/" aria-label="Le Meow home">LE MEOW</a><nav>
+    el.innerHTML = `<div class="mobile-menu"><a class="wordmark" href="/" aria-label="Le Meow home"><img src="/assets/discover/logo.png" alt="Le Meow" width="158" height="132"></a><nav>
       <a href="/#discover">Home</a>
       <button data-go="directory">Services &amp; Partners</button>
       <a href="/#films">Discover</a>
