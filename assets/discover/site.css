@@ -54,7 +54,7 @@
 .blog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px var(--gap); }
 .blog-card { display: block; }
 .blog-thumb { aspect-ratio: 4 / 3; background: #eee9e5; overflow: hidden; }
-.blog-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.blog-thumb img { width: 100%; height: 100%; object-fit: contain; }
 .blog-card-body { padding-top: 14px; }
 .blog-card .blog-date { color: var(--second); text-transform: uppercase; letter-spacing: .16em; font-size: 12px; font-weight: 700; margin-bottom: 8px; }
 .blog-card :is(h2, h3) { font: 700 20px/1.3 DM, sans-serif; letter-spacing: -.015em; text-wrap: balance; }
