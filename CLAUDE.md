@@ -34,3 +34,13 @@ Static site for Le Meow, Singapore (lemeow.meowadvancedintelligence.com). Plain 
   Twitter, JSON-LD, Google tag); don't change them without the client's SEO doc. Each page has exactly one `<h1>`:
   on the homepage it is the hidden descriptive one at the top of `<main>`, and the slide titles are
   `.hero-title` divs (styled in `site.css` to match the reference). Content images get real `alt` text.
+
+## Hosting
+
+- Live: VPS, web root `/home/lemeow.meowadvancedintelligence.com/public_html` (a git clone of this repo on master), behind Cloudflare.
+- nginx serves the site (`/etc/nginx/conf.d/all-sites.conf`, lemeow 443 server block). nginx does not read `.htaccess`:
+  every redirect or error page in `.htaccess` must also be added to that server block (`rewrite … permanent;`,
+  `error_page 404 /404.html;`), then `nginx -t && nginx -s reload`. Keep the two in sync.
+- Deploy: `git pull --ff-only origin master`, then `node scripts/generate-blog-pages.mjs` (it rewrites index.html, blog.html,
+  sitemap.xml and blogs/ on the server; discard those three files before the next pull). Purge Cloudflare after a deploy.
+- The old site is on branch `backup/master-old-design`.
