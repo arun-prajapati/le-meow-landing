@@ -1,13 +1,13 @@
 (() => {
-  // Blog for Le Meow. Same API and key as contact.js.
+  // Blog for Le Meow. Same site API and key as the enquiry form in assets/discover/discover.js.
   const SITE_SLUG = "le-meow-1788966188";
   const API_KEY = "site_9ab595eb4bb5d2266b875ef8f22c1f366b63486baaaa253e";
   const BASE_URL = "https://lemeowapis.meowadvancedintelligence.com";
   const SITE_URL = "https://lemeow.meowadvancedintelligence.com";
   const BRAND = "Le Meow";
   const LOGO_URL = `${SITE_URL}/icon-192.png`;
-  const SPINNER_CLASS = "lm-spinner";
-  const BUTTON_CLASS = "btn btn-gold btn-small";
+  const SPINNER_CLASS = "spinner";
+  const BUTTON_CLASS = "pill";
 
   const listEl = document.getElementById("blogList"); // blog.html
   const postEl = document.getElementById("blogPost"); // blog-post.html
@@ -209,11 +209,11 @@
       ${retry ? `<button type="button" class="${BUTTON_CLASS}" id="blogRetry">Retry</button>` : ""}
     </div>`;
 
-  const loading = (text) => `<div class="legal-loading"><div class="${SPINNER_CLASS}"></div><span>${text}</span></div>`;
+  const loading = (text) => `<div class="page-state" data-state="loading"><span class="${SPINNER_CLASS}" aria-hidden="true"></span>${text}</div>`;
 
   // ---------- blog.html: list of posts ----------
   async function showList() {
-    listEl.innerHTML = loading("Loading articles...");
+    listEl.innerHTML = loading("Loading articles…");
     try {
       const posts = await fetchPosts();
       listEl.innerHTML = posts.length
@@ -244,7 +244,7 @@
     if (!slug) { location.replace("/blog.html"); return; }
     await staticSlugsReady;
     if (staticSlugs.has(slug)) { location.replace(postLink(slug)); return; }
-    postEl.innerHTML = loading("Loading article...");
+    postEl.innerHTML = loading("Loading article…");
     try {
       const posts = await fetchPosts();
       const post = posts.find((p) => p.slug === slug);

@@ -1,24 +1,36 @@
 # Le Meow landing site
 
-Static site for Le Meow, Singapore (lemeow.meowadvancedintelligence.com). Plain HTML and CSS, no build step.
+Static site for Le Meow, Singapore (lemeow.meowadvancedintelligence.com). Plain HTML, CSS and JS, no build step.
 
 ## Read first
 
-- `DESIGN.md` is the design contract: palette, type, shape, layout, banned patterns. Follow it for every UI change.
-- `.claude/skills/` holds the design skills (same set as meow-future-labs). Use `better-colors`, `better-typography`,
-  `better-layout`, `better-ui`, `better-accessibility` and `ui-taste` when building or reviewing UI.
+- `DESIGN.md` is the design contract (Discover design, Dec 2026): files, tokens, type, parts to reuse, rules.
+- `.claude/skills/` holds the design skills (`better-colors`, `better-typography`, `better-layout`, `better-ui`,
+  `better-accessibility`, `ui-taste`). Use them when building or reviewing UI; `DESIGN.md` wins on conflicts.
 
 ## Structure
 
-- `index.html` main landing page (inline CSS). `privacy-policy.html`, `terms-and-conditions.html` and their
-  folder copies (`privacy-policy/index.html`, `terms-and-conditions/index.html`) must stay in sync.
-- `meow-solutions/` the Meow Solutions section: Overview, App, Staff, Admin, Phase 3, Partnerships, Company.
-  Shared styles in `meow-solutions/assets/solutions.css` and `resources.css`; small scripts for the screen
-  gallery, deck viewer and listing preview. All images and docs live in `meow-solutions/assets/`.
+- `index.html` homepage, a copy of the Le Meow Discover reference build. Its markup is static; `assets/discover/discover.js`
+  adds the behaviour and builds every dialog. Service data (titles, topics, films) lives in `discover.js` and the
+  static tiles in `index.html`: change both together.
+- `blog.html`, `blog-post.html` (blog, filled by `blog.js` from the site blog API), `privacy-policy.html`,
+  `terms-and-conditions.html` (text from the admin Pages API via `assets/discover/legal.js`), `404.html`.
+  They share the homepage header, footer, mobile tabs and dialogs.
+- `assets/discover/` all styles, scripts, images, films, thumbnails, icons and fonts. `images/og-image.png` is the share image.
+- `scripts/generate-blog-pages.mjs` writes `blogs/<slug>.html` from `blog-post.html` and fills the
+  `<!-- POSTS:START -->`/`<!-- POSTS:END -->` lists in `index.html` and `blog.html`. Keep those markers and the
+  `#postTitle`, `#postMeta` and empty `#blogPost` elements in `blog-post.html`.
+- Enquiries post to the site contact API (`/api/sites/<slug>/contact-enquiries`).
+- `openapp/` and `.well-known/` are app deep-link files: keep them.
 
 ## Rules
 
-- No gradients, no decorative shadows, no lift or glow on hover. One gold accent.
-- Links inside the site are root-relative (`/#contact`, `/meow-solutions/app/`), never the full domain.
-- "Meow Solutions" sits between "What's New" and "Contact" in every primary nav (desktop, mobile, footer).
+- Do not edit `assets/discover/discover.css`; add styles to `site.css`.
+- Links inside the site are root-relative (`/#services`, `/blog.html`), never the full domain.
+- The footer and menu are the same on every page: All services, Blog, Meow Solutions (opens an enquiry),
+  Privacy policy, Terms & conditions.
 - Before finishing UI work, look at 360, 768 and 1280 px.
+- SEO: every page keeps its `<head>` tags from the SEO fix pack (title, description, canonical, Open Graph,
+  Twitter, JSON-LD, Google tag); don't change them without the client's SEO doc. Each page has exactly one `<h1>`:
+  on the homepage it is the hidden descriptive one at the top of `<main>`, and the slide titles are
+  `.hero-title` divs (styled in `site.css` to match the reference). Content images get real `alt` text.

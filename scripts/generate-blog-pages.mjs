@@ -32,7 +32,7 @@ const CONFIG = {
   BRAND: "Le Meow",
   API_URL:
     "https://lemeowapis.meowadvancedintelligence.com/api/sites/le-meow-1788966188/blogs?nopaginate=1",
-  // The same public site key blog.js and contact.js already send from the browser.
+  // The same public site key blog.js and assets/discover/discover.js already send from the browser.
   API_KEY: "site_9ab595eb4bb5d2266b875ef8f22c1f366b63486baaaa253e",
   LOGO_URL: "https://lemeow.meowadvancedintelligence.com/icon-192.png",
   DEFAULT_OG_IMAGE: "https://lemeow.meowadvancedintelligence.com/images/og-image.png",
