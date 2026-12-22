@@ -447,7 +447,7 @@
   }
 
   function renderMenu(el) {
-    el.innerHTML = `<div class="mobile-menu"><a class="wordmark" href="/" aria-label="Le Meow home"><img src="/assets/discover/logo.png" alt="Le Meow" width="158" height="132"></a><nav>
+    el.innerHTML = `<div class="mobile-menu"><a class="wordmark" href="/" aria-label="Le Meow home">LE MEOW</a><nav>
       <a href="/#discover">Home</a>
       <button data-go="directory">Services &amp; Partners</button>
       <a href="/#films">Discover</a>
