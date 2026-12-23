@@ -65,3 +65,5 @@ Static site for Le Meow, Singapore (lemeow.meowadvancedintelligence.com). Plain 
   sitemap, and strip the tag from the article. The Beauty Edit posts (admin ids 49 to 56) use it.
 - Beauty Edit images (covers, plates, swatches) are stored in the admin (`/storage/images/blogs/...` on the API host),
   not in this repo; `assets/journal/<slug>/` keeps the originals.
+- Cloudflare caches `blog.js` and `assets/journal/journal.css` for hours. `blog.html` and `blog-post.html` load them as
+  `?v=YYYYMMDD`: bump that in both files whenever either file changes, or visitors keep the old copy.
