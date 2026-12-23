@@ -34,14 +34,10 @@
     return m ? m[1] + "T02:00:00Z" : "";
   };
   const stripDateTag = (html) => String(html || "").replace(DATE_TAG, "");
-  // Newest first by the time a post was published in the admin, so a post added later always comes
-  // first. Posts with a j-date tag (the journal batch) sort as one block, placed at the latest admin
-  // publish time among them, and in date-tag order inside the block.
-  const sortNewest = (list, tagged, publishedMs, dateMs) => {
-    const block = Math.max(0, ...list.filter(tagged).map(publishedMs));
-    const key = (p) => (tagged(p) ? block : publishedMs(p));
-    return list.sort((a, b) => key(b) - key(a) || (tagged(b) - tagged(a)) || dateMs(b) - dateMs(a));
-  };
+  // All posts newest first by their shown date (the j-date tag if present, else the admin publish time);
+  // ties go to the later admin publish.
+  const sortNewest = (list, tagged, publishedMs, dateMs) =>
+    list.sort((a, b) => dateMs(b) - dateMs(a) || publishedMs(b) - publishedMs(a));
   const toDate = (value) => {
     let t = String(value ?? "").trim().replace(" ", "T");
     if (t && !/(Z|[+-]\d\d:?\d\d)$/i.test(t)) t += "Z"; // API times without a zone are UTC
@@ -226,7 +222,7 @@
 
   const tile = (p) => `
     <a class="j-tile" data-topic="${esc(p.topic)}" href="${postLink(p.slug)}">
-      <div class="j-frame">${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy" decoding="async" />` : ""}</div>
+      <div class="j-frame">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" decoding="async" />` : ""}</div>
       <div><p class="j-micro">${esc(p.kicker)} <span>· &nbsp;${p.minutes} min read</span></p><h3>${esc(p.title)}</h3></div>
     </a>`;
 

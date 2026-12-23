@@ -218,8 +218,8 @@ function render(template, blog) {
       const pi = isoDate(publishedDate(p)) || "";
       const ex = clip(plainText(p.excerpt || p.description || p.content), 180);
       return CONFIG.LAYOUT === "inline"
-        ? `<a class="post-card" href="/blogs/${p.slug}.html">${pc ? `<div class="post-thumb"><img src="${esc(pc)}" alt="" loading="lazy" /></div>` : ""}<div class="post-body">${pd ? `<p class="post-date">${esc(pd)}</p>` : ""}<h3>${esc(plainText(p.title))}</h3>${ex ? `<p class="post-excerpt">${esc(ex)}</p>` : ""}</div></a>`
-        : `<a class="blog-card" href="/blogs/${p.slug}.html">${pc ? `<div class="blog-thumb"><img src="${esc(pc)}" alt="" loading="lazy" /></div>` : ""}<div class="blog-card-body">${pd ? `<p class="blog-date"><time datetime="${esc(pi)}">${esc(pd)}</time></p>` : ""}<h3>${esc(plainText(p.title))}</h3>${ex ? `<p class="blog-excerpt">${esc(ex)}</p>` : ""}</div></a>`;
+        ? `<a class="post-card" href="/blogs/${p.slug}.html">${pc ? `<div class="post-thumb"><img src="${esc(pc)}" alt="${esc(plainText(p.title))}" loading="lazy" /></div>` : ""}<div class="post-body">${pd ? `<p class="post-date">${esc(pd)}</p>` : ""}<h3>${esc(plainText(p.title))}</h3>${ex ? `<p class="post-excerpt">${esc(ex)}</p>` : ""}</div></a>`
+        : `<a class="blog-card" href="/blogs/${p.slug}.html">${pc ? `<div class="blog-thumb"><img src="${esc(pc)}" alt="${esc(plainText(p.title))}" loading="lazy" /></div>` : ""}<div class="blog-card-body">${pd ? `<p class="blog-date"><time datetime="${esc(pi)}">${esc(pd)}</time></p>` : ""}<h3>${esc(plainText(p.title))}</h3>${ex ? `<p class="blog-excerpt">${esc(ex)}</p>` : ""}</div></a>`;
     })
     .join("");
   let body;
@@ -233,7 +233,7 @@ function render(template, blog) {
     const tileOf = (p) => {
       const [pt = "", pk = pt || CONFIG.BRAND] = tagsOf(p);
       const pc = absUrl(coverOf(p));
-      return `<a class="j-tile" data-topic="${esc(pt)}" href="/blogs/${p.slug}.html"><div class="j-frame">${pc ? `<img src="${esc(pc)}" alt="" loading="lazy" decoding="async" />` : ""}</div><div><p class="j-micro">${esc(pk)} <span>· &nbsp;${minutesOf(p)} min read</span></p><h3>${esc(plainText(p.title))}</h3></div></a>`;
+      return `<a class="j-tile" data-topic="${esc(pt)}" href="/blogs/${p.slug}.html"><div class="j-frame">${pc ? `<img src="${esc(pc)}" alt="${esc(plainText(p.title))}" loading="lazy" decoding="async" />` : ""}</div><div><p class="j-micro">${esc(pk)} <span>· &nbsp;${minutesOf(p)} min read</span></p><h3>${esc(plainText(p.title))}</h3></div></a>`;
     };
     body = `
         <article class="j-content">${sanitize(stripDateTag(blog.content))}</article>
@@ -384,17 +384,13 @@ async function loadPosts() {
   return list;
 }
 
-// Newest first by the time a post was published in the admin, so a post added later always comes
-// first. Posts with a j-date tag (the journal batch) sort as one block, placed at the latest admin
-// publish time among them, and in date-tag order inside the block.
+// All posts newest first by their shown date (the j-date tag if present, else the admin publish time);
+// ties go to the later admin publish.
 const adminMs = (b) => new Date(isoDate(b.pivot?.published_at || b.published_at || b.created_at) || 0).getTime();
-const tagged = (b) => Boolean(dateTag(b.content));
 const posts = (await loadPosts()).filter((b) => b && isPublished(b) && validSlug(b.slug) && plainText(b.title));
 {
-  const block = Math.max(0, ...posts.filter(tagged).map(adminMs));
-  const key = (b) => (tagged(b) ? block : adminMs(b));
   const dateMs = (b) => new Date(isoDate(publishedDate(b)) || 0).getTime();
-  posts.sort((a, b) => key(b) - key(a) || Number(tagged(b)) - Number(tagged(a)) || dateMs(b) - dateMs(a));
+  posts.sort((a, b) => dateMs(b) - dateMs(a) || adminMs(b) - adminMs(a));
 }
 
 if (posts.length === 0) {
