@@ -206,7 +206,7 @@
 
   // A cover that isn't 4:5 is shown whole (contain) inside a thin frame.
   function markFit(scope) {
-    scope.querySelectorAll(".j-frame img").forEach((img) => {
+    scope.querySelectorAll(".j-frame img, .j-leadimg img").forEach((img) => {
       const check = () => {
         if (!img.naturalWidth) return;
         const r = img.naturalWidth / img.naturalHeight;
@@ -332,6 +332,7 @@
       if (post.image) {
         $id("postCover").innerHTML = `<img src="${esc(post.image)}" alt="${esc(post.title)}" width="960" height="1200" fetchpriority="high" />`;
         $id("postCover").hidden = false;
+        markFit($id("postCover").parentElement);
       }
       postEl.innerHTML = `<article class="j-content">${sanitize(post.content)}</article>${readNext(post, posts)}`;
       enhanceArticle(postEl);

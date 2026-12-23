@@ -77,6 +77,9 @@
 .j-byline span { display: block; font-weight: 400; margin-top: 4px; }
 .j-leadimg { margin: 0; }
 .j-leadimg img { width: 100%; height: 100%; object-fit: cover; max-height: clamp(480px, 48vw, 665px); object-position: 50% 40%; display: block; }
+/* A cover that isn't 4:5 (older posts) shows whole instead of being cropped. */
+.j-leadimg.j-fit { display: flex; align-items: center; justify-content: center; padding: clamp(24px, 3vw, 56px); }
+.j-leadimg.j-fit img { height: auto; object-fit: contain; border: 1px solid var(--line); }
 
 /* ---------- Article: body (from the admin) ---------- */
 .j-content { font-size: 17px; line-height: 1.65; }
@@ -201,6 +204,8 @@
   .j-app-links a { font-size: 11px; letter-spacing: .07em; padding: 13px 11px; flex: 1; gap: 7px; }
   .j-lead { display: flex; flex-direction: column-reverse; }
   .j-leadimg img { height: auto; max-height: none; aspect-ratio: 1.13; object-position: 50% 34%; }
+  .j-leadimg.j-fit { padding: 18px 18px 0; }
+  .j-leadimg.j-fit img { aspect-ratio: auto; }
   .j-leadcopy { padding: 24px 5.4% 28px; width: 100%; }
   .j-lead h1 { font-size: clamp(34px, 9.4vw, 47px); text-wrap: pretty; }
   .j-deck { margin: 15px 0 17px; font-size: 17px; line-height: 1.4; }
