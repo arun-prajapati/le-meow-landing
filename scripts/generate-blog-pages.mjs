@@ -386,7 +386,9 @@ async function loadPosts() {
 
 const posts = (await loadPosts())
   .filter((b) => b && isPublished(b) && validSlug(b.slug) && plainText(b.title))
-  .sort((a, b) => new Date(isoDate(publishedDate(b)) || 0) - new Date(isoDate(publishedDate(a)) || 0));
+  // Journal posts (with a j-date tag) come first, then the older posts; newest first within each group.
+  .sort((a, b) => (Number(Boolean(dateTag(b.content))) - Number(Boolean(dateTag(a.content)))) ||
+    new Date(isoDate(publishedDate(b)) || 0) - new Date(isoDate(publishedDate(a)) || 0));
 
 if (posts.length === 0) {
   // Never wipe the pages if the API returned nothing (outage, wrong slug).

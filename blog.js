@@ -197,9 +197,11 @@
           image: assetUrl(p.cover_photo_url || p.featured_image_url || p.cover_photo || p.featured_image),
           date: dateTag(p.content) || (p.pivot && p.pivot.published_at) || p.published_at || p.created_at || "",
           updated: p.updated_at || "",
+          journal: Boolean(dateTag(p.content)),
         };
       })
-      .sort((a, b) => (toDate(b.date)?.getTime() || 0) - (toDate(a.date)?.getTime() || 0));
+      // Journal posts (with a j-date tag) come first, then the older posts; newest first within each group.
+      .sort((a, b) => (b.journal - a.journal) || (toDate(b.date)?.getTime() || 0) - (toDate(a.date)?.getTime() || 0));
   }
 
   // A cover that isn't 4:5 is shown whole (contain) inside a thin frame.
