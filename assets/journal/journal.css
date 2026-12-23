@@ -148,6 +148,8 @@
 
 /* ---------- Article: read next ---------- */
 .j-more { display: block; width: min(90%, 990px); margin: 0 auto; border-top: 1px solid var(--line); padding-top: 40px; }
+/* On an article, the app banner lines up with the 990px article column and sits clear of "Read next". */
+.j-story .j-app { margin-top: clamp(64px, 7vw, 112px); padding-inline: max(5%, (100% - 990px) / 2); }
 .j-more > h2 { margin: 0 0 22px; }
 .j-dual { display: grid; grid-template-columns: 1fr 1fr; gap: 4%; }
 .j-dual .j-tile { display: grid; grid-template-columns: 32% 1fr; gap: 5%; align-items: center; }
