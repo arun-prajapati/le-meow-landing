@@ -59,3 +59,9 @@ Static site for Le Meow, Singapore (lemeow.meowadvancedintelligence.com). Plain 
   `blog.js` and the generator keep only `j-` classes. Saving one of these posts from the admin's rich-text editor can strip
   that layout, so change journal posts through the API (or re-paste the HTML), not the editor.
 - After publishing or editing a post, run `node scripts/generate-blog-pages.mjs` on the server.
+- Post dates: the admin always stamps `published_at` with the moment of publishing and has no back-dating field.
+  To show an editorial date, start the content with `<time class="j-date" datetime="YYYY-MM-DD" hidden>YYYY-MM-DD</time>`.
+  `blog.js` and `scripts/generate-blog-pages.mjs` use that date (10:00 SGT) for display, sorting, JSON-LD and the
+  sitemap, and strip the tag from the article. The Beauty Edit posts (admin ids 49 to 56) use it.
+- Beauty Edit images (covers, plates, swatches) are stored in the admin (`/storage/images/blogs/...` on the API host),
+  not in this repo; `assets/journal/<slug>/` keeps the originals.

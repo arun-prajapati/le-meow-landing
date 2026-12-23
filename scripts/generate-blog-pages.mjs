@@ -114,7 +114,15 @@ function seoTitle(title) {
 }
 
 const isPublished = (b) => !b.status || b.status === "published" || b.pivot?.status === "published";
-const publishedDate = (b) => b.published_at || b.pivot?.published_at || b.created_at;
+// Journal posts carry their editorial date as <time class="j-date" datetime="YYYY-MM-DD"> at the
+// start of the content, because the admin always stamps published_at with "now".
+const DATE_TAG = /<time class="j-date" datetime="(\d{4}-\d{2}-\d{2})"[^>]*>[^<]*<\/time>/;
+const dateTag = (html) => {
+  const m = DATE_TAG.exec(String(html || ""));
+  return m ? m[1] + "T02:00:00Z" : undefined;
+};
+const stripDateTag = (html) => String(html || "").replace(DATE_TAG, "");
+const publishedDate = (b) => dateTag(b.content) || b.published_at || b.pivot?.published_at || b.created_at;
 const coverOf = (b) => b.cover_photo_url || b.cover_photo || b.featured_image || "";
 // API timestamps without a timezone are UTC (Laravel), so the output never depends on the machine running this.
 const isoDate = (v) => {
@@ -228,7 +236,7 @@ function render(template, blog) {
       return `<a class="j-tile" data-topic="${esc(pt)}" href="/blogs/${p.slug}.html"><div class="j-frame">${pc ? `<img src="${esc(pc)}" alt="" loading="lazy" decoding="async" />` : ""}</div><div><p class="j-micro">${esc(pk)} <span>· &nbsp;${minutesOf(p)} min read</span></p><h3>${esc(plainText(p.title))}</h3></div></a>`;
     };
     body = `
-        <article class="j-content">${sanitize(blog.content)}</article>
+        <article class="j-content">${sanitize(stripDateTag(blog.content))}</article>
         ${picks.length ? `<nav class="j-more" aria-labelledby="moreTitle"><h2 id="moreTitle">Read next</h2><div class="j-dual">${picks.map(tileOf).join("")}</div></nav>` : ""}`;
     const fill = (id, inner) => {
       const re = new RegExp(`<([a-z0-9]+)\\b([^>]*\\bid="${id}"[^>]*?)(\\s+hidden)?\\s*>[\\s\\S]*?<\\/\\1>`);
@@ -248,14 +256,14 @@ function render(template, blog) {
           <h1 class="legal-title">${esc(title)}</h1>
           ${date ? `<p class="legal-meta">${esc(date)}</p>` : ""}
           ${cover ? `<div class="post-cover"><img src="${esc(cover)}" alt="${esc(title)}" /></div>` : ""}
-          <div class="legal-card"><div class="legal-content">${sanitize(blog.content)}</div></div>
+          <div class="legal-card"><div class="legal-content">${sanitize(stripDateTag(blog.content))}</div></div>
         </article>
         ${moreCards ? `<section class="more-posts"><h2>More articles</h2><div class="post-grid">${moreCards}</div></section>` : ""}`;
   } else {
     body = `
         <article>
           ${cover ? `<figure class="blog-cover"><img src="${esc(cover)}" alt="${esc(title)}" /></figure>` : ""}
-          <div class="legal-card"><div class="legal-content blog-content">${sanitize(blog.content)}</div></div>
+          <div class="legal-card"><div class="legal-content blog-content">${sanitize(stripDateTag(blog.content))}</div></div>
         </article>
         ${moreCards ? `<section class="blog-more" aria-labelledby="moreTitle"><h2 id="moreTitle">More articles</h2><div class="blog-grid">${moreCards}</div></section>` : ""}`;
     const h1 = /(<h1\b[^>]*\bid="postTitle"[^>]*>)[\s\S]*?(<\/h1>)/;

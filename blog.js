@@ -26,6 +26,14 @@
     if (/^https?:\/\//i.test(path)) return path;
     return `${BASE_URL}/${String(path).replace(/^\/+/, "")}`;
   };
+  // Journal posts carry their editorial date as <time class="j-date" datetime="YYYY-MM-DD">
+  // at the start of the content, because the admin always stamps published_at with "now".
+  const DATE_TAG = /<time class="j-date" datetime="(\d{4}-\d{2}-\d{2})"[^>]*>[^<]*<\/time>/;
+  const dateTag = (html) => {
+    const m = DATE_TAG.exec(String(html || ""));
+    return m ? m[1] + "T02:00:00Z" : "";
+  };
+  const stripDateTag = (html) => String(html || "").replace(DATE_TAG, "");
   const toDate = (value) => {
     let t = String(value ?? "").trim().replace(" ", "T");
     if (t && !/(Z|[+-]\d\d:?\d\d)$/i.test(t)) t += "Z"; // API times without a zone are UTC
@@ -182,12 +190,12 @@
           slug: String(p.slug),
           title: textOf(p.title),
           description: excerpt.slice(0, 155),
-          content: p.content || "",
+          content: stripDateTag(p.content),
           topic: tags[0] || "",
           kicker: tags[1] || tags[0] || "Le Meow",
           minutes: readMinutes(p.content),
           image: assetUrl(p.cover_photo_url || p.featured_image_url || p.cover_photo || p.featured_image),
-          date: (p.pivot && p.pivot.published_at) || p.published_at || p.created_at || "",
+          date: dateTag(p.content) || (p.pivot && p.pivot.published_at) || p.published_at || p.created_at || "",
           updated: p.updated_at || "",
         };
       })
