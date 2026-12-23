@@ -1,13 +1,13 @@
 (() => {
-  // Blog for Le Meow. Same site API and key as the enquiry form in assets/discover/discover.js.
+  // Le Meow blog (journal design): the list on blog.html and one article on blog-post.html.
+  // Posts come from the site blog API (written in the admin under Marketing > Blogs).
+  // Tags: the first tag is the topic (the filter tabs), the second is the small label above the title.
   const SITE_SLUG = "le-meow-1788966188";
   const API_KEY = "site_9ab595eb4bb5d2266b875ef8f22c1f366b63486baaaa253e";
   const BASE_URL = "https://lemeowapis.meowadvancedintelligence.com";
   const SITE_URL = "https://lemeow.meowadvancedintelligence.com";
   const BRAND = "Le Meow";
   const LOGO_URL = `${SITE_URL}/icon-192.png`;
-  const SPINNER_CLASS = "spinner";
-  const BUTTON_CLASS = "pill";
 
   const listEl = document.getElementById("blogList"); // blog.html
   const postEl = document.getElementById("blogPost"); // blog-post.html
@@ -16,31 +16,28 @@
   // ---------- helpers ----------
   const esc = (s) =>
     String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-
   const textOf = (html) => {
     const div = document.createElement("div");
     div.innerHTML = String(html ?? "").replace(/<(script|style)[\s\S]*?<\/\1>/gi, "");
     return (div.textContent || "").replace(/\s+/g, " ").trim();
   };
-
   const assetUrl = (path) => {
     if (!path) return "";
     if (/^https?:\/\//i.test(path)) return path;
     return `${BASE_URL}/${String(path).replace(/^\/+/, "")}`;
   };
-
   const toDate = (value) => {
-    const d = new Date(String(value ?? "").replace(" ", "T"));
+    let t = String(value ?? "").trim().replace(" ", "T");
+    if (t && !/(Z|[+-]\d\d:?\d\d)$/i.test(t)) t += "Z"; // API times without a zone are UTC
+    const d = new Date(t);
     return isNaN(d.getTime()) ? null : d;
   };
   const formatDate = (value) => {
     const d = toDate(value);
-    return d ? d.toLocaleDateString("en-SG", { day: "numeric", month: "long", year: "numeric" }) : "";
+    return d ? d.toLocaleDateString("en-SG", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Singapore" }) : "";
   };
-  const isoDate = (value) => {
-    const d = toDate(value);
-    return d ? d.toISOString() : undefined;
-  };
+  const isoDate = (value) => toDate(value)?.toISOString();
+  const readMinutes = (html) => Math.max(1, Math.round(textOf(html).split(" ").filter(Boolean).length / 200));
 
   // Posts that already have a generated page under /blogs/ (scripts/generate-blog-pages.mjs) link there;
   // a post published after the last run still opens through blog-post.html until the script runs again.
@@ -52,9 +49,7 @@
     })
     .catch(() => {});
   const postLink = (slug) =>
-    staticSlugs.has(slug)
-      ? `/blogs/${encodeURIComponent(slug)}.html`
-      : `/blog-post.html?slug=${encodeURIComponent(slug)}`;
+    staticSlugs.has(slug) ? `/blogs/${encodeURIComponent(slug)}.html` : `/blog-post.html?slug=${encodeURIComponent(slug)}`;
 
   // The API can return [], { data: [] } or { data: { data: [] } }
   const unwrap = (json) => {
@@ -66,10 +61,11 @@
     return [];
   };
 
-  // Article HTML comes from the admin panel: keep only safe tags and links.
-  const ALLOWED = new Set(["P", "BR", "HR", "H2", "H3", "H4", "H5", "H6", "UL", "OL", "LI", "BLOCKQUOTE", "STRONG", "B", "EM", "I", "U", "S", "CODE", "PRE", "A", "IMG", "FIGURE", "FIGCAPTION", "SPAN", "DIV", "TABLE", "THEAD", "TBODY", "TR", "TH", "TD", "SUB", "SUP", "SMALL", "MARK"]);
+  // Article HTML comes from the admin: keep safe tags, links, images and the journal's j- layout classes.
+  const ALLOWED = new Set(["P", "BR", "HR", "H2", "H3", "H4", "H5", "H6", "UL", "OL", "LI", "BLOCKQUOTE", "STRONG", "B", "EM", "I", "U", "S", "CODE", "PRE", "A", "IMG", "FIGURE", "FIGCAPTION", "SPAN", "DIV", "SECTION", "ASIDE", "DETAILS", "SUMMARY", "TABLE", "CAPTION", "THEAD", "TBODY", "TFOOT", "TR", "TH", "TD", "SUB", "SUP", "SMALL", "MARK", "TIME"]);
   const REMOVE = new Set(["SCRIPT", "STYLE", "IFRAME", "OBJECT", "EMBED", "FORM", "INPUT", "BUTTON", "TEXTAREA", "SELECT", "SVG", "MATH", "LINK", "META", "BASE", "NOSCRIPT", "TEMPLATE", "VIDEO", "AUDIO"]);
   const SAFE_URL = /^(https?:|mailto:|tel:|#|\/(?!\/))/i;
+  const LAYOUT_CLASS = /^j-[a-z0-9-]+$/;
 
   function sanitize(html) {
     const doc = new DOMParser().parseFromString(`<div>${html || ""}</div>`, "text/html");
@@ -92,7 +88,10 @@
           const keep =
             (el.tagName === "A" && (name === "href" || name === "target")) ||
             (el.tagName === "IMG" && (name === "src" || name === "alt" || name === "width" || name === "height")) ||
-            ((el.tagName === "TD" || el.tagName === "TH") && (name === "colspan" || name === "rowspan"));
+            ((el.tagName === "TD" || el.tagName === "TH") && (name === "colspan" || name === "rowspan" || name === "scope")) ||
+            (el.tagName === "DETAILS" && name === "open") ||
+            (el.tagName === "TIME" && name === "datetime") ||
+            (name === "class" && attr.value.trim().split(/\s+/).every((c) => LAYOUT_CLASS.test(c)));
           if (!keep) el.removeAttribute(attr.name);
         }
         if (el.tagName === "A") {
@@ -108,6 +107,7 @@
           else { el.remove(); continue; }
           if (!el.hasAttribute("alt")) el.setAttribute("alt", "");
           el.setAttribute("loading", "lazy");
+          el.setAttribute("decoding", "async");
         }
         walk(el);
       }
@@ -145,7 +145,6 @@
       setTag('meta[name="twitter:image"]', "content", post.image);
       document.head.querySelectorAll('meta[property="og:image:width"], meta[property="og:image:height"]').forEach((m) => m.remove());
     }
-
     // BlogPosting structured data (SEO audit: every post needs Article / BlogPosting JSON-LD)
     const data = {
       "@context": "https://schema.org",
@@ -177,95 +176,158 @@
       .filter((p) => p && p.slug && p.title)
       .filter((p) => !p.status || p.status === "published" || (p.pivot && p.pivot.status === "published"))
       .map((p) => {
-        const excerpt = textOf(p.excerpt || p.description || p.content);
+        const excerpt = textOf(p.description || p.excerpt || p.content);
+        const tags = (Array.isArray(p.tags) ? p.tags : String(p.tags || "").split(",")).map((t) => String(t).trim()).filter(Boolean);
         return {
           slug: String(p.slug),
           title: textOf(p.title),
-          excerpt: excerpt.slice(0, 180),
           description: excerpt.slice(0, 155),
           content: p.content || "",
+          topic: tags[0] || "",
+          kicker: tags[1] || tags[0] || "Le Meow",
+          minutes: readMinutes(p.content),
           image: assetUrl(p.cover_photo_url || p.featured_image_url || p.cover_photo || p.featured_image),
-          date: p.published_at || (p.pivot && p.pivot.published_at) || p.created_at || "",
+          date: (p.pivot && p.pivot.published_at) || p.published_at || p.created_at || "",
           updated: p.updated_at || "",
         };
       })
       .sort((a, b) => (toDate(b.date)?.getTime() || 0) - (toDate(a.date)?.getTime() || 0));
   }
 
-  const card = (p, level) => `
-    <a class="blog-card" href="${postLink(p.slug)}">
-      ${p.image ? `<div class="blog-thumb"><img src="${esc(p.image)}" alt="" loading="lazy" /></div>` : ""}
-      <div class="blog-card-body">
-        ${p.date ? `<p class="blog-date"><time datetime="${esc(isoDate(p.date) || "")}">${esc(formatDate(p.date))}</time></p>` : ""}
-        <${level}>${esc(p.title)}</${level}>
-        ${p.excerpt ? `<p class="blog-excerpt">${esc(p.excerpt)}</p>` : ""}
-      </div>
+  // A cover that isn't 4:5 is shown whole (contain) inside a thin frame.
+  function markFit(scope) {
+    scope.querySelectorAll(".j-frame img").forEach((img) => {
+      const check = () => {
+        if (!img.naturalWidth) return;
+        const r = img.naturalWidth / img.naturalHeight;
+        img.parentElement.classList.toggle("j-fit", Math.abs(r - 0.8) > 0.03);
+      };
+      img.complete ? check() : img.addEventListener("load", check, { once: true });
+    });
+  }
+
+  const tile = (p) => `
+    <a class="j-tile" data-topic="${esc(p.topic)}" href="${postLink(p.slug)}">
+      <div class="j-frame">${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy" decoding="async" />` : ""}</div>
+      <div><p class="j-micro">${esc(p.kicker)} <span>· &nbsp;${p.minutes} min read</span></p><h3>${esc(p.title)}</h3></div>
     </a>`;
 
   const message = (title, text, retry) => `
-    <div class="blog-message">
-      <h2>${title}</h2>
+    <div class="j-empty">
+      <p><strong>${title}</strong></p>
       <p>${text}</p>
-      ${retry ? `<button type="button" class="${BUTTON_CLASS}" id="blogRetry">Retry</button>` : ""}
+      ${retry ? `<button type="button" class="pill" id="blogRetry" style="margin-top:16px">Try again</button>` : ""}
     </div>`;
+  const loading = (text) => `<div class="page-state" data-state="loading"><span class="spinner" aria-hidden="true"></span>${text}</div>`;
 
-  const loading = (text) => `<div class="page-state" data-state="loading"><span class="${SPINNER_CLASS}" aria-hidden="true"></span>${text}</div>`;
-
-  // ---------- blog.html: list of posts ----------
+  // ---------- blog.html: grid of stories with topic tabs ----------
   async function showList() {
-    listEl.innerHTML = loading("Loading articles…");
+    const keep = listEl.innerHTML.includes("blog-static-list") ? listEl.innerHTML : "";
+    if (!keep) listEl.innerHTML = loading("Loading stories…");
     try {
       const posts = await fetchPosts();
-      listEl.innerHTML = posts.length
-        ? `<div class="blog-grid">${posts.map((p) => card(p, "h2")).join("")}</div>`
-        : message("No articles yet", "New articles are on the way. Check back soon.");
+      if (!posts.length) {
+        listEl.innerHTML = message("No stories yet", "New stories are on the way. Check back soon.");
+        return;
+      }
+      listEl.innerHTML = `<div class="j-grid">${posts.map(tile).join("")}</div>`;
+      markFit(listEl);
+      const topics = [...new Set(posts.map((p) => p.topic).filter(Boolean))];
+      const tabs = document.getElementById("blogTabs");
+      if (tabs && topics.length > 1) {
+        tabs.innerHTML = ["All", ...topics]
+          .map((t, i) => `<button type="button" data-topic="${esc(t)}" aria-pressed="${i === 0}">${esc(t)}</button>`)
+          .join("");
+        tabs.hidden = false;
+        tabs.addEventListener("click", (e) => {
+          const b = e.target.closest("button[data-topic]");
+          if (!b) return;
+          tabs.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+          const t = b.dataset.topic;
+          listEl.querySelectorAll(".j-tile").forEach((el) => (el.hidden = t !== "All" && el.dataset.topic !== t));
+        });
+      }
     } catch (err) {
       console.error("Error loading blog:", err);
-      listEl.innerHTML = message("Unable to load articles", "Please try again in a moment.", true);
+      if (keep) return; // the generated list is still there
+      listEl.innerHTML = message("We couldn’t load the stories", "Please try again in a moment.", true);
       document.getElementById("blogRetry")?.addEventListener("click", showList);
     }
   }
 
-  // ---------- blog-post.html?slug=...: one post ----------
-  const titleEl = document.getElementById("postTitle");
-  const dateEl = document.getElementById("postMeta");
+  // ---------- blog-post.html?slug=... and generated /blogs/ pages ----------
+  const $id = (id) => document.getElementById(id);
+
+  // The salon request quote gets a "Copy request" button (as in the client's journal).
+  function enhanceArticle(scope) {
+    scope.querySelectorAll(".j-brief blockquote").forEach((quote) => {
+      if (quote.nextElementSibling?.classList.contains("j-copy")) return;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "j-copy";
+      b.innerHTML = '<span aria-live="polite">Copy request</span>';
+      quote.after(b);
+      b.addEventListener("click", async () => {
+        const label = b.querySelector("span");
+        const text = quote.innerText.replace(/^[“"]|[”"]$/g, "");
+        try {
+          await navigator.clipboard.writeText(text);
+          label.textContent = "Copied";
+        } catch {
+          const s = getSelection(), r = document.createRange();
+          r.selectNodeContents(quote); s.removeAllRanges(); s.addRange(r);
+          label.textContent = "Text selected · copy it";
+        }
+        setTimeout(() => (label.textContent = "Copy request"), 2600);
+      });
+    });
+    markFit(scope);
+  }
 
   function notFound() {
     document.title = `Article not found | ${BRAND}`;
     setTag('meta[name="robots"]', "content", "noindex");
-    if (titleEl) titleEl.textContent = "Article not found";
-    postEl.innerHTML = message("This article isn’t available", 'It may have been moved or removed. <a href="/blog.html">See all articles</a>.');
+    $id("postTitle").textContent = "Article not found";
+    postEl.innerHTML = `<div class="j-content">${message("This article isn’t available", 'It may have been moved or removed. <a href="/blog.html">See all articles</a>.')}</div>`;
   }
 
+  // Two more stories: same topic first, then the newest others.
+  const readNext = (post, posts) => {
+    const others = posts.filter((p) => p.slug !== post.slug);
+    const picks = [...others.filter((p) => post.topic && p.topic === post.topic), ...others.filter((p) => !post.topic || p.topic !== post.topic)].slice(0, 2);
+    return picks.length
+      ? `<nav class="j-more" aria-labelledby="moreTitle"><h2 id="moreTitle">Read next</h2><div class="j-dual">${picks.map(tile).join("")}</div></nav>`
+      : "";
+  };
+
   async function showPost() {
-    // Generated pages already contain the article.
-    if (postEl.dataset.prerendered) return;
+    // Generated pages already contain the article; just add the copy buttons.
+    if (postEl.dataset.prerendered) { enhanceArticle(document); return; }
     const slug = new URLSearchParams(location.search).get("slug");
     if (!slug) { location.replace("/blog.html"); return; }
     await staticSlugsReady;
     if (staticSlugs.has(slug)) { location.replace(postLink(slug)); return; }
-    postEl.innerHTML = loading("Loading article…");
+    postEl.innerHTML = `<div class="j-content">${loading("Loading article…")}</div>`;
     try {
       const posts = await fetchPosts();
       const post = posts.find((p) => p.slug === slug);
       if (!post) { notFound(); return; }
-      const url = `${SITE_URL}${postLink(post.slug)}`;
-      setPostMeta(post, url);
-      if (titleEl) titleEl.textContent = post.title;
-      if (dateEl && post.date) {
-        dateEl.innerHTML = `<time datetime="${esc(isoDate(post.date) || "")}">${esc(formatDate(post.date))}</time>`;
-        dateEl.hidden = false;
+      setPostMeta(post, `${SITE_URL}${postLink(post.slug)}`);
+      $id("postMain").dataset.topic = post.topic;
+      $id("postKicker").textContent = post.topic ? `${post.kicker}\u00a0 / \u00a0Singapore` : "Le Meow Journal";
+      $id("postTitle").textContent = post.title;
+      if (post.description) { $id("postDeck").textContent = post.description; $id("postDeck").hidden = false; }
+      $id("postMeta").innerHTML = `Le Meow Journal <span>${post.date ? `<time datetime="${esc(isoDate(post.date) || "")}">${esc(formatDate(post.date))}</time> &nbsp;·&nbsp; ` : ""}${post.minutes} min read</span>`;
+      $id("postMeta").hidden = false;
+      if (post.image) {
+        $id("postCover").innerHTML = `<img src="${esc(post.image)}" alt="${esc(post.title)}" width="960" height="1200" fetchpriority="high" />`;
+        $id("postCover").hidden = false;
       }
-      const more = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
-      postEl.innerHTML = `
-        <article>
-          ${post.image ? `<figure class="blog-cover"><img src="${esc(post.image)}" alt="${esc(post.title)}" /></figure>` : ""}
-          <div class="legal-card"><div class="legal-content blog-content">${sanitize(post.content)}</div></div>
-        </article>
-        ${more.length ? `<section class="blog-more" aria-labelledby="moreTitle"><h2 id="moreTitle">More articles</h2><div class="blog-grid">${more.map((p) => card(p, "h3")).join("")}</div></section>` : ""}`;
+      postEl.innerHTML = `<article class="j-content">${sanitize(post.content)}</article>${readNext(post, posts)}`;
+      enhanceArticle(postEl);
     } catch (err) {
       console.error("Error loading article:", err);
-      postEl.innerHTML = message("Unable to load this article", "Please try again in a moment.", true);
+      postEl.innerHTML = `<div class="j-content">${message("We couldn’t load this article", "Please try again in a moment.", true)}</div>`;
       document.getElementById("blogRetry")?.addEventListener("click", showPost);
     }
   }

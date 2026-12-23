@@ -15,6 +15,7 @@
     <link rel="preload" as="font" type="font/woff" href="/assets/discover/fonts/word.woff" crossorigin />
     <link rel="stylesheet" href="/assets/discover/discover.css" />
     <link rel="stylesheet" href="/assets/discover/site.css" />
+    <link rel="stylesheet" href="/assets/journal/journal.css" />
     <meta
       name="description"
       content="Guides and news from Le Meow, Singapore&#x27;s beauty and lifestyle booking app, on booking, rewards and the wallet."
@@ -54,7 +55,7 @@
       }
     </script>
   </head>
-  <body class="subpage">
+  <body class="subpage journal">
     <header>
       <div class="masthead wrap">
         <div>
@@ -69,18 +70,26 @@
       </div>
     </header>
     <main>
-      <section class="page-head wrap">
-        
-        <p class="overline">Blog</p>
-        <h1>Le Meow Blog</h1>
-        <p class="page-intro">Guides, news and ideas from Le Meow: what to discover in Singapore, how to book it, and how to earn rewards along the way.</p>
+      <section class="j-cover wrap">
+        <img src="/assets/journal/beauty-edit/issue-cover.webp" alt="A vivid red lip, gold lids and loose waves against a warm neutral backdrop." width="960" height="1200" fetchpriority="high" />
+        <div class="j-covercopy">
+          <p class="j-eyebrow">Le Meow Journal</p>
+          <h1>Le Meow <em>Blog</em></h1>
+          <p>Guides, news and ideas from Le Meow: what to discover in Singapore, how to book it, and how to earn rewards along the way.</p>
+          <a href="#stories" class="j-action">Explore the stories</a>
+        </div>
       </section>
-      <div class="page-body wrap">
+      <section class="j-toc wrap" id="stories" aria-labelledby="storiesTitle">
+        <div class="j-tocbar"><h2 id="storiesTitle">Latest stories</h2><div class="j-tabs" id="blogTabs" role="group" aria-label="Filter stories by topic" hidden></div></div>
         <div id="blogList" aria-live="polite">
 <!-- POSTS:START -->
 <!-- POSTS:END -->
         </div>
-      </div>
+      </section>
+      <aside class="j-app" aria-label="Get the Le Meow app">
+        <div><p class="j-eyebrow">The Le Meow app</p><h2>Found your look?</h2><p>Choose your service, check available times and book in Le Meow.</p></div>
+        <div class="j-app-links"><a href="https://apps.apple.com/sg/app/le-meow/id6763483119" target="_blank" rel="noopener noreferrer">App Store</a><a href="https://play.google.com/store/apps/details?id=com.meow.lemeow" target="_blank" rel="noopener noreferrer">Google Play</a></div>
+      </aside>
     </main>
     <footer>
       <div class="wrap">

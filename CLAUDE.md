@@ -46,3 +46,16 @@ Static site for Le Meow, Singapore (lemeow.meowadvancedintelligence.com). Plain 
 - nginx returns 404 for repo/tooling files (`.claude/`, `.agents/`, `.vscode/`, `scripts/`, `*.md`, `skills-lock.json`).
   Add any new non-website file or folder to those rules.
 - The old site is on branch `backup/master-old-design`.
+
+## Blog (Le Meow Journal design, Dec 2026)
+
+- `blog.html` (stories grid with topic tabs) and `blog-post.html` / generated `blogs/*.html` (article) follow the client's
+  "Le Meow Journal" layout. Styles: `assets/journal/journal.css` (classes start with `j-`). Article images: `assets/journal/<slug>/`.
+- Posts are written in the admin (Marketing > Blogs) for the le-meow site. Tags drive the design: the first tag is the topic
+  (Nails, Hair, Makeup, Eyes: the filter tabs and the lead colour), the second is the small label above the title.
+  The description is the deck under the title; the cover photo is the lead image (4:5 works best).
+- Journal articles keep their layout through `j-` classes in the content HTML (`j-intro`, `j-swatches`, `j-parts` > `j-part`
+  (`j-plates`/`j-duo` + `j-text` with `j-no`), `j-rates`, `j-pairing`, `j-brief`, `j-faq`, `j-salon`, `j-source`).
+  `blog.js` and the generator keep only `j-` classes. Saving one of these posts from the admin's rich-text editor can strip
+  that layout, so change journal posts through the API (or re-paste the HTML), not the editor.
+- After publishing or editing a post, run `node scripts/generate-blog-pages.mjs` on the server.

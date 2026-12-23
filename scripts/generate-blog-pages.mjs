@@ -38,7 +38,9 @@ const CONFIG = {
   DEFAULT_OG_IMAGE: "https://lemeow.meowadvancedintelligence.com/images/og-image.png",
   // "title": blog-post.html has <h1 id="postTitle"> and <p id="postMeta"> above #blogPost.
   // "inline": the <h1> goes inside #blogPost (Meow Devs).
-  LAYOUT: "title",
+  // "journal": the Le Meow Journal design: the lead (kicker, title, deck, byline, cover) is filled in
+  //            blog-post.html and #blogPost gets the article plus "Read next" (see assets/journal/journal.css).
+  LAYOUT: "journal",
 };
 // -------------------------------------------------------------------------------
 
@@ -213,7 +215,33 @@ function render(template, blog) {
     })
     .join("");
   let body;
-  if (CONFIG.LAYOUT === "inline") {
+  if (CONFIG.LAYOUT === "journal") {
+    // Tags: the first is the topic (filter tabs, lead colour), the second the small label above the title.
+    const tagsOf = (b) => (Array.isArray(b.tags) ? b.tags : String(b.tags || "").split(",")).map((t) => String(t).trim()).filter(Boolean);
+    const minutesOf = (b) => Math.max(1, Math.round(plainText(b.content).split(" ").filter(Boolean).length / 200));
+    const [topic = "", kicker = topic] = tagsOf(blog);
+    const others = blog.__others || [];
+    const picks = [...others.filter((p) => topic && tagsOf(p)[0] === topic), ...others.filter((p) => !topic || tagsOf(p)[0] !== topic)].slice(0, 2);
+    const tileOf = (p) => {
+      const [pt = "", pk = pt || CONFIG.BRAND] = tagsOf(p);
+      const pc = absUrl(coverOf(p));
+      return `<a class="j-tile" data-topic="${esc(pt)}" href="/blogs/${p.slug}.html"><div class="j-frame">${pc ? `<img src="${esc(pc)}" alt="" loading="lazy" decoding="async" />` : ""}</div><div><p class="j-micro">${esc(pk)} <span>· &nbsp;${minutesOf(p)} min read</span></p><h3>${esc(plainText(p.title))}</h3></div></a>`;
+    };
+    body = `
+        <article class="j-content">${sanitize(blog.content)}</article>
+        ${picks.length ? `<nav class="j-more" aria-labelledby="moreTitle"><h2 id="moreTitle">Read next</h2><div class="j-dual">${picks.map(tileOf).join("")}</div></nav>` : ""}`;
+    const fill = (id, inner) => {
+      const re = new RegExp(`<([a-z0-9]+)\\b([^>]*\\bid="${id}"[^>]*?)(\\s+hidden)?\\s*>[\\s\\S]*?<\\/\\1>`);
+      if (!re.test(html)) throw new Error(`blog-post.html has no #${id}`);
+      html = html.replace(re, (_, tag, attrs) => `<${tag}${attrs}>${inner}</${tag}>`);
+    };
+    fill("postTitle", esc(title));
+    fill("postKicker", topic ? `${esc(kicker)}&nbsp; / &nbsp;Singapore` : "Le Meow Journal");
+    if (summary) fill("postDeck", esc(plainText(blog.description || blog.excerpt || "") || summary));
+    fill("postMeta", `Le Meow Journal <span>${date ? `<time datetime="${esc(iso)}">${esc(date)}</time> &nbsp;·&nbsp; ` : ""}${minutesOf(blog)} min read</span>`);
+    if (cover) fill("postCover", `<img src="${esc(cover)}" alt="${esc(title)}" width="960" height="1200" fetchpriority="high" />`);
+    html = html.replace(/<main\b([^>]*\bid="postMain")/, (_, a) => `<main data-topic="${esc(topic)}"${a}`);
+  } else if (CONFIG.LAYOUT === "inline") {
     body = `
         <article>
           <p class="crumbs"><a href="/">Home</a> / <a href="/blog.html">Blog</a></p>
