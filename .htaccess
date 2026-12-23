@@ -14,6 +14,11 @@ ErrorDocument 404 /404.html
 
     # /blog and /blog/ -> the real blog page
     RewriteRule ^blog/?$ /blog.html [R=301,L]
+
+    # Old article URLs (/blog-post.html?slug=...) -> the generated page, only when that page exists (same rule as nginx)
+    RewriteCond %{QUERY_STRING} (?:^|&)slug=([a-z0-9-]+)(?:&|$)
+    RewriteCond %{DOCUMENT_ROOT}/blogs/%1.html -f
+    RewriteRule ^blog-post\.html$ /blogs/%1.html? [R=301,L]
 </IfModule>
 
 # Set correct Content-Type for deep-link files
