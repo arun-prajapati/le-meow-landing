@@ -34,6 +34,14 @@
     return m ? m[1] + "T02:00:00Z" : "";
   };
   const stripDateTag = (html) => String(html || "").replace(DATE_TAG, "");
+  // Newest first by the time a post was published in the admin, so a post added later always comes
+  // first. Posts with a j-date tag (the journal batch) sort as one block, placed at the latest admin
+  // publish time among them, and in date-tag order inside the block.
+  const sortNewest = (list, tagged, publishedMs, dateMs) => {
+    const block = Math.max(0, ...list.filter(tagged).map(publishedMs));
+    const key = (p) => (tagged(p) ? block : publishedMs(p));
+    return list.sort((a, b) => key(b) - key(a) || (tagged(b) - tagged(a)) || dateMs(b) - dateMs(a));
+  };
   const toDate = (value) => {
     let t = String(value ?? "").trim().replace(" ", "T");
     if (t && !/(Z|[+-]\d\d:?\d\d)$/i.test(t)) t += "Z"; // API times without a zone are UTC
@@ -180,7 +188,7 @@
     });
     const json = await res.json().catch(() => ({}));
     if (!res.ok || json.success === false) throw new Error(json.message || `HTTP ${res.status}`);
-    return unwrap(json)
+    const list = unwrap(json)
       .filter((p) => p && p.slug && p.title)
       .filter((p) => !p.status || p.status === "published" || (p.pivot && p.pivot.status === "published"))
       .map((p) => {
@@ -198,10 +206,10 @@
           date: dateTag(p.content) || (p.pivot && p.pivot.published_at) || p.published_at || p.created_at || "",
           updated: p.updated_at || "",
           journal: Boolean(dateTag(p.content)),
+          published: (p.pivot && p.pivot.published_at) || p.published_at || p.created_at || "",
         };
-      })
-      // Journal posts (with a j-date tag) come first, then the older posts; newest first within each group.
-      .sort((a, b) => (b.journal - a.journal) || (toDate(b.date)?.getTime() || 0) - (toDate(a.date)?.getTime() || 0));
+      });
+    return sortNewest(list, (p) => p.journal, (p) => toDate(p.published)?.getTime() || 0, (p) => toDate(p.date)?.getTime() || 0);
   }
 
   // A cover that isn't 4:5 is shown whole (contain) inside a thin frame.

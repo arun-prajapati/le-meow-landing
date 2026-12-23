@@ -384,11 +384,18 @@ async function loadPosts() {
   return list;
 }
 
-const posts = (await loadPosts())
-  .filter((b) => b && isPublished(b) && validSlug(b.slug) && plainText(b.title))
-  // Journal posts (with a j-date tag) come first, then the older posts; newest first within each group.
-  .sort((a, b) => (Number(Boolean(dateTag(b.content))) - Number(Boolean(dateTag(a.content)))) ||
-    new Date(isoDate(publishedDate(b)) || 0) - new Date(isoDate(publishedDate(a)) || 0));
+// Newest first by the time a post was published in the admin, so a post added later always comes
+// first. Posts with a j-date tag (the journal batch) sort as one block, placed at the latest admin
+// publish time among them, and in date-tag order inside the block.
+const adminMs = (b) => new Date(isoDate(b.pivot?.published_at || b.published_at || b.created_at) || 0).getTime();
+const tagged = (b) => Boolean(dateTag(b.content));
+const posts = (await loadPosts()).filter((b) => b && isPublished(b) && validSlug(b.slug) && plainText(b.title));
+{
+  const block = Math.max(0, ...posts.filter(tagged).map(adminMs));
+  const key = (b) => (tagged(b) ? block : adminMs(b));
+  const dateMs = (b) => new Date(isoDate(publishedDate(b)) || 0).getTime();
+  posts.sort((a, b) => key(b) - key(a) || Number(tagged(b)) - Number(tagged(a)) || dateMs(b) - dateMs(a));
+}
 
 if (posts.length === 0) {
   // Never wipe the pages if the API returned nothing (outage, wrong slug).
