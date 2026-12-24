@@ -75,6 +75,8 @@
 #blogList .blog-static-list time { color: var(--second); font-size: 14px; }
 
 footer a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+footer .sister-sites { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 10px 22px; margin-top: 24px; font-size: 14px; color: #c6c3c3; }
+footer .sister-sites span { font-weight: 700; color: #fff; }
 
 @media (max-width: 960px) { .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) {

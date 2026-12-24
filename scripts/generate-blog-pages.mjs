@@ -47,6 +47,10 @@ const CONFIG = {
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const MAX_TITLE = 60;
 const MAX_DESC = 155;
+const SHORT_DESC_ENDINGS = {
+  "six-cny-nail-designs-for-short-nails-in-2027-1798007560": "Six Chinese New Year 2027 ideas.",
+  "three-office-to-dinner-makeup-looks-for-date-night-1798007704": "Three office-to-dinner looks.",
+};
 const HOME_LIST_LIMIT = 3;
 const LIST_LIMIT = 50;
 const OUT_DIR = path.join(ROOT, "blogs");
@@ -148,7 +152,9 @@ function setMeta(html, attr, key, value) {
 
 function render(template, blog) {
   const title = plainText(blog.title);
-  const summary = clip(plainText(blog.excerpt || blog.description || blog.content), MAX_DESC);
+  const excerpt = plainText(blog.excerpt || blog.description || blog.content);
+  // SEO audit 24 Dec: two excerpts are too short for a meta description.
+  const summary = clip([excerpt, SHORT_DESC_ENDINGS[blog.slug]].filter(Boolean).join(" "), MAX_DESC);
   const url = `${CONFIG.SITE_URL}/blogs/${blog.slug}.html`;
   const pageTitle = seoTitle(title);
   const cover = absUrl(coverOf(blog));

@@ -28,7 +28,7 @@ Static site for Le Meow, Singapore (lemeow.meowadvancedintelligence.com). Plain 
 - Do not edit `assets/discover/discover.css`; add styles to `site.css`.
 - Links inside the site are root-relative (`/#services`, `/blog.html`), never the full domain.
 - The footer and menu are the same on every page: All services, Blog, Meow Solutions (opens an enquiry),
-  Privacy policy, Terms & conditions.
+  Privacy policy, Terms & conditions, then the "Our brands" links to the sister sites (SEO audit 24 Dec).
 - Before finishing UI work, look at 360, 768 and 1280 px.
 - SEO: every page keeps its `<head>` tags from the SEO fix pack (title, description, canonical, Open Graph,
   Twitter, JSON-LD, Google tag); don't change them without the client's SEO doc. Each page has exactly one `<h1>`:
