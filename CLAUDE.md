@@ -106,13 +106,14 @@ Static site for Le Meow, Singapore (lemeow.meowadvancedintelligence.com). Plain 
   `autocomplete="off"` and `tabindex="-1"`) and sends it next to `data`: `{ "data": {...}, "hp_website": "" }`.
   The API ignores enquiries where it is filled. Here it is in `renderEnquiry` in `assets/discover/discover.js`.
 
-## 360° tour (Meow Renovations "Walnut & Stone", Dec 2026)
+## 360° tour (Meow Renovations "Block 74A · Day & Night", Dec 2026)
 
-- `tours/walnut-stone/` is the client's own tour package, published unchanged (index.html, viewer.js, style.css, 11
-  panoramas, gallery stills, plan, cutaway, design-book PDF). Don't edit it, add the site menu, or add it to sitemap.xml
-  (its page is noindex). Replace the whole folder when the client sends a new version. Their notes: HOSTING.txt.
+- `tours/74a/index.html` is the client's own tour, published unchanged: one self-contained file (styles, scripts and
+  all 24 day and night panoramas embedded, ~5.9 MB), 13 stops. Don't edit it, add the site menu, or add it to
+  sitemap.xml. Replace the file when the client sends a new version. It replaced the earlier "Walnut & Stone" package
+  (`tours/walnut-stone/`, removed 26 Dec 2026; still in git history).
 - "360° Tour" in the header (`button.tour-link`, every page) opens a "360° Home Tours" panel; "360° Home Tour" in the
   phone menu expands the same list. One card per HOME (not per room); a card opens `/tours/<slug>/` in a new tab.
   The list is `TOURS` in assets/discover/discover.js; card covers are in assets/atelier/tours/. To add a home: put its
-  package in tours/<slug>/, add a cover webp, add one TOURS entry. Deep links: `#photos` (gallery), `#explore`.
+  package in tours/<slug>/, add a cover webp, add one TOURS entry.
 - On phones the header hides the heart (Saved services is in the menu) so the 360° icon doesn't crowd the wordmark.

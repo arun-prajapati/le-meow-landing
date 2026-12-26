@@ -58,7 +58,7 @@
   /* 360° home tours (Meow Renovations). One entry per home; each tour is a standalone page under /tours/<slug>/.
      Add a home by adding an entry here (and its cover in /assets/atelier/tours/). */
   const TOURS = [
-    { slug: "walnut-stone", title: "Walnut & Stone", sub: "Four-room concept · 86 m²", cover: "/assets/atelier/tours/walnut-stone.webp" },
+    { slug: "74a", title: "Block 74A", sub: "Four-room home · Day & night", cover: "/assets/atelier/tours/74a.webp" },
   ];
   const tourCount = () => `${TOURS.length} ${TOURS.length === 1 ? "home" : "homes"}`;
   const tourCards = () =>
