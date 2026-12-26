@@ -709,7 +709,7 @@
         solo ? "Get in touch" : esc(brand.title)
       }</h2><p class="summary">${esc(brand.summary)}</p><form class="lead"><fieldset>${serviceSel}<label>I'm interested in<select name="topic">${options(brand)
         .map((o) => `<option${o === topic ? " selected" : ""}>${esc(o)}</option>`)
-        .join("")}</select></label><label>Your name<input name="name" autocomplete="name" required maxlength="100" placeholder="Full name"></label><label>Email or phone number<input name="contact" autocomplete="email" required maxlength="254" placeholder="Email or mobile" autocapitalize="none" spellcheck="false"></label><label>Message <span>(optional)</span><textarea name="message" rows="2" maxlength="1500" placeholder="How can we help?"></textarea></label><input type="text" name="website" autocomplete="off" tabindex="-1" aria-hidden="true" class="hidden"><label class="consent"><input type="checkbox" required name="consent"><span>I agree that Le Meow may contact me about this enquiry. <a href="${PRIVACY}" rel="noopener noreferrer" target="_blank">Privacy policy</a></span></label><p class="error" role="alert" hidden></p><button class="pill" type="submit">Send enquiry</button></fieldset></form>`;
+        .join("")}</select></label><label>Your name<input name="name" autocomplete="name" required maxlength="100" placeholder="Full name"></label><label>Email or phone number<input name="contact" autocomplete="email" required maxlength="254" placeholder="Email or mobile" autocapitalize="none" spellcheck="false"></label><label>Message <span>(optional)</span><textarea name="message" rows="2" maxlength="1500" placeholder="How can we help?"></textarea></label><div style="position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden;" aria-hidden="true"><label>Website <input type="text" name="hp_website" tabindex="-1" autocomplete="off" value=""></label></div><label class="consent"><input type="checkbox" required name="consent"><span>I agree that Le Meow may contact me about this enquiry. <a href="${PRIVACY}" rel="noopener noreferrer" target="_blank">Privacy policy</a></span></label><p class="error" role="alert" hidden></p><button class="pill" type="submit">Send enquiry</button></fieldset></form>`;
       const form = $("form", panel);
       form.addEventListener("focusin", () => (touched = true));
       $("select[name=topic]", panel).addEventListener("change", (e) => {
@@ -744,7 +744,7 @@
       if (sending) return;
       const fd = new FormData(e.currentTarget);
       const val = (k) => String(fd.get(k) ?? "").trim();
-      const data = { name: val("name"), contact: val("contact"), message: val("message"), consent: fd.has("consent"), website: val("website") };
+      const data = { name: val("name"), contact: val("contact"), message: val("message"), consent: fd.has("consent"), hp: String(fd.get("hp_website") ?? "") };
       if (!data.name) return showError("Enter your name so we know who to contact.");
       if (!validContact(data.contact)) return showError("Enter an email address, an 8-digit Singapore number or a phone number with country code.");
       if (!data.consent) return showError("Tick the box so we may contact you about this enquiry.");
@@ -756,7 +756,6 @@
         if (player) $(".scene-enquire", player).textContent = "Done";
         panel.focus();
       };
-      if (data.website) return finish(); // bots fill the hidden field
       sending = true;
       const fs = $("fieldset", panel);
       const btn = $("button[type=submit]", panel);
@@ -769,7 +768,8 @@
         const res = await fetch(`${API_BASE}/api/sites/${SITE_SLUG}/contact-enquiries`, {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json", "X-Site-Api-Key": API_KEY },
-          body: JSON.stringify({ data: { name: data.name, email: isEmail ? data.contact : "", phone: isEmail ? "" : data.contact, message } }),
+          // hp_website: spam trap, sent next to data; the API ignores enquiries where it is filled (people never see it).
+          body: JSON.stringify({ data: { name: data.name, email: isEmail ? data.contact : "", phone: isEmail ? "" : data.contact, message }, hp_website: data.hp }),
           signal: AbortSignal.timeout(18000),
         });
         const json = await res.json().catch(() => ({}));
