@@ -87,28 +87,7 @@
   // A dialog (enquiry, app sheet) pauses it; closing resumes.
   new MutationObserver(schedule).observe(document.body, { childList: true });
 
-  // "View all": every promotion in a grid; choosing one shows it in the carousel.
-  root.querySelector(".atl-all").addEventListener("click", () => {
-    const d = document.createElement("dialog");
-    d.className = "modal atl-grid";
-    d.setAttribute("aria-label", "All promotions");
-    d.innerHTML = `<button class="dismiss" aria-label="Close"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><h2>Promotions</h2><ul>${slides
-      .map((s, i) => {
-        const img = s.querySelector("img");
-        return `<li><button type="button" data-i="${i}"><img src="${img.getAttribute("src")}" alt="${img.alt.replace(/"/g, "&quot;")}" loading="lazy" width="480" height="480"></button></li>`;
-      })
-      .join("")}</ul>`;
-    const close = () => { d.close(); d.remove(); document.body.style.overflow = ""; schedule(); };
-    d.addEventListener("click", (e) => {
-      const pick = e.target.closest("[data-i]");
-      if (pick) { go(+pick.dataset.i, true); close(); root.querySelector(".atl-slide:not([hidden]) button").focus(); return; }
-      if (e.target === d || e.target.closest(".dismiss")) close();
-    });
-    d.addEventListener("cancel", (e) => { e.preventDefault(); close(); });
-    document.body.append(d);
-    d.showModal();
-    document.body.style.overflow = "hidden";
-  });
+  // "View all" is a link to /promotions.html (all cards in a grid).
 
   render(false);
 })();

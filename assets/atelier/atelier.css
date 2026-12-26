@@ -26,13 +26,19 @@
 .atl-prev, .atl-next, .atl-play { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; }
 .atl-prev:hover, .atl-next:hover, .atl-play:hover { background: #fff3; }
 
-/* "View all" grid */
-.modal.atl-grid { width: min(980px, 94vw); padding: 34px clamp(18px, 3vw, 40px) 40px; }
-.atl-grid h2 { font-size: clamp(28px, 2.6vw, 40px); margin-bottom: 20px; }
-.atl-grid ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.atl-grid li button { display: block; width: 100%; }
-.atl-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
-.atl-grid li button:hover img { opacity: .86; }
+/* ---------- /promotions.html: every card in a grid ---------- */
+.pc-page { padding: clamp(28px, 3.4vw, 52px) 0 clamp(56px, 6vw, 96px); }
+.pc-intro { margin-bottom: clamp(20px, 2.4vw, 34px); }
+.pc-eyebrow { text-transform: uppercase; letter-spacing: .21em; font-size: 13px; font-weight: 700; margin-top: 8px; }
+.pc-intro h1 { font-size: clamp(42px, 4vw, 64px); margin-top: 8px; }
+.pc-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.2vw, 20px); }
+.pc-grid button { display: block; width: 100%; }
+.pc-grid img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; }
+.pc-grid button:hover img { opacity: .9; }
+@media (max-width: 1079px) { .pc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 680px) {
+  .pc-grid { grid-template-columns: 1fr; margin-inline: calc(-1 * var(--pad)); gap: 10px; }
+}
 
 /* ---------- right column: services + membership ---------- */
 .atl-side { min-width: 0; display: flex; flex-direction: column; gap: clamp(20px, 2.4vw, 34px); padding-top: clamp(10px, 4%, 52px); }
@@ -99,7 +105,6 @@
   .atl-cat small { font-size: 13px; }
   .atl-feats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 12px; }
   .atl-feat strong { font-size: clamp(22px, 6vw, 28px); }
-  .atl-grid ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 }
 @media (max-width: 480px) {
   .atl-dots { display: none; }        /* 17 dots don't fit beside the buttons; swipe and arrows still work */

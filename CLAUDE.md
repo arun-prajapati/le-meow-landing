@@ -81,5 +81,7 @@ Static site for Le Meow, Singapore (lemeow.meowadvancedintelligence.com). Plain 
   client's 17 cards, 960px; their text is baked in, the alt carries it), `tiles/<service id>.webp` (service rail stills),
   `categories/`, `featured/` (cropped from the reference's 2x2 sheets).
 - Clicks: `data-open="contact" data-brand="<service id>"` opens that brand's enquiry (handled in discover.js).
+- `promotions.html` ("View all 17" on the carousel) lists every promo card in a grid (3/2/1 columns). It is in
+  sitemap.xml. When a promotion is added or removed, change it in both index.html and promotions.html.
 - No prices on the site (client rule): Featured highlights show duration only.
 - `discover.js` is linked as `?v=YYYYMMDD` on every page; bump it whenever the file changes (Cloudflare cache).
