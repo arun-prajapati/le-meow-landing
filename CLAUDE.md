@@ -106,14 +106,27 @@ Static site for Le Meow, Singapore (lemeow.meowadvancedintelligence.com). Plain 
   `autocomplete="off"` and `tabindex="-1"`) and sends it next to `data`: `{ "data": {...}, "hp_website": "" }`.
   The API ignores enquiries where it is filled. Here it is in `renderEnquiry` in `assets/discover/discover.js`.
 
-## 360° tour (Meow Renovations "Block 74A · Day & Night", Dec 2026)
+## 360° tours (Meow Renovations, Dec 2026)
 
-- `tours/74a/index.html` is the client's own tour, published unchanged: one self-contained file (styles, scripts and
-  all 24 day and night panoramas embedded, ~5.9 MB), 13 stops. Don't edit it, add the site menu, or add it to
-  sitemap.xml. Replace the file when the client sends a new version. It replaced the earlier "Walnut & Stone" package
-  (`tours/walnut-stone/`, removed 26 Dec 2026; still in git history).
-- "360° Tour" in the header (`button.tour-link`, every page) opens a "360° Home Tours" panel; "360° Home Tour" in the
-  phone menu expands the same list. One card per HOME (not per room); a card opens `/tours/<slug>/` in a new tab.
-  The list is `TOURS` in assets/discover/discover.js; card covers are in assets/atelier/tours/. To add a home: put its
-  package in tours/<slug>/, add a cover webp, add one TOURS entry.
+- `tours/collection/` is the client's "Le Meow Singapore Collection", published unchanged: `index.html` (their
+  collection page, with filters and a "Watch all" reel), 7 self-contained tour pages (`pearl`, `amber`, `sage`, `clay`,
+  `teak`, `tea`, `fern`.html, each with 360° day/night views, renders, 3D plan and a video popup), `photos/` (card
+  covers), `videos/` (7 MP4s the pages play) and `Le_Meow_Seven_Interiors.pdf`. The tour pages need `photos/`,
+  `videos/` and `index.html` beside them. The "Watch all" reel in their index streams from the client's own external
+  URL, not from us. Their extras (Panoramas/, Finished renders/, Project links.csv) are not published.
+- `tours/74a/index.html` is the client's earlier Block 74A Day & Night tour: one self-contained file, published
+  unchanged. It replaced "Walnut & Stone" (`tours/walnut-stone/`, removed 26 Dec 2026; still in git history).
+- Don't edit the client's files beyond one change: their back link ("‹ LE MEOW") points to `/360-tours.html#<id>`
+  (collection pages: was `./index.html#<id>`; Block 74A: its brand label was turned into that link). Redo this when the
+  client sends a new version. Don't add the site menu to them or add them to sitemap.xml. Addresses in the collection are location references only (their disclaimer).
+- Our page for them is `/360-tours.html`, laid out like the client's portfolio PDF: per project a number, name, type,
+  location reference, Day and Night renders, the client's description, and Watch video (plays the MP4 in a dialog on
+  the page) / 360° tour / 3D plan (open the client's pages in the same tab; their back link returns here). It has an All / Homes / Commercial filter, a
+  jump list and the client's disclaimer. It is generated: edit the list in `scripts/make-tours-page.py` and run
+  `python3 scripts/make-tours-page.py` (it reuses gallery.html's head, header and footer). Styles and script:
+  `assets/atelier/tours.css`, `tours.js`. Renders: `assets/atelier/tours/<id>-day.webp` / `-night.webp` (1200x800,
+  from the client's "Finished renders"; Block 74A's are crops of its living-room panoramas).
+- "360° Tours" in the header (`a.tour-link`, every page) links to /360-tours.html. The phone menu has a "360° Tours"
+  accordion listing every tour (compact rows, same tab) plus "See all on one page"; that list is `TOURS` in
+  assets/discover/discover.js and must match the page's order.
 - On phones the header hides the heart (Saved services is in the menu) so the 360° icon doesn't crowd the wordmark.
