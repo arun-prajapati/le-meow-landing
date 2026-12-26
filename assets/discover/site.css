@@ -120,6 +120,15 @@ footer .sister-sites span { font-weight: 700; color: #fff; }
 .tour-name { position: absolute; left: 16px; right: 16px; bottom: 12px; z-index: 1; text-shadow: 0 1px 6px #0009; }
 .tour-name strong { display: block; font-size: 20px; letter-spacing: -.02em; }
 .tour-name small { display: block; margin-top: 2px; font-size: 13px; opacity: .92; }
+/* Long home names: at most two lines, so they never run into the 360° badge or play button. */
+.tour-name strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; line-height: 1.2; }
+/* Phones: two cards side by side are too narrow, so one per row, a little wider than tall, and the sheet scrolls. */
+@media (max-width: 760px) {
+  .tour-cards { grid-template-columns: 1fr; gap: 10px; }
+  .tour-card { aspect-ratio: 16 / 9; }
+  .tour-play { width: 42px; height: 42px; margin: -21px 0 0 -21px; }
+  .tours-sheet { max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain; }
+}
 .tours-sheet { width: min(600px, 100vw - 32px); padding: 42px; }
 .tours-sheet h2 { margin: 10px 0 8px; }
 .tours-sheet .summary { margin-bottom: 22px; }
