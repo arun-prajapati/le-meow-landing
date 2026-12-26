@@ -93,7 +93,8 @@ Static site for Le Meow, Singapore (lemeow.meowadvancedintelligence.com). Plain 
 - Home "Member privileges": the four colour tiles (Wallet, Gallery, Gift Vouchers, Rewards; discover.css styles them as
   buttons, so Gallery is `<button data-href>`) beside the list (Spin & Win, Flash Deal, Membership tiers).
 - No prices on the site (client rule): Featured highlights show duration only.
-- The homepage H1 is visible (`h1.home-h1`, above the hero); SEO audit 26 Dec asked for it not to be hidden.
+- The homepage H1 is visible in an intro block between the hero and Categories (`section.home-intro`, with one line of
+  copy). SEO audit 26 Dec asked for it not to be hidden; the client did not want it above the hero.
 - Brand order (client, 26 Dec 2026), used in every brand list on this and the sister sites: Meow Aesthetics, Meow Future
   Labs, Madbakes, Meow Development, SureHands, Le Destin, Meow Luxury, Meow Find Me, Hello Meow, Meow Home Services,
   Meow Renovations. Footers: MEOWAI and Le Meow first, Meow Tampines last. Categories shows all 11 as a sliding row.
