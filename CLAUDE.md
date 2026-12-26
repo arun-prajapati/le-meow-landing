@@ -70,6 +70,10 @@ Static site for Le Meow, Singapore (lemeow.meowadvancedintelligence.com). Plain 
 
 ## Home page layout (client "Le Meow Atelier" reference, Dec 2026)
 
+- Backup of the site before this layout: branch `backup/master-before-atelier-20261226` (commit e7772dc). To go back:
+  `git checkout master && git reset --hard backup/master-before-atelier-20261226 && git push --force-with-lease origin master`,
+  then deploy as usual. (`backup/master-old-design` is the older, pre-Discover site.)
+
 - Reference: https://le-meow-atelier-8c5.sure-coati-2054.chatgpt.site (an app prototype). We take the layout only:
   promotions carousel + right column (Services & Partners rail, membership card), Categories, Featured highlights,
   Member privileges. Bookings, profile, wallet balances, notifications and Ask Meow stay in the app: the site has no
