@@ -97,3 +97,9 @@ Static site for Le Meow, Singapore (lemeow.meowadvancedintelligence.com). Plain 
   Labs, Madbakes, Meow Development, SureHands, Le Destin, Meow Luxury, Meow Find Me, Hello Meow, Meow Home Services,
   Meow Renovations. Footers: MEOWAI and Le Meow first, Meow Tampines last. Categories shows all 11 as a sliding row.
 - `discover.js` is linked as `?v=YYYYMMDD` on every page; bump it whenever the file changes (Cloudflare cache).
+
+## Enquiry form spam trap (Dec 2026, security review)
+
+- Every Le Meow site's enquiry form has an off-screen `hp_website` input (not display:none / type=hidden; keep
+  `autocomplete="off"` and `tabindex="-1"`) and sends it next to `data`: `{ "data": {...}, "hp_website": "" }`.
+  The API ignores enquiries where it is filled. Here it is in `renderEnquiry` in `assets/discover/discover.js`.
