@@ -371,7 +371,7 @@
   (function tabs() {
     const ids = ["discover", "services", "membership", "films", "contact"];
     const nav = $(".mobile-tabs");
-    if (!nav || !$("#discover.campaign")) return; // other pages: no section to highlight
+    if (!nav || !$("#discover")) return; // other pages: no section to highlight
     const paint = () => {
       const cur = ids.filter((id) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= 170).at(-1) ?? "discover";
       $$("a", nav).forEach((a) => {
@@ -390,7 +390,8 @@
     const b = e.target.closest("[data-open]");
     if (!b) return;
     const v = b.dataset.open;
-    if (v === "contact") open({ brand: W, topic: b.dataset.topic || undefined });
+    // data-brand="<service id>" opens that brand's enquiry (home page promotions, categories, highlights).
+    if (v === "contact") open({ brand: (b.dataset.brand && byId(b.dataset.brand)) || W, topic: b.dataset.topic || undefined });
     else open(v);
   });
 

@@ -67,3 +67,19 @@ Static site for Le Meow, Singapore (lemeow.meowadvancedintelligence.com). Plain 
   not in this repo; `assets/journal/<slug>/` keeps the originals.
 - Cloudflare caches `blog.js` and `assets/journal/journal.css` for hours. `blog.html` and `blog-post.html` load them as
   `?v=YYYYMMDD`: bump that in both files whenever either file changes, or visitors keep the old copy.
+
+## Home page layout (client "Le Meow Atelier" reference, Dec 2026)
+
+- Reference: https://le-meow-atelier-8c5.sure-coati-2054.chatgpt.site (an app prototype). We take the layout only:
+  promotions carousel + right column (Services & Partners rail, membership card), Categories, Featured highlights,
+  Member privileges. Bookings, profile, wallet balances, notifications and Ask Meow stay in the app: the site has no
+  accounts, so those would show fake numbers or dead buttons.
+- Kept from the Discover design: the service tiles' video previews, the membership tier switcher, the Discover films
+  rail, From the blog, contact and footer. `#discover`, `#services`, `#membership` and `#films` keep their ids:
+  `assets/discover/discover.js` and the phone tab bar depend on them.
+- Files: `assets/atelier/atelier.css` and `atelier.js` (carousel). Images in `assets/atelier/`: `promo/NN.webp` (the
+  client's 17 cards, 960px; their text is baked in, the alt carries it), `tiles/<service id>.webp` (service rail stills),
+  `categories/`, `featured/` (cropped from the reference's 2x2 sheets).
+- Clicks: `data-open="contact" data-brand="<service id>"` opens that brand's enquiry (handled in discover.js).
+- No prices on the site (client rule): Featured highlights show duration only.
+- `discover.js` is linked as `?v=YYYYMMDD` on every page; bump it whenever the file changes (Cloudflare cache).
