@@ -452,6 +452,7 @@
       <a href="/#discover">Home</a>
       <button data-go="directory">Services &amp; Partners</button>
       <a href="/#films">Discover</a>
+      <a href="/tours/walnut-stone/" target="_blank" rel="noopener">360° Home Tour</a>
       <button data-go="saved">Saved services</button>
       <a href="/#membership">Membership &amp; rewards</a>
       <button data-go="film">Watch Le Meow</button>

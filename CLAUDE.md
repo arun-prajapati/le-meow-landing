@@ -103,3 +103,11 @@ Static site for Le Meow, Singapore (lemeow.meowadvancedintelligence.com). Plain 
 - Every Le Meow site's enquiry form has an off-screen `hp_website` input (not display:none / type=hidden; keep
   `autocomplete="off"` and `tabindex="-1"`) and sends it next to `data`: `{ "data": {...}, "hp_website": "" }`.
   The API ignores enquiries where it is filled. Here it is in `renderEnquiry` in `assets/discover/discover.js`.
+
+## 360° tour (Meow Renovations "Walnut & Stone", Dec 2026)
+
+- `tours/walnut-stone/` is the client's own tour package, published unchanged (index.html, viewer.js, style.css, 11
+  panoramas, gallery stills, plan, cutaway, design-book PDF). Don't edit it, add the site menu, or add it to sitemap.xml
+  (its page is noindex). Replace the whole folder when the client sends a new version. Their notes: HOSTING.txt.
+- Header link "360° Tour" (`a.tour-link`, every page) and "360° Home Tour" in the phone menu (discover.js renderMenu)
+  open `/tours/walnut-stone/` in a new tab. Deep links: `#photos` opens the gallery, `#explore` starts manually.

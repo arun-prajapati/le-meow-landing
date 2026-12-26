@@ -102,3 +102,8 @@ footer .sister-sites span { font-weight: 700; color: #fff; }
 /* App popup: the Le Meow app icon */
 .store-icon:has(img) { width: 72px; height: 72px; border-radius: 16px; overflow: hidden; background: none; border: 1px solid var(--edge); }
 .store-icon img { width: 100%; height: 100%; }
+
+/* Header: 360° Tour link (Meow Renovations Walnut & Stone tour, /tours/walnut-stone/), styled like the header buttons */
+.masthead .tour-link { display: flex; align-items: center; justify-content: center; gap: 9px; min-width: 43px; height: 48px; }
+.masthead .tour-link:hover { opacity: .64; }
+@media (max-width: 760px) { .masthead .tour-link { width: clamp(35px, 9.8vw, 46px); min-width: 0; } .masthead .tour-link svg { max-width: clamp(19px, 5.55vw, 23px); max-height: clamp(19px, 5.55vw, 23px); } }
