@@ -1,6 +1,24 @@
 /* Home page promotions carousel (client "Le Meow Atelier" layout, Dec 2026).
    Each slide is one of the client's promo cards (its text is part of the image; the alt carries it).
    Clicking a slide opens that brand's enquiry through discover.js ([data-open="contact"][data-brand]). */
+// Categories row: arrows scroll it by one screenful.
+(function () {
+  const row = document.querySelector(".atl-cats");
+  const prev = document.querySelector(".atl-catprev");
+  const next = document.querySelector(".atl-catnext");
+  if (!row || !prev || !next) return;
+  const update = () => {
+    prev.disabled = row.scrollLeft < 4;
+    next.disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 4;
+  };
+  const step = (dir) => row.scrollBy({ left: dir * row.clientWidth, behavior: "smooth" });
+  prev.addEventListener("click", () => step(-1));
+  next.addEventListener("click", () => step(1));
+  row.addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
+  update();
+})();
+
 // Buttons that go to another page (the Gallery tile keeps the quick-link button styles).
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button[data-href]");

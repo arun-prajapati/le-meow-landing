@@ -53,7 +53,9 @@
 /* ---------- categories / highlights / privileges ---------- */
 .atl-section { padding-top: clamp(40px, 4.6vw, 76px); }
 .atl-cats, .atl-feats { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(12px, 1.3vw, 22px); }
-.atl-cats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.atl-cats { grid-auto-flow: column; grid-auto-columns: calc((100% - 4 * clamp(12px, 1.3vw, 22px)) / 5); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.atl-cats::-webkit-scrollbar { display: none; }
+.atl-cats li { scroll-snap-align: start; min-width: 0; }
 .atl-feats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .atl-cat, .atl-feat { display: block; width: 100%; text-align: left; }
 .atl-img { display: block; overflow: hidden; background: #eee9e5; }
@@ -75,12 +77,13 @@
 #privileges { padding-bottom: clamp(30px, 3.6vw, 60px); }
 #highlights { padding-bottom: clamp(44px, 5vw, 84px); }
 .atl-section .section-top .viewall { margin-right: 0; }
+#categories .section-top .viewall { margin-right: 17px; }
 
 /* ---------- tablet ---------- */
 @media (max-width: 1120px) {
   .atelier { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
   .atl-services .service-rail { grid-auto-columns: calc((100% - 2 * var(--gap)) / 3.3); }
-  .atl-cats { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 28px; }
+  .atl-cats { grid-auto-columns: calc((100% - 2 * clamp(12px, 1.3vw, 22px)) / 3.3); }
   .atl-feats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 30px; }
 }
 @media (max-width: 860px) {
@@ -99,9 +102,8 @@
   .atl-services .service-rail { grid-auto-columns: 30%; }
   .atl-services .service-name { font-size: clamp(13px, 3.5vw, 15px); }
   .atl-services .position-track { margin-inline: auto; }
-  .atl-cats { display: grid; grid-auto-flow: column; grid-auto-columns: 44%; grid-template-columns: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); scroll-padding-inline: var(--pad); }
-  .atl-cats::-webkit-scrollbar { display: none; }
-  .atl-cats li { scroll-snap-align: start; }
+  .atl-cats { grid-auto-columns: 44%; margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); scroll-padding-inline: var(--pad); }
+  .atl-catprev, .atl-catnext { display: none; }
   .atl-cat small { font-size: 13px; }
   .atl-feats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 12px; }
   .atl-feat strong { font-size: clamp(22px, 6vw, 28px); }
