@@ -1,6 +1,12 @@
 /* Home page promotions carousel (client "Le Meow Atelier" layout, Dec 2026).
    Each slide is one of the client's promo cards (its text is part of the image; the alt carries it).
    Clicking a slide opens that brand's enquiry through discover.js ([data-open="contact"][data-brand]). */
+// Buttons that go to another page (the Gallery tile keeps the quick-link button styles).
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-href]");
+  if (b) location.href = b.dataset.href;
+});
+
 (function () {
   const root = document.querySelector(".atl-promo");
   if (!root) return;

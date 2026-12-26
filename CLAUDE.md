@@ -83,5 +83,10 @@ Static site for Le Meow, Singapore (lemeow.meowadvancedintelligence.com). Plain 
 - Clicks: `data-open="contact" data-brand="<service id>"` opens that brand's enquiry (handled in discover.js).
 - `promotions.html` ("View all 17" on the carousel) lists every promo card in a grid (3/2/1 columns). It is in
   sitemap.xml. When a promotion is added or removed, change it in both index.html and promotions.html.
+- `gallery.html` (the Gallery quick-link tile and "View all" on the Discover rail): the Le Meow film, the 11 brand
+  film previews (play muted while on screen, `assets/atelier/gallery.js`; a click opens the brand film + enquiry) and
+  32 photos with a larger view. In sitemap.xml. New brand photos or films go here too.
+- Home "Member privileges": the four colour tiles (Wallet, Gallery, Gift Vouchers, Rewards; discover.css styles them as
+  buttons, so Gallery is `<button data-href>`) beside the list (Spin & Win, Flash Deal, Membership tiers).
 - No prices on the site (client rule): Featured highlights show duration only.
 - `discover.js` is linked as `?v=YYYYMMDD` on every page; bump it whenever the file changes (Cloudflare cache).
