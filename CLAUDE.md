@@ -93,6 +93,7 @@ Static site for Le Meow, Singapore (lemeow.meowadvancedintelligence.com). Plain 
 - Home "Member privileges": the four colour tiles (Wallet, Gallery, Gift Vouchers, Rewards; discover.css styles them as
   buttons, so Gallery is `<button data-href>`) beside the list (Spin & Win, Flash Deal, Membership tiers).
 - No prices on the site (client rule): Featured highlights show duration only.
+- The homepage H1 is visible (`h1.home-h1`, above the hero); SEO audit 26 Dec asked for it not to be hidden.
 - Brand order (client, 26 Dec 2026), used in every brand list on this and the sister sites: Meow Aesthetics, Meow Future
   Labs, Madbakes, Meow Development, SureHands, Le Destin, Meow Luxury, Meow Find Me, Hello Meow, Meow Home Services,
   Meow Renovations. Footers: MEOWAI and Le Meow first, Meow Tampines last. Categories shows all 11 as a sliding row.
@@ -109,5 +110,8 @@ Static site for Le Meow, Singapore (lemeow.meowadvancedintelligence.com). Plain 
 - `tours/walnut-stone/` is the client's own tour package, published unchanged (index.html, viewer.js, style.css, 11
   panoramas, gallery stills, plan, cutaway, design-book PDF). Don't edit it, add the site menu, or add it to sitemap.xml
   (its page is noindex). Replace the whole folder when the client sends a new version. Their notes: HOSTING.txt.
-- Header link "360° Tour" (`a.tour-link`, every page) and "360° Home Tour" in the phone menu (discover.js renderMenu)
-  open `/tours/walnut-stone/` in a new tab. Deep links: `#photos` opens the gallery, `#explore` starts manually.
+- "360° Tour" in the header (`button.tour-link`, every page) opens a "360° Home Tours" panel; "360° Home Tour" in the
+  phone menu expands the same list. One card per HOME (not per room); a card opens `/tours/<slug>/` in a new tab.
+  The list is `TOURS` in assets/discover/discover.js; card covers are in assets/atelier/tours/. To add a home: put its
+  package in tours/<slug>/, add a cover webp, add one TOURS entry. Deep links: `#photos` (gallery), `#explore`.
+- On phones the header hides the heart (Saved services is in the menu) so the 360° icon doesn't crowd the wordmark.

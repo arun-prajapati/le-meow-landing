@@ -107,3 +107,29 @@ footer .sister-sites span { font-weight: 700; color: #fff; }
 .masthead .tour-link { display: flex; align-items: center; justify-content: center; gap: 9px; min-width: 43px; height: 48px; }
 .masthead .tour-link:hover { opacity: .64; }
 @media (max-width: 760px) { .masthead .tour-link { width: clamp(35px, 9.8vw, 46px); min-width: 0; } .masthead .tour-link svg { max-width: clamp(19px, 5.55vw, 23px); max-height: clamp(19px, 5.55vw, 23px); } }
+
+/* 360° home tours list: header button opens .tours-sheet; the phone menu has an accordion (.menu-tours) */
+.tour-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.tour-cards:has(> :only-child) { grid-template-columns: 1fr; }
+.tour-card { position: relative; display: block; overflow: hidden; border-radius: 6px; aspect-ratio: 3 / 2; background: #2b1d14; color: #fff; }
+.tour-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+.tour-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0000 45%, #0000008c); }
+.tour-card:hover img { transform: scale(1.03); }
+.tour-360 { position: absolute; top: 10px; left: 12px; z-index: 1; filter: drop-shadow(0 1px 3px #0008); }
+.tour-play { position: absolute; top: 50%; left: 50%; z-index: 1; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; display: grid; place-items: center; padding-left: 3px; background: #1e1510b8; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.tour-name { position: absolute; left: 16px; right: 16px; bottom: 12px; z-index: 1; text-shadow: 0 1px 6px #0009; }
+.tour-name strong { display: block; font-size: 20px; letter-spacing: -.02em; }
+.tour-name small { display: block; margin-top: 2px; font-size: 13px; opacity: .92; }
+.tours-sheet { width: min(600px, 100vw - 32px); padding: 42px; }
+.tours-sheet h2 { margin: 10px 0 8px; }
+.tours-sheet .summary { margin-bottom: 22px; }
+.mobile-menu nav > .menu-tours { gap: 12px; font-weight: 700; }
+.menu-tours .tour-count { margin-left: auto; padding: 3px 12px; border-radius: 999px; background: #f4e8dc; color: #7a5638; font-size: 14px; font-weight: 600; }
+.menu-tours .tour-chev { flex: none; transition: transform .2s; }
+.menu-tours[aria-expanded="true"] .tour-chev { transform: rotate(180deg); }
+.mobile-menu nav > .tour-cards { display: grid; padding: 2px 0 16px; border-top: 0; }
+.mobile-menu nav > .tour-cards[hidden] { display: none; }
+@media (max-width: 760px) { .tours-sheet { padding: 32px 20px; } .tour-name strong { font-size: 18px; } }
+/* Phones: the header keeps 2 icons each side so the 360° Tour icon doesn't crowd the LE MEOW wordmark;
+   "Saved services" stays in the menu. */
+@media (max-width: 760px) { .masthead [data-open="saved"] { display: none; } }

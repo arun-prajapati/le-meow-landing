@@ -54,6 +54,17 @@
   ];
   const W = { id: "contact", title: "Le Meow", group: "Customer care", film: "", topics: ["General enquiry", "Membership", "Rewards", "Wallet", "Gift vouchers", "Referrals", "App support", "Meow Solutions", "Partnerships"], summary: "Choose a service and let us know how we can help." };
   const ALL = [W, ...C];
+
+  /* 360° home tours (Meow Renovations). One entry per home; each tour is a standalone page under /tours/<slug>/.
+     Add a home by adding an entry here (and its cover in /assets/atelier/tours/). */
+  const TOURS = [
+    { slug: "walnut-stone", title: "Walnut & Stone", sub: "Four-room concept · 86 m²", cover: "/assets/atelier/tours/walnut-stone.webp" },
+  ];
+  const tourCount = () => `${TOURS.length} ${TOURS.length === 1 ? "home" : "homes"}`;
+  const tourCards = () =>
+    TOURS.map(
+      (t) => `<a class="tour-card" href="/tours/${t.slug}/" target="_blank" rel="noopener" aria-label="${esc(t.title)}: 360° tour (opens in a new tab)"><img src="${t.cover}" alt="" width="720" height="480" loading="lazy"><span class="tour-360" aria-hidden="true"><svg viewBox="0 0 64 40" width="56" height="35" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><text x="32" y="19" text-anchor="middle" fill="currentColor" stroke="none" font-size="17" font-weight="700" font-family="DM, Arial, sans-serif">360°</text><path d="M9 22c-5 3-5 7 2 10 10 4 32 4 42 0 7-3 7-7 2-10"/><path d="m17 29-6 3 6 3"/></svg></span><span class="tour-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="tour-name"><strong>${esc(t.title)}</strong><small>${esc(t.sub)}</small></span></a>`
+    ).join("");
   const byId = (id) => ALL.find((b) => b.id === id);
   const options = (b) => [...new Set([...b.topics, ...(b.extras || []), "General enquiry"])];
   const O = {
@@ -411,7 +422,7 @@
     if (current) close();
     const kind = typeof sel === "string" ? sel : "service";
     const title =
-      typeof sel === "string" ? (sel === "film" ? "Le Meow film" : sel === "app" ? "Get Le Meow" : sel) : sel.brand.title + " enquiry";
+      typeof sel === "string" ? (sel === "film" ? "Le Meow film" : sel === "app" ? "Get Le Meow" : sel === "tours" ? "360° home tours" : sel) : sel.brand.title + " enquiry";
     const dialog = document.createElement("dialog");
     dialog.className = "modal " + kind;
     dialog.setAttribute("aria-label", title);
@@ -429,6 +440,7 @@
     dialog.append(body);
     if (sel === "app") renderApp(body);
     else if (sel === "menu") renderMenu(body);
+    else if (sel === "tours") renderTours(body);
     else if (sel === "privileges") renderPrivileges(body);
     else if (sel === "saved") renderSaved(body);
     else if (sel === "film") renderFilm(body);
@@ -447,12 +459,17 @@
     el.innerHTML = `<div class="appsheet"><div class="store-icon"><img width="72" height="72" alt="" src="/apple-touch-icon.png"></div><h2>Get Le Meow</h2><p>Choose your app store to download Le Meow for iPhone or Android.</p>${stores()}</div>`;
   }
 
+  function renderTours(el) {
+    el.innerHTML = `<div class="tours-sheet"><p class="overline">Meow Renovations</p><h2>360° Home Tours</h2><p class="summary">Step inside our home design concepts. Each tour opens in a new tab.</p><div class="tour-cards">${tourCards()}</div></div>`;
+  }
+
   function renderMenu(el) {
     el.innerHTML = `<div class="mobile-menu"><a class="wordmark" href="/" aria-label="Le Meow home">LE MEOW</a><nav>
       <a href="/#discover">Home</a>
       <button data-go="directory">Services &amp; Partners</button>
       <a href="/#films">Discover</a>
-      <a href="/tours/walnut-stone/" target="_blank" rel="noopener">360° Home Tour</a>
+      <button class="menu-tours" aria-expanded="false" aria-controls="menuTours">360° Home Tour<span class="tour-count">${tourCount()}</span><svg class="tour-chev" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="tour-cards" id="menuTours" hidden>${tourCards()}</div>
       <button data-go="saved">Saved services</button>
       <a href="/#membership">Membership &amp; rewards</a>
       <button data-go="film">Watch Le Meow</button>
@@ -460,6 +477,13 @@
       <button data-go="contact">Send an enquiry</button>
       <button class="pill" data-go="app">Get the app</button></nav></div>`;
     el.firstChild.addEventListener("click", (e) => {
+      const tg = e.target.closest(".menu-tours");
+      if (tg) {
+        const openNow = tg.getAttribute("aria-expanded") !== "true";
+        tg.setAttribute("aria-expanded", String(openNow));
+        document.getElementById("menuTours").hidden = !openNow;
+        return;
+      }
       const go = e.target.closest("[data-go]");
       if (go) return go.dataset.go === "contact" ? open({ brand: W }) : open(go.dataset.go);
       const a = e.target.closest("a[href^='/#'], a.wordmark");
