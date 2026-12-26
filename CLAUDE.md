@@ -130,4 +130,7 @@ Static site for Le Meow, Singapore (lemeow.meowadvancedintelligence.com). Plain 
   accordion listing every tour as a 2-column photo grid (360° badge, play button, name; as in the client's
   mockup; same tab) plus "See all on one page"; that list is `TOURS` in
   assets/discover/discover.js and must match the page's order.
+- Menu dialog (`renderMenu`): `.menu-head` (LE MEOW + its own close button, centred on one line) and `.menu-foot`
+  ("Get the app") stay fixed; only the `nav` between them scrolls (flex: 1, min-height: 0). The menu dialog has no
+  separate `.dismiss` from `open()`.
 - On phones the header hides the heart (Saved services is in the menu) so the 360° icon doesn't crowd the wordmark.

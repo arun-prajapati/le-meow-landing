@@ -434,7 +434,7 @@
     const dialog = document.createElement("dialog");
     dialog.className = "modal " + kind;
     dialog.setAttribute("aria-label", title);
-    if (kind !== "service") dialog.innerHTML = `<button class="dismiss" aria-label="Close">${svg("x")}</button>`;
+    if (kind !== "service" && kind !== "menu") dialog.innerHTML = `<button class="dismiss" aria-label="Close">${svg("x")}</button>`;
     document.body.append(dialog);
     current = { dialog, overflow: document.body.style.overflow };
     dialog.addEventListener("cancel", (e) => {
@@ -467,7 +467,7 @@
   }
 
   function renderMenu(el) {
-    el.innerHTML = `<div class="mobile-menu"><a class="wordmark" href="/" aria-label="Le Meow home">LE MEOW</a><nav>
+    el.innerHTML = `<div class="mobile-menu"><div class="menu-head"><a class="wordmark" href="/" aria-label="Le Meow home">LE MEOW</a><button class="dismiss" aria-label="Close">${svg("x")}</button></div><nav>
       <a href="/#discover">Home</a>
       <button data-go="directory">Services &amp; Partners</button>
       <a href="/#films">Discover</a>
@@ -477,8 +477,8 @@
       <a href="/#membership">Membership &amp; rewards</a>
       <button data-go="film">Watch Le Meow</button>
       <a href="/blog.html">Blog</a>
-      <button data-go="contact">Send an enquiry</button>
-      <button class="pill" data-go="app">Get the app</button></nav></div>`;
+      <button data-go="contact">Send an enquiry</button></nav>
+      <div class="menu-foot"><button class="pill" data-go="app">Get the app</button></div></div>`;
     el.firstChild.addEventListener("click", (e) => {
       const tg = e.target.closest(".menu-tours");
       if (tg) {

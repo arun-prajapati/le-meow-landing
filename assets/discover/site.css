@@ -129,3 +129,15 @@ footer .sister-sites span { font-weight: 700; color: #fff; }
 .tour-tile-play { position: absolute; top: 50%; left: 50%; z-index: 1; display: grid; place-items: center; width: 38px; height: 38px; margin: -19px 0 0 -19px; padding-left: 2px; border-radius: 50%; background: #1e1510c2; }
 .tour-tile strong { position: absolute; left: 10px; right: 8px; bottom: 9px; z-index: 1; overflow: hidden; font-size: clamp(14px, 4vw, 17px); line-height: 1.2; white-space: nowrap; text-overflow: ellipsis; text-shadow: 0 1px 6px #0009; }
 .tour-rows .tour-all { grid-column: 1 / -1; justify-self: start; margin-top: 4px; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+/* Menu dialog: header (LE MEOW + close) and "Get the app" stay put; only the links between them scroll. */
+.modal.menu { overflow: hidden; }
+.mobile-menu { display: flex; flex-direction: column; max-height: 92dvh; }
+.menu-head { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--edge); }
+.menu-head .wordmark { line-height: 1; }
+.menu-head .dismiss { position: static; flex: none; margin-right: -9px; }
+.mobile-menu nav { flex: 1 1 auto; min-height: 0; margin: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.mobile-menu nav > :first-child { border-top: 0; }
+.menu-foot { flex: none; padding-top: 16px; border-top: 1px solid var(--edge); }
+.menu-foot .pill { width: 100%; font-size: 13px; }
+@media (max-width: 760px) { .menu-head { padding-bottom: 16px; } .menu-foot { padding-top: 14px; } }
