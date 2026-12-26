@@ -37,11 +37,9 @@ e = lambda s: html.escape(s, quote=True)
 I_PLAY = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>'
 I_360 = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5C1.5 13 5.6 16.5 12 16.5m5-1.1c3.6-1 4.8-3 2.7-5"/><path d="m10 14.2 2.2 2.3-2.2 2.3"/><ellipse cx="12" cy="9" rx="3.2" ry="3.2"/></svg>'
 I_PLAN = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v18H3zM3 13h6m4 0h3V3m0 10h5M9 21v-4"/></svg>'
-I_PDF = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>'
 
 def item(i, p):
     img = p.get("img", p["id"])
-    num = f"{i:02d} / {N:02d}"
     place = f'<p class="tr-place"><span>Location reference</span>{e(p["place"])}</p>' if p["place"] else ""
     acts = []
     if p["video"]:
@@ -52,7 +50,8 @@ def item(i, p):
     lazy = '' if i == 1 else ' loading="lazy"'
     pri = ' fetchpriority="high"' if i == 1 else ''
     return f'''        <li class="tr-item" id="{p["id"]}" data-kind="{p["kind"]}">
-          <div class="tr-head"><p class="tr-num">{num}</p><h2>{e(p["name"])}</h2><p class="tr-type">{e(p["type"])}</p></div>
+          <p class="tr-meta"><b>{i:02d}</b>{e(p["type"])}</p>
+          <h2>{e(p["name"])}</h2>
           {place}
           <div class="tr-shots">
             <figure class="tr-shot day"><img src="{T}{img}-day.webp" alt="{e(p["name"])} by day" width="1200" height="800"{lazy}{pri}><figcaption>DAY</figcaption></figure>
@@ -61,9 +60,6 @@ def item(i, p):
           <div class="tr-foot"><p>{e(p["text"])}</p><div class="tr-actions">{"".join(acts)}</div></div>
         </li>'''
 
-homes = sum(p["kind"] == "home" for p in P)
-comm = N - homes
-jump = "".join(f'<a href="#{p["id"]}" data-kind="{p["kind"]}"><b>{i:02d}</b>{e(p["name"])}</a>' for i, p in enumerate(P, 1))
 
 TITLE = "360° Tours: Home and Salon Interiors by Day and Night | Le Meow Singapore"
 DESC = "Explore Meow Renovations interior concepts in Singapore in 360°: six homes, a beauty salon and a salon with dental clinic, each by day and night, with videos and 3D plans."
@@ -72,18 +68,13 @@ OG = "https://lemeow.meowadvancedintelligence.com/assets/atelier/tours/amber-day
 
 main = f'''    <main class="pc-page tr-page wrap">
       <div class="tr-intro">
-        <div class="pc-intro">
-          <a class="back-link" href="/#discover">BACKICON Home</a>
+        <div>
           <p class="pc-eyebrow">Meow Renovations</p>
           <h1>360° Tours</h1>
-          <p class="tr-lead">Step inside {N} interior concepts, each by day and night. Walk through every room in 360°, watch the video or open the 3D plan.</p>
+          <p class="tr-lead">Homes, salons and a clinic, by day and night.</p>
         </div>
-        <div class="tr-tools">
-          <div class="tr-filter" role="group" aria-label="Show"><button type="button" data-tf="all" aria-pressed="true">All<small>{N}</small></button><button type="button" data-tf="home" aria-pressed="false">Homes<small>{homes}</small></button><button type="button" data-tf="commercial" aria-pressed="false">Commercial<small>{comm}</small></button></div>
-          <a class="tr-pdf" href="{C}Le_Meow_Seven_Interiors.pdf" target="_blank" rel="noopener">{I_PDF}Portfolio (PDF)</a>
-        </div>
+        <div class="tr-filter" role="group" aria-label="Show"><button type="button" data-tf="all" aria-pressed="true">All</button><button type="button" data-tf="home" aria-pressed="false">Homes</button><button type="button" data-tf="commercial" aria-pressed="false">Commercial</button></div>
       </div>
-      <nav class="tr-jump" aria-label="Projects">{jump}</nav>
       <ol class="tr-list">
 {chr(10).join(item(i, p) for i, p in enumerate(P, 1))}
       </ol>
@@ -110,7 +101,7 @@ head = re.sub(r'(<meta property="og:image" content=")[^"]*(")', lambda m: m.grou
 head = re.sub(r'(<meta name="twitter:image" content=")[^"]*(")', lambda m: m.group(1) + OG + m.group(2), head)
 head = re.sub(r'(<meta property="og:image:alt" content=")[^"]*(")', lambda m: m.group(1) + "Amber House living room by Meow Renovations" + m.group(2), head)
 head = head.replace('"name": "Gallery"', '"name": "360° Tours"')
-head = head.replace("</head>", '    <link rel="stylesheet" href="/assets/atelier/tours.css?v=20261226a" />\n  </head>')
+head = head.replace("</head>", '    <link rel="stylesheet" href="/assets/atelier/tours.css?v=20261226b" />\n  </head>')
 assert head.count(URL) >= 3 and "Gallery" not in re.sub(r"<script.*?</script>", "", head, flags=re.S)
 
 body = g[head_end:]
@@ -119,9 +110,8 @@ header = body[b0:b1]
 m0 = body.index("    <main"); m1 = body.index("</main>") + len("</main>\n")
 foot = body[m1:]
 foot = re.sub(r'\s*<script src="/assets/atelier/gallery\.js[^>]*></script>', "", foot)
-foot = foot.replace("</body>", '    <script src="/assets/atelier/tours.js?v=20261226a" defer></script>\n  </body>')
-back = re.search(r'<a class="back-link" href="/#discover">(<svg.*?</svg>)', body, flags=re.S).group(1)
-out = head + body[:b0].replace("gallery-page", "tours-page") + header + "\n" + main.replace("BACKICON ", back) + foot
+foot = foot.replace("</body>", '    <script src="/assets/atelier/tours.js?v=20261226b" defer></script>\n  </body>')
+out = head + body[:b0].replace("gallery-page", "tours-page") + header + "\n" + main + foot
 out = out.replace('<a href="/blog.html" aria-current="page">', '<a href="/blog.html">')
 # Mark the header's 360° link as the current page
 out = out.replace('class="tour-link" href="/360-tours.html"', 'class="tour-link" href="/360-tours.html" aria-current="page"', 1)

@@ -2,31 +2,20 @@
    One block per project: number, name, type, location reference, day and night renders, description, actions.
    Follows DESIGN.md: no gradients, no decorative shadows, no lift on hover, one gold accent. */
 
-.tr-intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 20px 40px; margin-bottom: clamp(22px, 2.6vw, 38px); }
-.tr-intro .pc-intro { margin-bottom: 0; }
-.tr-lead { max-width: 640px; margin-top: 12px; color: var(--second); font-size: clamp(16px, 1.15vw, 18px); line-height: 1.6; }
-.tr-tools { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
-.tr-filter { display: flex; gap: 24px; }
+.tr-intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px 40px; flex-wrap: wrap; padding: clamp(8px, 1.4vw, 24px) 0 clamp(18px, 2vw, 28px); border-bottom: 1px solid var(--edge); }
+.tr-intro h1 { font-size: clamp(42px, 4vw, 64px); margin-top: 8px; }
+.tr-lead { margin-top: 10px; color: var(--second); font-size: clamp(16px, 1.15vw, 18px); }
+.tr-filter { display: flex; gap: 26px; }
 .tr-filter button { min-height: 44px; border-bottom: 2px solid transparent; color: var(--second); font-size: 16px; }
 .tr-filter button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); font-weight: 700; }
-.tr-filter small { margin-left: 5px; font-size: 12px; vertical-align: top; }
-.tr-pdf { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-.tr-pdf:hover, .tr-jump a:hover { opacity: .7; }
-
-/* Jump list: every project by name */
-.tr-jump { display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 16px 0; border-top: 1px solid var(--edge); border-bottom: 1px solid var(--edge); font-size: 15px; }
-.tr-jump a { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; }
-.tr-jump b { color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: .04em; }
-.tr-jump a[hidden] { display: none; }
 
 /* One project */
 .tr-list { list-style: none; margin: 0; padding: 0; }
 .tr-item { padding: clamp(34px, 4vw, 64px) 0; border-bottom: 1px solid var(--edge); scroll-margin-top: calc(var(--nav) + 12px); }
 .tr-item[hidden] { display: none; }
-.tr-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 6px 24px; }
-.tr-num { grid-column: 1 / -1; color: var(--gold); font-size: 13px; font-weight: 700; letter-spacing: .18em; }
-.tr-head h2 { font-size: clamp(36px, 3.4vw, 58px); line-height: 1.04; }
-.tr-type { padding-bottom: 6px; color: var(--second); font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; text-align: right; }
+.tr-meta { color: var(--second); font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.tr-meta b { margin-right: 12px; color: var(--gold); }
+.tr-item h2 { margin-top: 8px; font-size: clamp(36px, 3.4vw, 58px); line-height: 1.04; }
 .tr-place { margin-top: 10px; font-size: 16px; }
 .tr-place span { margin-right: 10px; color: var(--second); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 
@@ -61,16 +50,10 @@
   .tr-foot { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
-  .tr-intro { grid-template-columns: 1fr; }
-  .tr-tools { align-items: flex-start; }
-  .tr-filter { gap: 18px; }
-  .tr-jump { gap: 4px 16px; font-size: 14px; }
-  /* Phone: number left and type right on one line, the name full width below. */
-  .tr-head { grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; }
-  .tr-num { grid-column: 1; grid-row: 1; }
-  .tr-type { grid-column: 2; grid-row: 1; justify-self: end; padding: 0; font-size: 12px; }
-  .tr-head h2 { grid-column: 1 / -1; grid-row: 2; }
-  .tr-head h2 { font-size: clamp(32px, 9vw, 42px); }
+  .tr-intro { align-items: flex-start; flex-direction: column; gap: 14px; }
+  .tr-filter { gap: 20px; }
+  .tr-meta { font-size: 12px; }
+  .tr-item h2 { font-size: clamp(32px, 9vw, 42px); }
   .tr-place { font-size: 15px; }
   .tr-place span { display: block; margin: 0 0 2px; }
   .tr-shots { grid-template-columns: 1fr; gap: 8px; }

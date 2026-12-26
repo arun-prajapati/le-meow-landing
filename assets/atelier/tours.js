@@ -9,7 +9,6 @@
       const k = b.dataset.tf;
       buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       $$(".tr-item").forEach((el) => (el.hidden = k !== "all" && el.dataset.kind !== k));
-      $$(".tr-jump a").forEach((a) => (a.hidden = k !== "all" && a.dataset.kind !== k));
     });
   });
 

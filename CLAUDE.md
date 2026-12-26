@@ -121,8 +121,8 @@ Static site for Le Meow, Singapore (lemeow.meowadvancedintelligence.com). Plain 
   client sends a new version. Don't add the site menu to them or add them to sitemap.xml. Addresses in the collection are location references only (their disclaimer).
 - Our page for them is `/360-tours.html`, laid out like the client's portfolio PDF: per project a number, name, type,
   location reference, Day and Night renders, the client's description, and Watch video (plays the MP4 in a dialog on
-  the page) / 360° tour / 3D plan (open the client's pages in the same tab; their back link returns here). It has an All / Homes / Commercial filter, a
-  jump list and the client's disclaimer. It is generated: edit the list in `scripts/make-tours-page.py` and run
+  the page) / 360° tour / 3D plan (open the client's pages in the same tab; their back link returns here). The top is kept minimal: eyebrow, H1, one
+  line and the All / Homes / Commercial filter (no back link, jump list or PDF link). The client's disclaimer is at the end. It is generated: edit the list in `scripts/make-tours-page.py` and run
   `python3 scripts/make-tours-page.py` (it reuses gallery.html's head, header and footer). Styles and script:
   `assets/atelier/tours.css`, `tours.js`. Renders: `assets/atelier/tours/<id>-day.webp` / `-night.webp` (1200x800,
   from the client's "Finished renders"; Block 74A's are crops of its living-room panoramas).
