@@ -127,6 +127,7 @@ Static site for Le Meow, Singapore (lemeow.meowadvancedintelligence.com). Plain 
   `assets/atelier/tours.css`, `tours.js`. Renders: `assets/atelier/tours/<id>-day.webp` / `-night.webp` (1200x800,
   from the client's "Finished renders"; Block 74A's are crops of its living-room panoramas).
 - "360° Tours" in the header (`a.tour-link`, every page) links to /360-tours.html. The phone menu has a "360° Tours"
-  accordion listing every tour (compact rows, same tab) plus "See all on one page"; that list is `TOURS` in
+  accordion listing every tour as a 2-column photo grid (360° badge, play button, name; as in the client's
+  mockup; same tab) plus "See all on one page"; that list is `TOURS` in
   assets/discover/discover.js and must match the page's order.
 - On phones the header hides the heart (Saved services is in the menu) so the 360° icon doesn't crowd the wordmark.

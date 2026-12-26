@@ -68,9 +68,10 @@
     ["Fern Studios", "Beauty salon & dental clinic", TC + "fern.html", TC + "photos/fern.webp"],
     ["Block 74A", "Four-room home · 13 stops", "/tours/74a/", "/assets/atelier/tours/74a-day.webp"],
   ];
+  /* Phone menu: 2-column photo grid (client's mockup): 360° badge, play button, name. */
   const tourRows = () =>
     TOURS.map(
-      ([t, sub, href, img]) => `<a class="tour-row" href="${href}"><img src="${img}" alt="" width="96" height="64" loading="lazy"><span><strong>${esc(t)}</strong><small>${esc(sub)}</small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>`
+      ([t, sub, href, img]) => `<a class="tour-tile" href="${href}" aria-label="${esc(t)}, ${esc(sub)}: 360° tour"><img src="${img}" alt="" width="360" height="280" loading="lazy"><span class="tour-tile-360" aria-hidden="true"><svg viewBox="0 0 64 40" width="50" height="31" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><text x="32" y="19" text-anchor="middle" fill="currentColor" stroke="none" font-size="17" font-weight="700" font-family="DM, Arial, sans-serif">360°</text><path d="M9 22c-5 3-5 7 2 10 10 4 32 4 42 0 7-3 7-7 2-10"/><path d="m17 29-6 3 6 3"/></svg></span><span class="tour-tile-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><strong>${esc(t)}</strong></a>`
     ).join("");
   const byId = (id) => ALL.find((b) => b.id === id);
   const options = (b) => [...new Set([...b.topics, ...(b.extras || []), "General enquiry"])];

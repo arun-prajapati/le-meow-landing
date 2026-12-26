@@ -113,17 +113,19 @@ footer .sister-sites span { font-weight: 700; color: #fff; }
    "Saved services" stays in the menu. */
 @media (max-width: 760px) { .masthead [data-open="saved"] { display: none; } }
 
-/* Phone menu: "360° Tours" accordion with compact rows (each opens the tour in the same tab) */
-.mobile-menu nav > .menu-tours { gap: 12px; }
+/* Phone menu: "360° Tours" accordion with a 2-column photo grid (as in the client's mockup); same tab */
+.mobile-menu nav > .menu-tours { gap: 12px; font-weight: 700; }
 .menu-tours .tour-count { margin-left: auto; padding: 3px 12px; border-radius: 999px; background: #f4e8dc; color: #7a5638; font-size: 14px; font-weight: 600; }
-.menu-tours .tour-chev { flex: none; transition: transform .2s; }
+.menu-tours .tour-chev { flex: none; color: #7a5638; transition: transform .2s; }
 .menu-tours[aria-expanded="true"] .tour-chev { transform: rotate(180deg); }
-.mobile-menu nav > .tour-rows { display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 0 0 14px; border-top: 0; font-size: 16px; }
+.mobile-menu nav > .tour-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 10px; padding: 2px 0 16px; border-top: 0; }
 .mobile-menu nav > .tour-rows[hidden] { display: none; }
-.tour-row { display: flex; align-items: center; gap: 12px; padding: 6px 0; }
-.tour-row img { width: 72px; height: 48px; flex: none; object-fit: cover; border-radius: 4px; background: #eee9e5; }
-.tour-row span { min-width: 0; flex: 1; }
-.tour-row strong { display: block; font-size: 15px; line-height: 1.25; }
-.tour-row small { display: block; overflow: hidden; color: var(--second); font-size: 13px; line-height: 1.3; white-space: nowrap; text-overflow: ellipsis; }
-.tour-row svg { flex: none; color: var(--second); }
-.tour-rows .tour-all { align-self: flex-start; margin-top: 8px; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.mobile-menu nav > .tour-rows > .tour-tile { display: block; }
+.tour-tile { position: relative; overflow: hidden; aspect-ratio: 9 / 7; border-radius: 6px; background: #2b1d14; color: #fff; }
+.tour-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tour-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0000 50%, #0000008f); }
+.tour-tile-360 { position: absolute; top: 7px; left: 9px; z-index: 1; display: block; filter: drop-shadow(0 1px 3px #0009); }
+.tour-tile-360 svg { width: clamp(40px, 12vw, 50px); height: auto; }
+.tour-tile-play { position: absolute; top: 50%; left: 50%; z-index: 1; display: grid; place-items: center; width: 38px; height: 38px; margin: -19px 0 0 -19px; padding-left: 2px; border-radius: 50%; background: #1e1510c2; }
+.tour-tile strong { position: absolute; left: 10px; right: 8px; bottom: 9px; z-index: 1; overflow: hidden; font-size: clamp(14px, 4vw, 17px); line-height: 1.2; white-space: nowrap; text-overflow: ellipsis; text-shadow: 0 1px 6px #0009; }
+.tour-rows .tour-all { grid-column: 1 / -1; justify-self: start; margin-top: 4px; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
