@@ -8,6 +8,25 @@
   const API_BASE = "https://lemeowapis.meowadvancedintelligence.com";
   const SITE_SLUG = "le-meow-1788966188";
   const API_KEY = "site_9ab595eb4bb5d2266b875ef8f22c1f366b63486baaaa253e";
+  /* Cloudflare Turnstile on the enquiry form (security audit M5). Put the PUBLIC site key here (from the server owner);
+     the secret key never goes in the website. Empty = no widget, the form works as before. With a key, Send stays
+     disabled until the widget passes, and the token goes to the API as cf-turnstile-response next to hp_website. */
+  const TURNSTILE_SITE_KEY = "";
+  let turnstileLoad = null;
+  const loadTurnstile = () =>
+    window.turnstile
+      ? Promise.resolve(window.turnstile)
+      : (turnstileLoad ||= new Promise((resolve, reject) => {
+          const s = document.createElement("script");
+          s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+          s.async = true;
+          s.onload = () => resolve(window.turnstile);
+          s.onerror = () => {
+            turnstileLoad = null;
+            reject(new Error("turnstile"));
+          };
+          document.head.append(s);
+        }));
   const PRIVACY = "/privacy-policy.html";
   const IOS = "https://apps.apple.com/sg/app/le-meow/id6763483119";
   const ANDROID = "https://play.google.com/store/apps/details?id=com.meow.lemeow";
@@ -624,6 +643,8 @@
     let doneTopic = "";
     let sending = false;
     let touched = !!sel.topic;
+    let turnstileToken = "";
+    let turnstileWidget = null;
     const solo = sel.brand.id === W.id;
     const J = brand.topics.length;
     const many = J > 6;
@@ -742,7 +763,7 @@
         solo ? "Get in touch" : esc(brand.title)
       }</h2><p class="summary">${esc(brand.summary)}</p><form class="lead"><fieldset>${serviceSel}<label>I'm interested in<select name="topic">${options(brand)
         .map((o) => `<option${o === topic ? " selected" : ""}>${esc(o)}</option>`)
-        .join("")}</select></label><label>Your name<input name="name" autocomplete="name" required maxlength="100" placeholder="Full name"></label><label>Email or phone number<input name="contact" autocomplete="email" required maxlength="254" placeholder="Email or mobile" autocapitalize="none" spellcheck="false"></label><label>Message <span>(optional)</span><textarea name="message" rows="2" maxlength="1500" placeholder="How can we help?"></textarea></label><div style="position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden;" aria-hidden="true"><label>Website <input type="text" name="hp_website" tabindex="-1" autocomplete="off" value=""></label></div><label class="consent"><input type="checkbox" required name="consent"><span>I agree that Le Meow may contact me about this enquiry. <a href="${PRIVACY}" rel="noopener noreferrer" target="_blank">Privacy policy</a></span></label><p class="error" role="alert" hidden></p><button class="pill" type="submit">Send enquiry</button></fieldset></form>`;
+        .join("")}</select></label><label>Your name<input name="name" autocomplete="name" required maxlength="100" placeholder="Full name"></label><label>Email or phone number<input name="contact" autocomplete="email" required maxlength="254" placeholder="Email or mobile" autocapitalize="none" spellcheck="false"></label><label>Message <span>(optional)</span><textarea name="message" rows="2" maxlength="1500" placeholder="How can we help?"></textarea></label><div style="position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden;" aria-hidden="true"><label>Website <input type="text" name="hp_website" tabindex="-1" autocomplete="off" value=""></label></div><label class="consent"><input type="checkbox" required name="consent"><span>I agree that Le Meow may contact me about this enquiry. <a href="${PRIVACY}" rel="noopener noreferrer" target="_blank">Privacy policy</a></span></label>${TURNSTILE_SITE_KEY ? `<div class="turnstile" data-turnstile></div>` : ""}<p class="error" role="alert" hidden></p><button class="pill" type="submit">Send enquiry</button></fieldset></form>`;
       const form = $("form", panel);
       form.addEventListener("focusin", () => (touched = true));
       $("select[name=topic]", panel).addEventListener("change", (e) => {
@@ -764,7 +785,48 @@
         $(".summary", panel).textContent = brand.summary;
       });
       form.addEventListener("submit", submit);
+      if (TURNSTILE_SITE_KEY) mountTurnstile();
     }
+
+    function mountTurnstile() {
+      const box = $("[data-turnstile]", panel);
+      const btn = $("button[type=submit]", panel);
+      if (!box || !btn) return;
+      turnstileToken = "";
+      btn.disabled = true;
+      loadTurnstile()
+        .then((ts) => {
+          if (!document.contains(box)) return;
+          turnstileWidget = ts.render(box, {
+            sitekey: TURNSTILE_SITE_KEY,
+            action: "enquiry",
+            callback: (token) => {
+              turnstileToken = token;
+              if (!sending) btn.disabled = false;
+            },
+            "expired-callback": () => {
+              turnstileToken = "";
+              btn.disabled = true;
+            },
+            "error-callback": () => {
+              turnstileToken = "";
+              btn.disabled = true;
+              showError("The security check didn’t load. Refresh the page and try again.");
+            },
+          });
+        })
+        .catch(() => showError("The security check didn’t load. Check your connection, then refresh the page."));
+    }
+
+    const resetTurnstile = () => {
+      if (!TURNSTILE_SITE_KEY || turnstileWidget == null || !window.turnstile) return;
+      turnstileToken = "";
+      try {
+        window.turnstile.reset(turnstileWidget);
+      } catch {}
+      const btn = $("button[type=submit]", panel);
+      if (btn) btn.disabled = true;
+    };
 
     const showError = (msg) => {
       const p = $(".error", panel);
@@ -781,6 +843,7 @@
       if (!data.name) return showError("Enter your name so we know who to contact.");
       if (!validContact(data.contact)) return showError("Enter an email address, an 8-digit Singapore number or a phone number with country code.");
       if (!data.consent) return showError("Tick the box so we may contact you about this enquiry.");
+      if (TURNSTILE_SITE_KEY && !turnstileToken) return showError("Please wait for the security check above to finish.");
       const finish = () => {
         video?.pause();
         doneTopic = topic;
@@ -802,7 +865,11 @@
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json", "X-Site-Api-Key": API_KEY },
           // hp_website: spam trap, sent next to data; the API ignores enquiries where it is filled (people never see it).
-          body: JSON.stringify({ data: { name: data.name, email: isEmail ? data.contact : "", phone: isEmail ? "" : data.contact, message }, hp_website: data.hp }),
+          body: JSON.stringify({
+            data: { name: data.name, email: isEmail ? data.contact : "", phone: isEmail ? "" : data.contact, message },
+            hp_website: data.hp,
+            ...(TURNSTILE_SITE_KEY ? { "cf-turnstile-response": turnstileToken } : {}),
+          }),
           signal: AbortSignal.timeout(18000),
         });
         const json = await res.json().catch(() => ({}));
@@ -819,6 +886,7 @@
         if (!done) {
           fs.disabled = false;
           btn.textContent = "Send enquiry";
+          resetTurnstile(); // a token is single-use: get a fresh one before the next try
         }
       }
     }

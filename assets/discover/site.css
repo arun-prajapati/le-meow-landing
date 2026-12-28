@@ -141,3 +141,18 @@ footer .sister-sites span { font-weight: 700; color: #fff; }
 .menu-foot { flex: none; padding-top: 16px; border-top: 1px solid var(--edge); }
 .menu-foot .pill { width: 100%; font-size: 13px; }
 @media (max-width: 760px) { .menu-head { padding-bottom: 16px; } .menu-foot { padding-top: 14px; } }
+
+/* Cookie notice (js/consent.js, security audit L5): a plain bar at the bottom, Decline and Accept with the same weight.
+   On phones it sits above the bottom tab bar. */
+.cookie-notice { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; padding: 16px var(--pad); background: #fff; border-top: 1px solid var(--edge); color: var(--ink); font-size: 15px; line-height: 1.5; }
+.cookie-notice[hidden] { display: none; }
+.cookie-notice p { max-width: 760px; }
+.cookie-notice a { text-decoration: underline; text-underline-offset: 3px; }
+.cookie-actions { display: flex; flex: none; gap: 10px; }
+.cookie-actions button { min-width: 124px; min-height: 46px; padding: 0 22px; border: 1px solid var(--ink); border-radius: 3px; background: #fff; color: var(--ink); font: 700 13px/1.2 DM, Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase; transition: background .2s, color .2s; }
+.cookie-actions button:hover, .cookie-actions button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+@media (max-width: 760px) {
+  .cookie-notice { bottom: calc(67px + env(safe-area-inset-bottom)); padding: 14px var(--pad); font-size: 14px; }
+  .cookie-actions { width: 100%; }
+  .cookie-actions button { flex: 1; min-width: 0; }
+}

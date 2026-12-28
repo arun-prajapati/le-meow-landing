@@ -27,14 +27,10 @@
     <link rel="preload" as="font" type="font/woff" href="/assets/discover/fonts/display.woff" crossorigin />
     <link rel="preload" as="font" type="font/woff" href="/assets/discover/fonts/word.woff" crossorigin />
     <link rel="stylesheet" href="/assets/discover/discover.css" />
-    <link rel="stylesheet" href="/assets/discover/site.css?v=20261228a" />
+    <link rel="stylesheet" href="/assets/discover/site.css?v=20261228d" />
     <link rel="stylesheet" href="/assets/atelier/atelier.css?v=20261228a" />
-    <!-- Google tag (gtag.js) -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-WNKWHLFBDP"
-    ></script>
-    <script src="/js/csp/ga.js?v=20261228c"></script>
+    <!-- Google Analytics: js/csp/ga.js loads gtag.js only after Accept in the cookie notice (js/consent.js) -->
+    <script src="/js/csp/ga.js?v=20261228d"></script>
     <meta property="og:site_name" content="Le Meow" />
     <meta property="og:locale" content="en_SG" />
     <meta property="og:image" content="https://lemeow.meowadvancedintelligence.com/images/og-image.png" />
@@ -361,6 +357,7 @@
             <a href="/blog.html">Blog</a>
             <button data-open="contact" data-topic="Meow Solutions">Meow Solutions</button>
             <a href="/privacy-policy.html">Privacy policy</a>
+            <button type="button" data-cookie-settings>Cookie settings</button>
             <a href="/terms-and-conditions.html">Terms &amp; conditions</a>
           </div>
         </div>
@@ -386,7 +383,8 @@
       <button data-open="contact"><span aria-hidden="true" class="lm-icon" style="width:24px;height:24px;mask-image:url(/assets/discover/icons/cat.svg);-webkit-mask-image:url(/assets/discover/icons/cat.svg)"></span>Enquire</button>
       <a href="#membership"><span aria-hidden="true" class="lm-icon" style="width:24px;height:24px;mask-image:url(/assets/discover/icons/gift.svg);-webkit-mask-image:url(/assets/discover/icons/gift.svg)"></span>Rewards</a>
     </nav>
-    <script src="/assets/discover/discover.js?v=20261228a" defer></script>
+    <script src="/js/consent.js?v=20261228d" defer></script>
+    <script src="/assets/discover/discover.js?v=20261228d" defer></script>
     <script src="/assets/atelier/atelier.js?v=20261226d" defer></script>
   </body>
 </html>

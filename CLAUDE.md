@@ -49,6 +49,15 @@ Static site for Le Meow, Singapore (lemeow.meowadvancedintelligence.com). Plain 
   generated post is built from it.
 - Homepage "How Le Meow works" (#how-it-works, after Member privileges): plain server-rendered text on booking, tiers,
   rewards, wallet, vouchers and referrals, added for SEO audit 27 Dec 2.2. Keep it in the HTML; no prices in it.
+- Security audit 26/27 Dec (Website_Team_Tasks_2026-12-28.md):
+  - Cookie notice: js/consent.js on every page (banner, Accept/Decline of equal weight, privacy link, choice in
+    localStorage "lemeow-consent", footer "Cookie settings" button with data-cookie-settings). js/csp/ga.js sets Consent
+    Mode default denied and loads gtag.js only after Accept. Never add a static gtag.js <script> again.
+  - Turnstile: TURNSTILE_SITE_KEY in assets/discover/discover.js (public site key only; the secret stays on the API).
+    Empty = off. With a key: widget in the enquiry form, Send disabled until it passes, token sent as
+    cf-turnstile-response next to hp_website, reset after each try. Keep hp_website and the consent box.
+  - Don't add any third-party script, pixel or embed without telling the client first (privacy notice, store forms
+    and the CSP change with it). Cloudflare adds its own Web Analytics beacon (static.cloudflareinsights.com).
 - No inline scripts or on* handlers (CSP script-src has no 'unsafe-inline' since 28 Dec 2026). Put code in a .js file
   (the old inline blocks live in /js/csp/); for image fallbacks use data-fallback (see other Meow sites' img-fallback.js).
   /tours/ (client tour packages) is the exception: nginx gives it its own CSP that still allows inline code.
