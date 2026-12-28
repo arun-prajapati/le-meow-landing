@@ -49,6 +49,9 @@ Static site for Le Meow, Singapore (lemeow.meowadvancedintelligence.com). Plain 
   generated post is built from it.
 - Homepage "How Le Meow works" (#how-it-works, after Member privileges): plain server-rendered text on booking, tiers,
   rewards, wallet, vouchers and referrals, added for SEO audit 27 Dec 2.2. Keep it in the HTML; no prices in it.
+- No inline scripts or on* handlers (CSP script-src has no 'unsafe-inline' since 28 Dec 2026). Put code in a .js file
+  (the old inline blocks live in /js/csp/); for image fallbacks use data-fallback (see other Meow sites' img-fallback.js).
+  /tours/ (client tour packages) is the exception: nginx gives it its own CSP that still allows inline code.
 - nginx returns 404 for repo/tooling files (`.claude/`, `.agents/`, `.vscode/`, `scripts/`, `*.md`, `skills-lock.json`).
   Add any new non-website file or folder to those rules.
 - The old site is on branch `backup/master-old-design`.

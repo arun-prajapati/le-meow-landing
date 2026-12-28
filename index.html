@@ -1,15 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <script>
-      if (window.location.pathname.replace(/\/+$/, "") === "/openapp") {
-        window.location.replace(
-          "https://lemeowapis.meowadvancedintelligence.com/openapp" +
-            window.location.search +
-            window.location.hash,
-        );
-      }
-    </script>
+    <script src="/js/csp/openapp.js?v=20261228c"></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Le Meow - Beauty Booking App Singapore &amp; Rewards</title>
@@ -42,14 +34,7 @@
       async
       src="https://www.googletagmanager.com/gtag/js?id=G-WNKWHLFBDP"
     ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-      gtag("config", "G-WNKWHLFBDP");
-    </script>
+    <script src="/js/csp/ga.js?v=20261228c"></script>
     <meta property="og:site_name" content="Le Meow" />
     <meta property="og:locale" content="en_SG" />
     <meta property="og:image" content="https://lemeow.meowadvancedintelligence.com/images/og-image.png" />
