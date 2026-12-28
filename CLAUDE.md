@@ -43,6 +43,11 @@ Static site for Le Meow, Singapore (lemeow.meowadvancedintelligence.com). Plain 
   `error_page 404 /404.html;`), then `nginx -t && nginx -s reload`. Keep the two in sync.
 - Deploy: `git pull --ff-only origin master`, then `node scripts/generate-blog-pages.mjs` (it rewrites index.html, blog.html,
   sitemap.xml and blogs/ on the server; discard those three files before the next pull). Purge Cloudflare after a deploy.
+- /blog-post.html is only the generator's template: with a real slug it 301s to /blogs/<slug>.html; with a missing or
+  unknown slug it returns 404 (nginx and .htaccess, SEO audit 27 Dec 2.5). Don't put noindex in blog-post.html: every
+  generated post is built from it.
+- Homepage "How Le Meow works" (#how-it-works, after Member privileges): plain server-rendered text on booking, tiers,
+  rewards, wallet, vouchers and referrals, added for SEO audit 27 Dec 2.2. Keep it in the HTML; no prices in it.
 - nginx returns 404 for repo/tooling files (`.claude/`, `.agents/`, `.vscode/`, `scripts/`, `*.md`, `skills-lock.json`).
   Add any new non-website file or folder to those rules.
 - The old site is on branch `backup/master-old-design`.

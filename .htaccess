@@ -21,6 +21,8 @@ ErrorDocument 404 /404.html
     RewriteCond %{QUERY_STRING} (?:^|&)slug=([a-z0-9-]+)(?:&|$)
     RewriteCond %{DOCUMENT_ROOT}/blogs/%1.html -f
     RewriteRule ^blog-post\.html$ /blogs/%1.html? [R=301,L]
+    # Any other /blog-post.html (missing or unknown slug) is not a page: 404 (SEO audit 27 Dec 2.5; same rule as nginx)
+    RewriteRule ^blog-post\.html$ - [R=404,L]
 </IfModule>
 
 # Set correct Content-Type for deep-link files
