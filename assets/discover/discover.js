@@ -67,6 +67,11 @@
     ["The Tea Room", "1 bedroom · Study · Balcony", TC + "tea.html", TC + "photos/tea.webp"],
     ["Fern Studios", "Beauty salon & dental clinic", TC + "fern.html", TC + "photos/fern.webp"],
     ["Block 74A", "Four-room home · 13 stops", "/tours/74a/", "/assets/atelier/tours/74a-day.webp"],
+    ["MODE Aesthetics", "Aesthetics clinic · The Centrepoint", "/tours/mode-centrepoint/", "/assets/atelier/tours/mode-centrepoint-a.webp"],
+    ["Singapore House", "Good Class Bungalow", "/tours/singapore-house/", "/assets/atelier/tours/singapore-house-a.webp"],
+    ["ONLY Aesthetics", "Aesthetics clinic · Holland Village", "/tours/only-holland-village/", "/assets/atelier/tours/only-holland-village-a.webp"],
+    ["Pilates Studio", "Pilates studio · Orchard", "/tours/orchard-pilates/", "/assets/atelier/tours/orchard-pilates-a.webp"],
+    ["Activ Co", "Fitness studio · WoodSquare", "/tours/activ-co-woodsquare/", "/assets/atelier/tours/activ-co-woodsquare-a.webp"],
   ];
   /* Phone menu: 2-column photo grid (client's mockup): 360° badge, play button, name. */
   const tourRows = () =>

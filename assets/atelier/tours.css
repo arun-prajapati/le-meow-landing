@@ -45,6 +45,10 @@
 .tr-player video { display: block; width: 100%; max-height: 78dvh; aspect-ratio: 16 / 9; background: #0c0a08; }
 .tr-player .tr-close { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: 1px solid #ffffff80; border-radius: 50%; color: #fff; }
 .tr-player .tr-close:hover { background: #ffffff1f; }
+/* Portrait films (9:16): a narrow player sized to the video, not a wide letterbox */
+.tr-player.portrait { width: fit-content; }
+.tr-player.portrait video { width: auto; height: min(76dvh, 780px); max-width: calc(100vw - 32px); aspect-ratio: 9 / 16; margin: 0 auto; }
+.tr-player.portrait header { max-width: min(439px, calc(100vw - 32px)); box-sizing: border-box; }
 
 @media (max-width: 1050px) {
   .tr-foot { grid-template-columns: 1fr; }

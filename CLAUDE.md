@@ -116,12 +116,21 @@ Static site for Le Meow, Singapore (lemeow.meowadvancedintelligence.com). Plain 
   URL, not from us. Their extras (Panoramas/, Finished renders/, Project links.csv) are not published.
 - `tours/74a/index.html` is the client's earlier Block 74A Day & Night tour: one self-contained file, published
   unchanged. It replaced "Walnut & Stone" (`tours/walnut-stone/`, removed 26 Dec 2026; still in git history).
+- Five more client tours (Dec 2026), each published unchanged from the client's package under tours/<slug>/:
+  `mode-centrepoint` (MODE Aesthetics, The Centrepoint; their website/ folder only, not the le-meow-app bundle),
+  `singapore-house` (Good Class Bungalow), `only-holland-village` (ONLY Aesthetics), `orchard-pilates` (Pilates studio,
+  Orchard) and `activ-co-woodsquare` (Activ Co). Their one change: the header's name block is wrapped in
+  `a.lm-back` (‹ + name) to `/360-tours.html#<slug>`, plus a small `<style>` that shrinks the ‹ on phones so the
+  client's header spacing holds. Activ Co's tour.mp4 is a spherical 360° file, so the page has no Watch video for it;
+  Singapore House has no film. MODE's walk.mp4 is portrait (rotated in the file).
+- Block 74A: the client's Play tour jumped back to the foyer when started on the opening Living room view; one line in
+  tours/74a/index.html (`toggle()`) now starts from the room on screen. Keep this when the client sends a new version.
 - Don't edit the client's files beyond one change: their back link ("‹ LE MEOW") points to `/360-tours.html#<id>`
   (collection pages: was `./index.html#<id>`; Block 74A: its brand label was turned into that link). Redo this when the
   client sends a new version. Don't add the site menu to them or add them to sitemap.xml. Addresses in the collection are location references only (their disclaimer).
 - Our page for them is `/360-tours.html`, laid out like the client's portfolio PDF: per project a number, name, type,
   location reference, Day and Night renders, the client's description, and Watch video (plays the MP4 in a dialog on
-  the page) / 360° tour / 3D plan (open the client's pages in the same tab; their back link returns here). The top is kept minimal: eyebrow, H1, one
+  the page; portrait films get a narrow 9:16 player, detected from the video) / 360° tour / 3D plan (open the client's pages in the same tab; their back link returns here). The top is kept minimal: eyebrow, H1, one
   line and the All / Homes / Commercial filter (no back link, jump list or PDF link). The client's disclaimer is at the end. It is generated: edit the list in `scripts/make-tours-page.py` and run
   `python3 scripts/make-tours-page.py` (it reuses gallery.html's head, header and footer). Styles and script:
   `assets/atelier/tours.css`, `tours.js`. Renders: `assets/atelier/tours/<id>-day.webp` / `-night.webp` (1200x800,

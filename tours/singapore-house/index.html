@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#191611">
+<meta name="description" content="An interactive architectural visualisation of a Singapore Good Class Bungalow across four floors.">
+<title>Singapore House · 360° Walkthrough</title>
+<link rel="icon" href="data:,">
+<style>@font-face{font-family:House;src:url('assets/CormorantGaramond.woff') format('woff');font-display:swap}
+@font-face{font-family:Caption;src:url('assets/DMSans.woff') format('woff');font-display:swap}
+:root{color-scheme:dark;--edge:clamp(26px,3.8vw,84px);--top:max(28px,env(safe-area-inset-top));--foot:max(31px,env(safe-area-inset-bottom));--serif:House,Georgia,serif;--cream:#faf7ef;--blur:blur(18px) saturate(1.12);--line:1px solid rgba(255,255,255,.38);--ctrl:46px;--thumb:clamp(126px,10.9vw,178px);--r:12px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body,html{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;color:#fff;background:#24211c;font:16px/1.45 Caption,Arial,sans-serif}
+body{-webkit-user-select:none;user-select:none}
+button{font:inherit;background:none;border:0;color:inherit;cursor:pointer;padding:0;touch-action:manipulation;transition:background .2s,color .2s,border-color .2s,opacity .2s;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+button:disabled{cursor:default;opacity:.4}
+button:focus-visible,a:focus-visible{outline:3px solid #d6a365;outline-offset:3px}
+button>*{pointer-events:none}
+button svg,#hint svg{display:block;height:21px;width:21px}
+[hidden]{display:none!important}
+#tour,#stage,#view,#curtain,#shade,#markers{position:absolute;inset:0;width:100%;height:100%}
+#tour{isolation:isolate;overflow:hidden}
+#stage{touch-action:none;cursor:grab;outline:0;background-position:center;background-size:cover}
+#stage:active{cursor:grabbing}#view{display:block}
+#curtain{opacity:0;pointer-events:none;background:#221b14;transition:opacity .28s}
+.changing #curtain{opacity:.58;transition-duration:.17s}
+#shade{pointer-events:none;background:linear-gradient(180deg,rgba(13,12,9,.55),rgba(16,14,11,.12) 16%,transparent 28%,transparent 52%,rgba(17,13,8,.12) 64%,rgba(15,13,10,.49) 81%,rgba(13,11,8,.85) 100%)}
+header,footer,#hint,#markers,#shade{transition:opacity .35s}
+header,footer{position:absolute;left:max(var(--edge),env(safe-area-inset-left));right:max(var(--edge),env(safe-area-inset-right));pointer-events:none}
+header{top:var(--top);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.identity,.hud,#tools,.rail,nav,#zooms,#hint,#strip,.meta,.head,.options,.guide{display:flex;align-items:center}
+.identity{gap:15px;text-shadow:0 2px 9px #241c132f}
+.mark{height:50px;width:54px;filter:drop-shadow(0 1px 2px #221a1238)}
+.identity strong{font:400 clamp(29px,2.2vw,38px)/1 var(--serif);letter-spacing:-.04em;display:block}
+.identity span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.24em;margin:7px 0 0 1px}
+nav,#tools,.rail{pointer-events:auto;gap:10px}
+.glass{border:var(--line);background:#1c18134f;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:0 2px 15px #1711090a}
+.circle,.pill,#zooms{height:var(--ctrl);border-radius:90px}
+.circle{width:var(--ctrl)}
+.pill{padding:0 19px;gap:10px;font-size:15px;white-space:nowrap}
+#play{position:relative;overflow:hidden}#play i{position:absolute;bottom:0;left:0;height:2px;width:100%;background:#fff;transform-origin:left;transform:scaleX(0)}
+#playIcon svg{width:17px}
+#zooms{gap:0;overflow:hidden}#zooms button{width:var(--ctrl);height:100%}#zooms b{height:16px;width:1px;background:#ffffff50;flex-shrink:0}
+#hint,#loading,#fail{position:absolute;left:50%;transform:translate(-50%,-50%);white-space:nowrap;border-radius:60px;gap:9px;pointer-events:none}
+#hint{top:calc(var(--top) + 27px);color:white;font-size:14px;text-shadow:0 1px 6px #0009;letter-spacing:.01em;background:#16130f3b;padding:7px 15px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#hint svg{width:27px;height:24px}
+#hint.off{opacity:0}
+#loading,#fail{top:48%;display:flex;align-items:center;background:#1e1916cb;padding:12px 20px}
+#fail{pointer-events:auto}#fail button{font-size:14px}
+.spinner{width:20px;aspect-ratio:1;border:2px solid #ffffff62;border-top-color:white;border-radius:50%;animation:turn 1s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+footer{bottom:var(--foot)}
+.hud{justify-content:space-between;gap:14px;align-items:flex-end;margin:0 0 clamp(20px,3vh,42px)}
+.meta{font-size:12px;letter-spacing:.19em;text-transform:uppercase;gap:15px;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px #0006}
+.meta em{height:1px;background:#ffffffaf;width:47px}
+#count{letter-spacing:.13em}
+#label{text-shadow:0 2px 14px #160f094d}
+h1,h2,h3,p{margin:0;font-weight:400}
+h1{font:400 clamp(55px,5.2vw,99px)/.98 var(--serif);letter-spacing:-.048em;margin:10px 0 0 -3px}
+#tools{padding-bottom:3px}
+.rail{gap:clamp(14px,1.45vw,32px)}
+.rail .circle{background:#221f192e}
+.rail svg{width:25px;height:25px}
+.scroll{min-width:0;flex:1;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;padding:4px;mask-image:linear-gradient(90deg,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 94%,transparent)}
+.scroll.end{mask-image:none;-webkit-mask-image:none}
+.scroll::-webkit-scrollbar{display:none}
+#strip{gap:clamp(10px,1vw,22px);width:max-content}
+.tile{height:clamp(72px,6.2vw,104px);width:var(--thumb);overflow:hidden;border-radius:var(--r);position:relative;isolation:isolate;background:#44362a;box-shadow:0 4px 12px #150e061f}
+.tile:before{content:'';inset:0;position:absolute;background:linear-gradient(180deg,#0f0c0910 25%,#0c090685 78%,#0d0a07aa);z-index:1}
+.tile:after{content:'';inset:0;position:absolute;border:1px solid #ffffff40;border-radius:inherit;z-index:1}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s,filter .45s;filter:saturate(.82) brightness(.93)}
+.tile strong{position:absolute;bottom:8px;left:10px;right:6px;font-size:clamp(13px,1vw,16px);font-weight:400;text-align:left;letter-spacing:-.01em;text-shadow:0 1px 3px #0007;line-height:1.12;z-index:2}
+.tile[aria-current=true]{outline:2px solid #fff;outline-offset:2px}
+.tile[aria-current=true] img{filter:none}
+#markers{pointer-events:none}
+.spot,.pin{position:absolute;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;pointer-events:auto;outline-offset:1px}
+.spot{touch-action:none}
+.spot>i{width:34px;height:34px;border-radius:50%;background:#29211945;box-shadow:0 2px 14px #0003;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);border:1px solid #ffffffe6;display:grid;place-items:center;transition:transform .3s}
+.spot>i:after{content:'';width:12px;height:12px;background:#fffefa;border-radius:50%;box-shadow:0 1px 6px #0004}
+.spot>i:before{content:'';position:absolute;inset:-7px;border:1px solid #ffffffa3;border-radius:50%;animation:ring 3.5s ease-out infinite}
+.spot>span,.pin span{position:absolute;bottom:calc(100% + 4px);padding:6px 12px;background:#191713aa;border:1px solid #ffffff40;border-radius:28px;color:white;font-size:14px;line-height:1.25;white-space:nowrap;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:opacity .2s}
+.spot>span{opacity:0}.spot.label>span,.spot:focus-visible>span,.spot:hover>span{opacity:1}
+@keyframes ring{0%{transform:scale(.72);opacity:0}32%{opacity:.88}80%,100%{transform:scale(1.3);opacity:0}}
+#show{position:absolute;right:var(--edge);bottom:var(--foot);display:none;background:#1d191475}
+.clean #show{display:inline-flex;opacity:.7}
+.clean header,.clean footer,.clean #markers,.clean #hint,.clean #shade,.changing #markers{opacity:0;visibility:hidden}
+.clean #show:hover{opacity:1}
+dialog{border:none;border-radius:24px;box-shadow:0 25px 120px #160e0844;background:#f7f4ed;color:#2b261f;width:min(970px,94vw);max-width:96vw;max-height:90dvh;padding:0;overscroll-behavior:contain}
+dialog::backdrop{background:#120f0b85;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+#panel{padding:clamp(21px,3vw,40px)}.head{justify-content:space-between;gap:10px;margin-bottom:22px}.head .close{border:1px solid #a39b8f}
+.over{text-transform:uppercase;font-size:12px;letter-spacing:.19em;color:#746249}
+h2{font:400 clamp(38px,4.1vw,62px)/1 var(--serif);letter-spacing:-.04em;margin-top:6px}
+.options{gap:7px;flex-wrap:wrap;margin-bottom:18px}.options button,.planLabel,.refLink{font-size:15px;min-height:43px;border-radius:50px;border:1px solid #cfc7bb;padding:8px 15px;gap:9px}
+.options button.active,.planLabel.active{background:#2c261f;border-color:#2c261f;color:#fff}
+.planframe{background:#fff;border-radius:14px;padding:12px;border:1px solid #ded9d0}
+.plan{position:relative}.plan img{display:block;width:100%;height:auto}
+.pin{width:36px;height:36px;background:#6d5337;color:white;border:2px solid white;box-shadow:0 2px 6px #1f140749;font-size:14px;font-variant-numeric:tabular-nums}
+.pin.active{background:#18130e;outline:3px solid #c5975d}
+.pin span{display:none;background:#26211b}
+.pin:hover,.pin:focus-visible{z-index:3}.pin:focus-visible span,.pin:hover span{display:block}
+#legend{display:flex;gap:8px 10px;flex-wrap:wrap;margin-top:18px}
+.planLabel b{font-size:13px;font-weight:400;opacity:.8}
+.credits{font-size:13px;color:#6b5f51;margin-top:20px;line-height:1.55}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.details p,.guide p{font-size:16px;line-height:1.6;color:#494137}
+.details img{width:100%;height:auto;max-height:55dvh;object-fit:contain;border-radius:9px;display:block}
+.details .flat{object-fit:cover;aspect-ratio:1.5;min-height:185px}
+h3{font:400 30px/1 var(--serif);letter-spacing:-.03em;margin-bottom:8px}
+.guide{margin-top:22px;border-top:1px solid #d1c8bc;padding-top:20px;gap:18px;align-items:flex-start}
+.guide svg{width:34px;height:34px;flex-shrink:0}
+.details .mini{margin:11px 0 0;font-size:13px;color:#64594e}
+.details .over{margin-bottom:12px}
+.details .small{font-size:14px;margin-top:15px}
+.guide p{font-size:15px}
+noscript div{position:fixed;inset:0;background:#26211b;display:grid;place-items:center;padding:35px;z-index:99}
+@media(hover:hover){button.glass:not(:disabled):hover,#zooms button:not(:disabled):hover{background:#f9f5eb;color:#211d17;border-color:#f9f5eb}.tile:hover img{transform:scale(1.07);filter:none}.spot:hover>i{transform:scale(1.14)}.pin:hover,.options button:hover,.planLabel:hover,.close:hover{background:#423628;color:white}}
+@media(max-width:920px){
+:root{--ctrl:43px;--top:max(20px,env(safe-area-inset-top));--foot:max(24px,env(safe-area-inset-bottom));--edge:24px}
+#hint{top:calc(var(--top) + 79px)}
+#tools,nav{gap:7px}.mark{width:43px}.identity{gap:10px}.identity strong{font-size:26px}.identity span{font-size:9px}
+h1{font-size:clamp(44px,6vw,58px)}
+.pill{font-size:14px;padding:0 15px}.rail{gap:12px}.spot>span{font-size:13px}.meta{font-size:11px}
+}
+@media(max-width:700px){
+:root{--edge:18px;--top:max(17px,env(safe-area-inset-top));--foot:max(18px,env(safe-area-inset-bottom));--ctrl:42px;--thumb:110px;--r:9px}
+.identity strong{font-size:24px;white-space:nowrap}.identity span{font-size:8px;letter-spacing:.22em;margin-top:5px}.mark{width:34px;height:40px}.identity{gap:7px}
+#floor span{display:none}#floor{padding:0;width:var(--ctrl)}nav{gap:6px}
+#hint{top:calc(var(--top) + 78px);font-size:13px}
+#tools{padding:0;gap:6px}#zooms{display:none}
+.hud{align-items:center;gap:5px;margin-bottom:17px;position:relative}
+#name{font-size:clamp(35px,8vw,49px);margin:7px 0 0 -1px;line-height:1.04}
+#label{min-width:0}.meta{gap:8px;font-size:10px;letter-spacing:.13em}.meta em{width:23px}
+#play{width:var(--ctrl);padding:0 0 0 1px}#playText{display:none}.rail{gap:9px}
+.tile{height:67px}.tile strong{font-size:12px;left:7px;bottom:7px}
+.rail .circle{width:35px;height:45px;background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.rail{margin:0 -8px}
+.spot>i{width:29px;height:29px}.spot>i:after{width:10px;height:10px}
+.spot>span{bottom:100%;font-size:13px;padding:5px 10px}
+#shade{background:linear-gradient(180deg,#0c0a078c,transparent 24%,transparent 55%,#100d091a 65%,#100d0973 81%,#100d09d9)}
+dialog{width:94vw;border-radius:19px}.details{grid-template-columns:1fr;gap:18px}.details img{max-height:37dvh}
+#panel{padding:18px}.head{margin-bottom:16px}.over{font-size:11px}.head .close{align-self:flex-start}
+.options{gap:4px;display:grid;grid-template-columns:1fr 1fr;margin-bottom:12px}.options button{font-size:14px;padding:8px 7px;min-height:40px}
+.pin{height:32px;width:32px;font-size:13px}
+#legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:14px}.planLabel{min-height:45px;white-space:normal;padding:7px;gap:5px;font-size:14px;line-height:1.18}
+.planframe{padding:5px}.guide{gap:10px}.guide svg{display:none}.pin span{visibility:hidden}
+}
+@media(max-width:530px){#reset{display:none}#tools{gap:7px}#hide,#play{background-color:#1a160f5c}#name{font-size:clamp(32px,9vw,44px)}}
+@media(max-width:379px){:root{--edge:14px;--ctrl:39px}.identity .mark{display:none}.identity strong{font-size:22px}.meta{font-size:10px}#name{font-size:8.6vw}}
+@media(max-height:570px) and (orientation:landscape){
+:root{--top:12px;--edge:21px;--foot:12px;--thumb:101px;--ctrl:37px;--r:8px}
+.mark{width:35px;height:34px}.identity strong{font-size:21px}.identity span{font-size:8px;margin-top:3px}.identity{gap:6px}
+.tile{height:54px}.tile strong{font-size:12px;bottom:5px;left:6px}.meta{font-size:10px}#hint{display:none}.hud{margin-bottom:8px}.rail{gap:10px}#name{font-size:34px;margin-top:3px}
+#tools{padding-bottom:0}.pill{font-size:13px;padding:0 13px}#panel{padding:16px 22px}.head{margin-bottom:12px}h2{font-size:32px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+<!--
+Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+<style>/* Le Meow back link: smaller on phones so the client header keeps its spacing */@media (max-width:560px){a.lm-back{gap:3px!important}a.lm-back>svg{width:16px!important;height:16px!important;margin-left:-8px}}</style></head><body>
+<main id="tour" aria-label="Singapore House virtual tour">
+<div id="stage" role="application" aria-label="Panorama. Drag or use the arrow keys to look around. Use plus and minus to zoom." tabindex="0">
+<canvas id="view"></canvas><div id="curtain"></div>
+</div>
+<div id="shade"></div>
+<div id="markers"></div>
+<header>
+<a class="lm-back" href="/360-tours.html#singapore-house" aria-label="All 360° tours" style="display:flex;align-items:center;gap:10px;pointer-events:auto;color:inherit;text-decoration:none;min-width:0"><svg viewBox="0 0 24 24" aria-hidden="true" style="flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 4px #0007)"><path d="M15 5l-7 7 7 7"/></svg><div class="identity">
+<svg class="mark" viewBox="0 0 54 50" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+<path d="M2 16v27m4-29v26m4-29v27m4-29v27m4-28v27m4-28v27m4-28v27m4-28v27m4-28v27m4-28v27m4-28v27m4-29v27m4-30v27"/>
+<path d="M2 44q11-8 25-5t23-7M2 10Q9 3 19 3m13 39q10 0 18-5" stroke-width="1.2"/></svg>
+<div><strong>Singapore House</strong><span>Good Class Bungalow</span></div>
+</div></a>
+<nav>
+<button id="floor" class="glass pill" aria-label="Floor plan" title="Floor plan" data-icon="plan"><span>Floor plan</span></button>
+<button id="about" class="glass circle" aria-label="Room details and tour guide" title="Room details and tour guide" data-icon="info"></button>
+<button id="full" class="glass circle" aria-label="Full screen" title="Full screen" data-icon="full"></button>
+</nav>
+</header>
+<div id="hint"><span data-icon="orbit"></span><span id="hintText">360°  ·  Drag to explore</span></div>
+<div id="loading" role="status" hidden><span class="spinner"></span><span>Opening view</span></div>
+<div id="fail" hidden><span>This panorama could not load.</span><button class="glass pill" id="retry">Try again</button></div>
+<footer>
+<section class="hud">
+<div id="label" aria-live="polite" aria-atomic="true">
+<div class="meta"><span id="level"></span><em></em><span id="count"></span></div>
+<h1 id="name"></h1>
+</div>
+<div id="tools">
+<button id="play" title="Play guided tour" aria-label="Play guided tour" aria-pressed="false" class="glass pill"><span id="playIcon" data-icon="play"></span><span id="playText">Auto tour</span><i></i></button>
+<div id="zooms" class="glass"><button id="out" aria-label="Zoom out" title="Zoom out" data-icon="minus"></button><b></b><button id="in" aria-label="Zoom in" title="Zoom in" data-icon="plus"></button></div>
+<button class="glass circle" id="reset" aria-label="Reset view" title="Reset view" data-icon="reset"></button>
+<button class="glass circle" id="hide" aria-label="Hide controls" title="Hide controls" data-icon="eye"></button>
+</div>
+</section>
+<div class="rail">
+<button id="prev" class="circle glass" aria-label="Previous space" title="Previous space" data-icon="left"></button>
+<div class="scroll" id="scroll" role="navigation" aria-label="All 15 spaces"><div id="strip"></div></div>
+<button id="next" class="circle glass" aria-label="Next space" title="Next space" data-icon="right"></button>
+</div>
+</footer>
+<button id="show" class="circle glass" aria-label="Show controls" title="Show controls" data-icon="show"></button>
+</main>
+<dialog id="modal" aria-labelledby="heading">
+<div id="panel"><div class="head"><div><div class="over" id="over"></div><h2 id="heading"></h2></div>
+<button class="circle close" aria-label="Close" data-icon="close" autofocus></button></div>
+<div id="content"></div>
+</div>
+</dialog>
+<noscript><div>Open this tour in a browser with JavaScript enabled to explore all 15 spaces.</div></noscript>
+<script>const SCENES=[{"id":"pool","name":"Pool Terrace","level":"g","area":"99.45","note":"The terrace runs between the dining room and the pool. The curved screen follows the edge of the floor above, with a timber finish on the aluminium fins.","yaw":0,"pitch":-1,"fov":154,"links":[["living",32,-21],["dining",-42,-22],["deck",68,28]],"xy":[37.64,30.228],"ref":true},{"id":"living","name":"Family Living","level":"g","area":"118.96","note":"A cluster of low seats faces the media wall. The courtyard brings daylight into the middle of the house and separates the living room from the pool.","yaw":-1,"pitch":-8,"fov":119,"links":[["piano",-139,-8],["pool",103,-12],["dining",-85,-4]],"xy":[55.057,57.691],"ref":false},{"id":"piano","name":"Piano Gallery","level":"g","area":null,"note":"The grand piano sits below an opening to the floor above, between family living and the dry kitchen.","yaw":0,"pitch":-2,"fov":127,"links":[["living",88,-15],["dining",-65,-6],["lounge",-171,-11],["pond",157,-8]],"xy":[37.739,58.47],"ref":false},{"id":"dining","name":"Dining Room","level":"g","area":"55.91","note":"The ten-seat table sits between the wine cellar and the dry kitchen. The terrace is just beyond the dining area.","yaw":-2,"pitch":-7,"fov":114,"links":[["pool",57,-9],["piano",165,-10],["living",124,-9]],"xy":[19.232,40.94],"ref":false},{"id":"drive","name":"Arrival Court","level":"b","area":null,"note":"From the covered car park, a glazed entrance leads across a small pond. The planting sits beneath an opening in the ceiling.","yaw":-7,"pitch":-7,"fov":113,"links":[["pond",0,-10],["pool",116,-12]],"xy":[85.448,50.829],"ref":true},{"id":"pond","name":"Entrance Pond","level":"b","area":"24.76","note":"Pale stone slabs cross the water beside the entrance. The plans show a second, larger pond along the basement corridor.","yaw":-32,"pitch":-10,"fov":116,"links":[["gym",-151,-11],["drive",11,-18],["living",117,-11],["spa",-116,-6]],"xy":[70.619,51.358],"ref":true},{"id":"gym","name":"Private Gym","level":"b","area":"66.13","note":"The gym opens towards a planted light well. A broad, dark inlay runs along the floor, following the curve of the ceiling lights.","yaw":3,"pitch":-10,"fov":123,"links":[["spa",-26,-15],["pond",133,-13],["cinema",-59,-8]],"xy":[47.249,68.274],"ref":true},{"id":"spa","name":"Massage Room","level":"b","area":"20.18","note":"The massage room sits across the corridor from the gym. This view places the stone vanity from the design render here as a proposed detail.","yaw":-29,"pitch":-7,"fov":111,"links":[["cinema",-93,-11],["gym",-122,-12]],"xy":[35.33,37.261],"ref":true},{"id":"cinema","name":"Home Theatre","level":"b","area":"84.33","note":"Two curved rows of seating face the screen. A bar pantry opens off the rear of the room.","yaw":-23,"pitch":-9,"fov":129,"links":[["spa",124,-11],["pond",-130,-12]],"xy":[20.407,34.97],"ref":false},{"id":"lounge","name":"Family Lounge","level":"f","area":"48.33","note":"A second lounge occupies the landing between the guest rooms and the main suite. A narrow terrace runs along one side.","yaw":0,"pitch":-7,"fov":113,"links":[["suite",-89,-11],["living",143,-9],["penthouse",158,-20]],"xy":[57.986,66.059],"ref":false},{"id":"suite","name":"Main Bedroom","level":"f","area":"25.51","note":"The bedroom adjoins the private living room, the study and a walk-in wardrobe. The study looks out onto its own terrace.","yaw":4,"pitch":-7,"fov":113,"links":[["study",105,-10],["lounge",-80,-11]],"xy":[22.501,69.695],"ref":false},{"id":"study","name":"Garden Study","level":"f","area":"14.39","note":"A desk and two chairs sit within the curved corner of the study. The adjoining terrace wraps around the room.","yaw":1,"pitch":-6,"fov":115,"links":[["suite",-86,-10],["lounge",108,-12]],"xy":[20.264,42.021],"ref":false},{"id":"penthouse","name":"Attic Living","level":"a","area":"44.54","note":"A long sofa and a corner desk face the glazed edge of the house. A terrace runs around two sides of the room.","yaw":1,"pitch":-7,"fov":116,"links":[["deck",-8,-7],["bath",-103,-9],["study",117,-11]],"xy":[76.139,45.099],"ref":false},{"id":"bath","name":"Master Bath","level":"a","area":"29.90","note":"The freestanding bath sits between two dressing rooms and the outer wall. A separate shower and sauna complete the suite.","yaw":0,"pitch":-11,"fov":119,"links":[["penthouse",-151,-15],["study",-115,-12]],"xy":[19.587,66.319],"ref":false},{"id":"deck","name":"Sky Terrace","level":"a","area":"62.27","note":"The larger of the two attic terraces opens directly from the living room. The seating follows the outer edge of the house.","yaw":3,"pitch":-1,"fov":136,"links":[["penthouse",-111,-11],["pool",73,-10]],"xy":[81.911,17.273],"ref":false}], ASSET={"a.png":"assets/a.png","b.png":"assets/b.png","bath.webp":"assets/bath.webp","cinema.webp":"assets/cinema.webp","deck.webp":"assets/deck.webp","dining.webp":"assets/dining.webp","drive.jpg":"assets/drive.jpg","drive.webp":"assets/drive.webp","f.png":"assets/f.png","g.png":"assets/g.png","gym.jpg":"assets/gym.jpg","gym.webp":"assets/gym.webp","living.webp":"assets/living.webp","lounge.webp":"assets/lounge.webp","penthouse.webp":"assets/penthouse.webp","piano.webp":"assets/piano.webp","pond.jpg":"assets/pond.jpg","pond.webp":"assets/pond.webp","pool.jpg":"assets/pool.jpg","pool.webp":"assets/pool.webp","spa.jpg":"assets/spa.jpg","spa.webp":"assets/spa.webp","study.webp":"assets/study.webp","suite.webp":"assets/suite.webp","t-bath.webp":"assets/t-bath.webp","t-cinema.webp":"assets/t-cinema.webp","t-deck.webp":"assets/t-deck.webp","t-dining.webp":"assets/t-dining.webp","t-drive.webp":"assets/t-drive.webp","t-gym.webp":"assets/t-gym.webp","t-living.webp":"assets/t-living.webp","t-lounge.webp":"assets/t-lounge.webp","t-penthouse.webp":"assets/t-penthouse.webp","t-piano.webp":"assets/t-piano.webp","t-pond.webp":"assets/t-pond.webp","t-pool.webp":"assets/t-pool.webp","t-spa.webp":"assets/t-spa.webp","t-study.webp":"assets/t-study.webp","t-suite.webp":"assets/t-suite.webp"};
+'use strict';
+// The renderer samples a 2:1 panorama using a wide cylindrical projection.
+// The same projection and its inverse drive the canvas fallback and navigation points.
+const $ = id=>document.getElementById(id), rad=Math.PI/180, clamp=(x,l,h)=>Math.max(l,Math.min(h,x)),wrap=x=>((x+180)%360+360)%360-180;
+const stage=$('stage'), main=$('tour'), S=SCENES, N=S.length;
+let canvas=$('view'), gl,tex,cam,degree,shape,quick,ctx,raw,source,w=0,h=0,index=-1, requested=0;
+let yaw=0,pitch=0,zoom=1,hx,hy,k,ak,curve,frame=0,lastTime=0, guided=false,tourTime=0,transitioning=false,spin=0,stops=[], displayed=null;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const levelNames = {b:'Basement',g:'Ground floor',f:'First floor',a:'Attic'};
+function context2D(){
+ gl=null;const replacement=document.createElement('canvas');replacement.id='view';canvas.replaceWith(replacement);canvas=replacement;
+ ctx=canvas.getContext('2d',{alpha:false});if(source){upload(source);resize()}
+}
+function initGL(){
+ try{
+ gl=canvas.getContext('webgl',{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'low-power'});
+ if(!gl) return context2D();
+ const program=gl.createProgram();
+ function shader(type,src){let sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));gl.attachShader(program,sh)}
+ shader(gl.VERTEX_SHADER,'attribute vec2 a; varying vec2 pt; void main(){pt=a;gl_Position=vec4(a,0.,1.);}');
+ shader(gl.FRAGMENT_SHADER,`
+ precision highp float;
+ varying vec2 pt;
+ uniform sampler2D image;
+ uniform vec4 camera;
+ uniform vec3 lens;
+ uniform vec2 dimensions;
+ uniform float quick;
+ // Five bilinear taps approximate cubic interpolation for high-density displays.
+ vec3 sampleHouse(vec2 uv){
+   if(quick>.5)return texture2D(image,uv).rgb;
+   vec2 xy=uv*dimensions-0.5;
+   vec2 f=fract(xy),base=floor(xy);
+   vec2 f2=f*f,f3=f2*f;
+   vec2 a=-0.5*f+f2-0.5*f3;
+   vec2 b=1.-2.5*f2+1.5*f3;
+   vec2 c=0.5*f+2.*f2-1.5*f3;
+   vec2 d=-0.5*f2+0.5*f3;
+   vec2 e=b+c;
+   vec2 mid=(base+0.5+c/e)/dimensions;
+   vec2 lo=(base-0.5)/dimensions, hi=(base+2.5)/dimensions;
+   vec3 val=texture2D(image,mid).rgb*e.x*e.y;
+   val+=texture2D(image,vec2(lo.x,mid.y)).rgb*a.x*e.y+texture2D(image,vec2(hi.x,mid.y)).rgb*d.x*e.y;
+   val+=texture2D(image,vec2(mid.x,lo.y)).rgb*e.x*a.y+texture2D(image,vec2(mid.x,hi.y)).rgb*e.x*d.y;
+   return val/(1.-(a.x+d.x)*(a.y+d.y));
+ }
+ void main(){
+   vec2 a=atan(pt*lens.x)/lens.y*camera.zw;
+   float mult=1.-lens.z*(1.-cos(a.x*0.015707963));
+   vec2 uv=vec2(fract(0.5+(a.x+camera.x)/360.),clamp(0.5-(a.y*mult+camera.y)/180.,0.001,0.999));
+   vec3 col=sampleHouse(uv);
+   float t=min(uv.x,1.-uv.x);
+   if(t<.0025)col=mix(.5*(col+sampleHouse(vec2(1.-uv.x,uv.y))),col,smoothstep(.0,.0025,t));
+   gl_FragColor=vec4(col,1.);
+ }`);
+ gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);
+ let V=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,V);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);let loc=gl.getAttribLocation(program,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+ cam=gl.getUniformLocation(program,'camera');degree=gl.getUniformLocation(program,'lens');shape=gl.getUniformLocation(program,'dimensions');quick=gl.getUniformLocation(program,'quick');
+ tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+ for(let d of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,d,gl.CLAMP_TO_EDGE);
+ for(let d of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,d,gl.LINEAR);
+ canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();context2D()},{once:true});
+ }catch(e){context2D()}
+}
+function upload(image){
+ source=image;
+ if(gl){
+  gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
+  gl.uniform2f(shape,image.width,image.height);
+ }else{
+  const buf=document.createElement('canvas');buf.width=image.width;buf.height=image.height;
+  const q=buf.getContext('2d',{willReadFrequently:true});q.drawImage(image,0,0);raw=q.getImageData(0,0,buf.width,buf.height).data;
+ }
+}
+function setLens(){
+ const s=S[index<0?0:index], ar=w/h, ext=s.id==='pool';
+ const v=clamp(s.fov+Math.max(0,1.55-ar)*40,80,166);
+ const maximum=(ext?306:249);
+ hy=Math.min(v/zoom,maximum/ar/zoom,172,336/ar)/2;
+ hx=hy*ar;k=(ext?.27:.58)*clamp(hx/62,.5,1);ak=Math.atan(k);curve=ext?.025:.23;
+ yaw=wrap(yaw);pitch=clamp(pitch,-90+hy,90-hy);
+}
+function resize(){
+ w=Math.max(1,stage.clientWidth);h=Math.max(1,stage.clientHeight);
+ let factor=Math.min(devicePixelRatio||1,gl?2:1.2,Math.sqrt((gl?3300000:1450000)/(w*h)));
+ canvas.width=Math.ceil(w*factor);canvas.height=Math.ceil(h*factor);
+ if(gl)gl.viewport(0,0,canvas.width,canvas.height);else displayed=null;
+ setLens();if(source)render();
+}
+function drawCPU(){
+ const cw=canvas.width,ch=canvas.height,sw=source.width,sh=source.height;
+ if(!displayed){
+ displayed={output:ctx.createImageData(cw,ch),lon:new Float32Array(cw),mul:new Float32Array(cw),lat:new Float32Array(ch)};
+ }
+ const {output,lon,mul,lat}=displayed, out=output.data;
+ for(let x=0;x<cw;x++){
+ const d=hx*Math.atan(k*(2*(x+.5)/cw-1))/ak;
+ lon[x]=Math.max(0,Math.min(sw-1.002,(.5+wrap(d+yaw)/360)*sw-.5));
+ mul[x]=(1-curve*(1-Math.cos(d*.9*rad)))*sh/180;
+ }
+ for(let y=0;y<ch;y++)lat[y]=hy*Math.atan(k*(1-2*(y+.5)/ch))/ak;
+ const mid=sh*(.5-pitch/180)-.5;let i=0;
+ for(let y=0;y<ch;y++){
+ const a=lat[y];for(let x=0;x<cw;x++){
+ let X=lon[x],Y=Math.min(sh-1.002,Math.max(0,mid-a*mul[x]));const L=X|0,T=Y|0;
+ let j=(T*sw+L)*4,l=j+sw*4,fx=X-L,fy=Y-T,A=(1-fx)*(1-fy),B=fx*(1-fy),C=(1-fx)*fy,D=fx*fy;
+ for(let c=0;c<3;c++)out[i++]=raw[j+c]*A+raw[j+c+4]*B+raw[l+c]*C+raw[l+c+4]*D;
+ out[i++]=255;
+ }}
+ ctx.putImageData(output,0,0);
+}
+function render(){
+ if(!source)return;
+ setLens();
+ if(gl){gl.uniform1f(quick,(guided||pts.size||spin)?1:0);gl.uniform4f(cam,yaw,pitch,hx,hy);gl.uniform3f(degree,k,ak,curve);gl.drawArrays(gl.TRIANGLES,0,3)}else drawCPU();
+ positionStops();
+ $('out').disabled=zoom<=.771||hx>=167.99||hy>=85.99;$('in').disabled=zoom>=2.74;
+}
+function positionStops(){
+ let placed=[];
+ for(const [el,lon,lat] of stops){
+ const d=wrap(lon-yaw),dy=(lat-pitch)/(1-curve*(1-Math.cos(d*.9*rad)));
+ const x=w*.5*(1+Math.tan(d/hx*ak)/k),y=h*.5*(1-Math.tan(dy/hy*ak)/k);
+ const visible=Math.abs(d)<=hx&&Math.abs(dy)<=hy&&x>26&&x<w-26&&y>Math.min(119,h*.23)&&y<h-Math.min(h*.3,195)&&!placed.some(([px,py])=>Math.abs(px-x)<65&&Math.abs(py-y)<58);
+ el.hidden=!visible;
+ if(visible){
+  el.style.left=x+'px';el.style.top=y+'px';
+  el.classList.toggle('label',x>67&&x<w-67&&y>125&&placed.length<(w<630?1:3)&&!placed.some(([px,py])=>Math.abs(px-x)<138&&Math.abs(py-y)<96));placed.push([x,y]);
+ }
+ }
+}
+function loadImage(src){
+ return new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=()=>reject(new Error('Image unavailable'));i.src=src})
+}
+const images=new Map();
+function getScene(n){
+ if(!images.has(n)){
+ const src=ASSET[S[n].id+'.webp'];
+ images.set(n,loadImage(src).catch(e=>{images.delete(n);throw e}));
+ }
+ return images.get(n);
+}
+function preload(n){
+ const keep=[n,(n+1)%N,(n+N-1)%N];
+ for(let a of images.keys())if(!keep.includes(a))images.delete(a);
+ if(!navigator.connection?.saveData)for(const i of keep.slice(1))getScene(i).catch(()=>{});
+}
+
+
+const paths={
+ plan:'<path d="M3 3h18v18H3zM3 13h4m3 0h4V3m0 10v3m0 3v2m0-11h7"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M11 11h1v5h1M12 7.7h.05" stroke-width="1.9"/>',
+ full:'<path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>',
+ normal:'<path d="M9 4v5H4m11-5v5h5M4 15h5v5m6 0v-5h5"/>',
+ close:'<path d="M5 5l14 14M19 5 5 19"/>',
+ left:'<path d="m15 5-7 7 7 7"/>',right:'<path d="m9 5 7 7-7 7"/>',
+ plus:'<path d="M5 12h14M12 5v14"/>',minus:'<path d="M5 12h14"/>',
+ reset:'<path d="M3.75 11a8.35 8.35 0 1 1 1.6 6.1M3.75 5v6h5.8"/>',
+ play:'<path d="m6 4 13 8-13 8Z" fill="currentColor"/>',
+ pause:'<path d="M8 5v14M16 5v14" stroke-width="4"/>',
+ eye:'<path d="M3 3l18 18M9.5 5.5a10 10 0 0 1 2.5-.3c6 0 10 6.8 10 6.8a19 19 0 0 1-3.5 4.2M15 18.3c-1 .3-2 .5-3 .5-6 0-10-6.8-10-6.8a18 18 0 0 1 4-4.6m3.9 2.5a3 3 0 0 0 4.2 4.2"/>',
+ show:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+ orbit:'<path d="M10 18c-5-.4-9-2.5-9-5 0-2.9 5-5 11-5s11 2.1 11 5c0 2.3-3 4.1-7.3 4.8M7 14.5 10.6 18 7 21"/><path d="M11.5 4a7 12 0 0 1 3 10" opacity=".72"/>'
+};
+const icon=id=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">'+paths[id]+'</svg>';
+document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon)));
+const ord=n=>String(n+1).padStart(2,'0'), strip=$('strip'),scrollBox=$('scroll'), modal=$('modal'),content=$('content');
+const portraitStart={pool:49,drive:-9,pond:-13,gym:-8,spa:-10,living:-10,piano:-2,dining:0,cinema:-77,lounge:-12,suite:-18,study:-6,penthouse:0,bath:-14,deck:16};
+const initialYaw=s=>(w/h<.81?portraitStart[s.id]:s.yaw)??s.yaw;
+const num=id=>S.findIndex(s=>s.id===id);
+let currentTicket=0,loadTimer,historyReady=false;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const hintsOff=()=>$('hint').classList.add('off');
+if(matchMedia('(pointer:coarse)').matches)$('hintText').textContent='360°  ·  Swipe to explore';
+function announceMargins(){scrollBox.classList.toggle('end',scrollBox.scrollWidth-scrollBox.scrollLeft<=scrollBox.clientWidth+6)}
+scrollBox.onscroll=announceMargins;
+scrollBox.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();scrollBox.scrollLeft+=e.deltaY}},{passive:false});
+function alignStrip(instant=false){
+ const chosen=strip.children[Math.max(0,index)],X=chosen.offsetLeft-strip.offsetLeft+chosen.offsetWidth/2-scrollBox.clientWidth/2;
+ scrollBox.scrollTo({left:Math.max(0,X),behavior:reduced||instant?'instant':'smooth'});announceMargins();
+}
+function buildStops(s){
+ $('markers').replaceChildren();
+ stops=s.links.map(([target,lon,lat])=>{
+ const el=document.createElement('button');el.className='spot';const i=num(target);
+ el.innerHTML='<i></i><span>'+S[i].name+'</span>';el.setAttribute('aria-label','Visit '+S[i].name);
+ el.onclick=()=>go(i);$('markers').append(el);return [el,lon,lat];
+ });
+}
+function updateLabel(i,first){
+ const s=S[i];$('level').textContent=levelNames[s.level];$('count').textContent=ord(i)+' / '+N;$('name').textContent=s.name;
+ stage.setAttribute('aria-label',s.name+' panorama. Drag or use the arrow keys to look around. Use plus and minus to zoom.');
+ document.title=s.name+' · Singapore House 360°';
+ for(const [n,tile] of Array.from(strip.children).entries())tile.setAttribute('aria-current',String(n===i));
+ alignStrip(first);
+ if(!first&&!reduced&&$('label').animate)$('label').animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:430,easing:'ease-out'});
+}
+async function go(i,fromTour=false,viaHistory=false){
+ i=(i+N)%N;
+ if(!fromTour){stopTour();if(index!==-1)hintsOff()}
+ spin=0;const ticket=++currentTicket,first=index===-1;requested=i;transitioning=true;
+ $('fail').hidden=true;clearTimeout(loadTimer);
+ loadTimer=setTimeout(()=>{if(ticket===currentTicket)$('loading').hidden=false},first?120:360);
+ if(!first)main.classList.add('changing');
+ try{
+ const [img]=await Promise.all([getScene(i),sleep((first||reduced)?0:165)]);
+ if(ticket!==currentTicket)return;
+ index=i;const s=S[i];yaw=initialYaw(s);pitch=s.pitch;zoom=1;tourTime=0;
+ if(guided&&!reduced){setLens();yaw-=Math.min(20,Math.max(9,hx*.27))}
+ upload(img);buildStops(s);updateLabel(i,first);render();
+ stage.style.backgroundImage='none';
+ if(!viaHistory&&location.hash!=='#'+s.id){
+ try{history[first||fromTour?'replaceState':'pushState'](null,'','#'+s.id)}catch{}
+ }
+ historyReady=true;
+ preload(i);
+ if(first)setTimeout(hintsOff,7800);
+ }catch(e){console.error(e);$('fail').hidden=false;stopTour()}
+ finally{if(ticket===currentTicket){clearTimeout(loadTimer);$('loading').hidden=true;transitioning=false;main.classList.remove('changing');if(guided)tickStart()}}
+}
+S.forEach((s,i)=>{
+ const el=document.createElement('button');el.className='tile';el.setAttribute('aria-label',s.name+' · '+levelNames[s.level]);el.title=s.name+' · '+levelNames[s.level];
+ el.innerHTML='<img alt="" draggable="false" src="'+ASSET['t-'+s.id+'.webp']+'"><strong>'+s.name+'</strong>';
+ el.onclick=()=>go(i);strip.appendChild(el);
+});
+$('prev').onclick=()=>go(requested-1);$('next').onclick=()=>go(requested+1);$('retry').onclick=()=>go(requested);
+window.onhashchange=()=>{if(historyReady){const n=num(location.hash.slice(1));if(modal.open)modal.close();go(n<0?0:n,false,true)}};
+const controls=v=>{main.classList.toggle('clean',!v);hintsOff()};
+$('hide').onclick=()=>controls(false);$('show').onclick=()=>controls(true);
+if(!document.fullscreenEnabled&&!document.webkitFullscreenEnabled)$('full').hidden=true;
+$('full').onclick=async()=>{
+ try{
+ const root=document.documentElement;
+ if(document.fullscreenElement||document.webkitFullscreenElement)await(document.exitFullscreen||document.webkitExitFullscreen).call(document);
+ else await(root.requestFullscreen||root.webkitRequestFullscreen).call(root);
+ }catch{$('full').hidden=true;controls(false)}
+};
+function checkFull(){const f=!!(document.fullscreenElement||document.webkitFullscreenElement);$('full').innerHTML=icon(f?'normal':'full');$('full').setAttribute('aria-label',$('full').title=f?'Exit full screen':'Full screen');resize()}
+document.onfullscreenchange=document.onwebkitfullscreenchange=checkFull;
+let tourFrom,tourSweep;
+function playUI(){
+ $('play').setAttribute('aria-pressed',String(guided));$('play').setAttribute('aria-label',$('play').title=guided?'Pause guided tour':'Play guided tour');
+ $('playIcon').innerHTML=icon(guided?'pause':'play');$('playText').textContent=guided?'Pause':'Auto tour';$('play').querySelector('i').style.transform='scaleX(0)';
+}
+function stopTour(){if(!guided)return;guided=false;playUI();if(source)render()}
+function guidedTour(){
+ if(guided)return stopTour();
+ if(transitioning||index<0)return;
+ guided=true;hintsOff();spin=0;playUI();tourTime=0;tickStart()
+}
+$('play').onclick=guidedTour;
+function tickStart(){tourFrom=yaw;tourSweep=Math.min(40,Math.max(19,hx*.54));queue()}
+function queue(){if(!frame){lastTime=performance.now();frame=requestAnimationFrame(tick)}}
+function tick(t){
+ const elapsed=Math.max(0,t-lastTime),dt=Math.min(elapsed,95);lastTime=t;
+ if(guided&&!transitioning){
+ tourTime+=elapsed;const progress=Math.min(tourTime/8500,1);
+ if(!reduced)yaw=tourFrom+tourSweep*(.5-.5*Math.cos(Math.PI*progress));
+ $('play').querySelector('i').style.transform='scaleX('+progress+')';render();
+ if(progress>=1){
+ if(index===N-1)stopTour();else go(index+1,true);
+ }
+ }else if(Math.abs(spin)>.002&&!transitioning){
+ yaw+=spin*dt;spin*=Math.pow(.92,dt/16.67);render()
+ }else{if(spin&&!transitioning){spin=0;render()}else spin=0}
+ if((guided&&!transitioning)||spin)frame=requestAnimationFrame(tick);else frame=0
+}
+function manual(){stopTour();spin=0;hintsOff()}
+function zoomBy(scale){manual();if(scale<1&&$('out').disabled)return;zoom=clamp(zoom*scale,.77,2.75);render()}
+$('in').onclick=()=>zoomBy(1.22);$('out').onclick=()=>zoomBy(1/1.22);
+function reset(){if(index<0)return;manual();yaw=initialYaw(S[index]);pitch=S[index].pitch;zoom=1;render()}
+$('reset').onclick=reset;
+stage.addEventListener('wheel',e=>{e.preventDefault();zoomBy(Math.exp(clamp(-e.deltaY*.0014,-.45,.45)))},{passive:false});
+let lastPointerType;
+function toggleZoom(){zoom>1.1?reset():zoomBy(1.5)}
+stage.ondblclick=e=>{e.preventDefault();if(lastPointerType!=='touch')toggleZoom()};
+stage.oncontextmenu=e=>e.preventDefault();
+const pts=new Map();let previous,dist,velocity=0,moved=0,lastTap=0;
+function gesture(){
+ const [p,q]=pts.values();
+ if(!q)return {...p,d:0};
+ return {x:(p.x+q.x)/2,y:(p.y+q.y)/2,d:Math.hypot(p.x-q.x,p.y-q.y),t:performance.now()};
+}
+function point(e){return {x:e.clientX,y:e.clientY,t:performance.now()}}
+stage.onpointerdown=e=>{
+ if(e.button!==0||!source)return;
+ lastPointerType=e.pointerType;manual();stage.setPointerCapture(e.pointerId);pts.set(e.pointerId,point(e));previous=gesture();velocity=0;moved=0
+};
+stage.onpointermove=e=>{
+ if(!pts.has(e.pointerId))return;
+ pts.set(e.pointerId,point(e));const now=gesture(),dx=now.x-previous.x,dy=now.y-previous.y,dt=Math.max(5,now.t-previous.t);
+ if(now.d&&previous.d){if(now.d>previous.d||!$('out').disabled)zoom=clamp(zoom*now.d/previous.d,.77,2.75);velocity=0;moved+=10}
+ const delta=-dx*hx*2/w*ak/k;
+ yaw+=delta;pitch+=dy*hy*2/h*ak/k;moved+=Math.abs(dx)+Math.abs(dy);
+ if(!now.d)velocity=.4*velocity+.6*delta/dt;
+ previous=now;deferDrag()
+};
+let dragFrame=0;
+function deferDrag(){if(!dragFrame)dragFrame=requestAnimationFrame(()=>{dragFrame=0;render()})}
+function release(e){
+ if(!pts.delete(e.pointerId))return;
+ if(pts.size){previous=gesture();velocity=0;moved+=10;return}
+ if(moved<5&&e.type==='pointerup'){
+  if(main.classList.contains('clean'))controls(true);
+  else if(e.pointerType==='touch'){
+   const tm=performance.now();
+   if(lastTap&&tm-lastTap.t<350&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<30){toggleZoom();lastTap=null}
+   else lastTap={t:tm,x:e.clientX,y:e.clientY}
+  }
+ }
+ if(moved>=5){lastTap=null;deferDrag()}
+ if(!reduced&&moved>6&&performance.now()-previous.t<80&&e.type==='pointerup'){spin=clamp(velocity,-.23,.23);queue()}
+}
+stage.onlostpointercapture=stage.onpointercancel=stage.onpointerup=release;
+document.addEventListener('keydown',e=>{
+ if(modal.open||e.altKey||e.ctrlKey||e.metaKey)return;
+ const key=e.key;
+ if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(key)){
+ e.preventDefault();manual();yaw+=key==='ArrowLeft'?-8:key==='ArrowRight'?8:0;pitch+=key==='ArrowUp'?6:key==='ArrowDown'?-6:0;render();return}
+ if(['=','+','-','0','PageUp','PageDown','Escape','m','M','i','I','h','H'].includes(key)){
+ e.preventDefault();
+ if(key==='PageUp')go(requested-1);else if(key==='PageDown')go(requested+1);else if(key==='0')reset();
+ else if(key==='Escape')controls(true);else if(key.toLowerCase()==='h')controls(main.classList.contains('clean'));
+ else if(key.toLowerCase()==='m')$('floor').click();else if(key.toLowerCase()==='i')$('about').click();else zoomBy(key==='-'?1/1.2:1.2)
+ }
+});
+function openPanel(kicker,title){
+ manual();$('over').textContent=kicker;$('heading').textContent=title;
+ if(!modal.open)modal.showModal();modal.scrollTop=0
+}
+modal.querySelector('.close').onclick=()=>modal.close();
+modal.onclick=e=>{if(e.target===modal)modal.close()};
+function choose(n){modal.close();controls(true);go(n)}
+function mapPanel(level){
+ openPanel('Singapore House','Floor plan');
+ content.innerHTML='<div class="options" role="group" aria-label="Choose a floor"></div><div class="planframe"><div class="plan"><img alt="'+levelNames[level]+' furniture plan" src="'+ASSET[level+'.png']+'"></div></div><div id="legend"></div><p class="credits">Select a numbered viewpoint to open its panorama. Locations are approximate. Furniture plans by TRUSH DESIGN, 18 April 2024.</p>';
+ const tabs=content.querySelector('.options'),map=content.querySelector('.plan');
+ for(let [l,title] of Object.entries(levelNames)){
+ let b=document.createElement('button');b.textContent=title;b.setAttribute('aria-pressed',String(l===level));if(l===level)b.className='active';
+ b.onclick=()=>{mapPanel(l);content.querySelector('.active').focus({preventScroll:true})};tabs.append(b);
+ }
+ S.forEach((s,n)=>{
+ if(s.level!==level)return;
+ let b=document.createElement('button');b.className='pin'+(n===index?' active':'');b.style.left=s.xy[0]+'%';b.style.top=s.xy[1]+'%';
+ b.innerHTML=ord(n)+'<span>'+s.name+'</span>';b.setAttribute('aria-label',s.name);b.onclick=()=>choose(n);map.append(b);
+ let l=document.createElement('button');l.className='planLabel'+(n===index?' active':'');l.innerHTML='<b>'+ord(n)+'</b>'+s.name;l.onclick=()=>choose(n);$('legend').append(l);
+ })
+}
+$('floor').onclick=()=>mapPanel(S[index<0?requested:index].level);
+$('about').onclick=()=>{
+ const s=S[index<0?requested:index];
+ openPanel(levelNames[s.level]+(s.area?'   /   '+s.area+' m²':''),s.name);
+ const photoLabel=s.id==='pool'?'Original side elevation':s.id==='spa'?'Original vanity render':s.ref?'Original design render':'Reconstructed view';
+ content.innerHTML=`<div class="details"><div><img class="${s.ref?'':'flat'}" src="${ASSET[s.ref?s.id+'.jpg':'t-'+s.id+'.webp']}" alt="${photoLabel}"><p class="mini">${photoLabel}</p></div>
+ <div><div class="over">Design notes</div><p>${s.note}</p>
+ <p class="small">This 360° tour is an AI reconstruction based on the supplied design renders, side elevation and furniture plans. Finishes, views and connections between rooms are illustrative. Areas refer to the floor plans.</p>
+ <div class="guide">${icon('orbit')}<div><h3>Explore the house</h3><p>Drag to look around. Pinch or scroll to zoom. Tap a white marker or a thumbnail to change rooms. The floor plan shows all four levels.</p><p class="small">Auto tour moves through the remaining spaces. Touch the view to pause. Double-tap to zoom or reset.</p></div></div></div></div>
+ <p class="credits">Singapore House &nbsp;·&nbsp; Furniture plans by TRUSH DESIGN, 18 April 2024<br>Meow Renovations &nbsp; / &nbsp; Le Meow</p>`;
+};
+window.addEventListener('resize',()=>{resize();alignStrip(true)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopTour();else resize()});
+window.addEventListener('pageshow',()=>{if(source)resize()});
+initGL();resize();
+const start=Math.max(0,num(location.hash.slice(1)));stage.style.backgroundImage='url("'+ASSET['t-'+S[start].id+'.webp']+'")';updateLabel(start,true);
+go(start,false,false);
+
+</script></body></html>

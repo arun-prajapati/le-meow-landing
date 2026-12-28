@@ -23,11 +23,14 @@
       opener = b;
       title.textContent = b.dataset.title;
       video.poster = b.dataset.poster;
+      player.classList.toggle("portrait", "portrait" in b.dataset);
       video.src = b.dataset.video;
       player.showModal();
       video.play().catch(() => {});
     });
   });
+  /* Size the player to the film: portrait clips (some are stored rotated) get a narrow 9:16 player. */
+  video.addEventListener("loadedmetadata", () => player.classList.toggle("portrait", video.videoHeight > video.videoWidth));
   const shut = () => player.open && player.close();
   player.querySelector(".tr-close").addEventListener("click", shut);
   player.addEventListener("click", (e) => { if (e.target === player) shut(); });

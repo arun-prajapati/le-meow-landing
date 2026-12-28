@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#29201b"><title>ONLY Aesthetics · Holland Village | 360° tour</title>
+<style>
+:root{color-scheme:dark;--paper:#fbf8f3;--edge:clamp(18px,4.1vw,68px);--top:max(env(safe-area-inset-top),22px);--bt:max(env(safe-area-inset-bottom),24px);--line:#ffffff5c;--dark:#30261f;--pearl:#fffaf2;--glass:#30221a73}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{padding:0;margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#29201b;color:var(--pearl);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-weight:400}
+button{font:inherit;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;padding:0;margin:0;background:none;border:0;touch-action:manipulation;-webkit-appearance:none;appearance:none}
+button:focus-visible,canvas:focus-visible{outline:3px solid #e4ad65;outline-offset:3px}
+svg.ic{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+[hidden]{display:none!important}
+#app,#back,canvas,#scrim,#points,#veil{position:fixed;inset:0;width:100%;height:100%;user-select:none;-webkit-user-select:none}
+#app{isolation:isolate;overflow:hidden}
+#back{background-image:url(assets/lobby.jpg);background-position:52% 50%;background-size:cover;background-repeat:repeat-x}
+canvas{touch-action:none;cursor:grab;outline:none}
+canvas:active{cursor:grabbing}
+#scrim{background:linear-gradient(180deg,#160e0ab2,transparent 23%,transparent 55%,#21170d29 65%,#170d08c7 95%,#170d08db);pointer-events:none}
+#veil{background:#2c1b0e;opacity:0;pointer-events:none;transition:opacity .22s;z-index:3}
+#veil.active{opacity:.78}
+#points{pointer-events:none;overflow:hidden}
+#points button{position:absolute;flex-direction:column;gap:3px;pointer-events:auto;transform:translate(-50%,-50%);white-space:nowrap;text-shadow:0 1px 8px #0005;font-size:12px;min-width:46px;min-height:49px}
+#points span{border-radius:20px;background:#261a13aa;color:white;padding:4px 10px;font-weight:500;backdrop-filter:blur(9px)}
+#points i{width:36px;height:36px;color:#462d1b;background:var(--pearl);display:grid;place-items:center;border:1px solid #ffffffbb;box-shadow:0 0 0 6px #ffffff42,0 2px 14px #2e1d1880;border-radius:100%;margin-bottom:6px;transition:transform .25s}
+#points button:hover i{transform:translateY(-3px)}
+header,footer,#tools,#clue,#return{position:absolute;z-index:4}
+header,footer{left:var(--edge);right:var(--edge);display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+header{top:var(--top)}
+header nav,footer nav,footer button,#tools{pointer-events:auto;display:flex;align-items:center;gap:10px}
+.brand{line-height:1;text-shadow:0 1px 12px #2d1d1a44}
+.brand b{display:block;font-size:clamp(27px,2.55vw,43px);font-weight:400;letter-spacing:.228em}
+.brand small{display:block;letter-spacing:.36em;font-size:clamp(9px,.82vw,14px);margin-top:6px}
+.brandrow{display:flex;align-items:center;gap:24px}
+.loc{padding:3px 0 3px 22px;border-left:1px solid #ffffff76;letter-spacing:.07em}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:30px;min-height:46px;padding:0 19px;transition:background .2s}
+.glass:hover{background:#3a281ecf}
+.round{height:46px;width:46px;padding:0;border-radius:50%}
+#tools{right:var(--edge);top:50%;transform:translateY(-50%);flex-direction:column;gap:8px}
+#clue{top:calc(var(--top) + 82px);left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;padding:9px 15px;pointer-events:none;font-size:13px;gap:9px;background:#24160ec4;border-radius:32px;white-space:nowrap;transition:opacity .4s}
+footer{bottom:var(--bt);flex-direction:column;align-items:stretch;gap:22px}
+.status,.row,.tray,.footnav,.inrow{display:flex;align-items:center;justify-content:space-between}
+.eyebrow{font-size:11px;letter-spacing:.22em;font-weight:500;text-transform:uppercase}
+h1,h2,p{margin:0;font-weight:400}
+h1,h2{font:400 clamp(40px,4vw,70px)/1.08 "Iowan Old Style","Baskerville",Georgia,"Times New Roman",serif;letter-spacing:-.035em}
+h1{margin-top:9px;text-shadow:0 2px 14px #39220e50}
+.count{font-variant-numeric:tabular-nums}
+.row{gap:24px}
+#guide{border-radius:40px;background:#fffbf6;color:var(--dark);font-size:14px;white-space:nowrap;padding:0 19px;height:48px}
+#guide[aria-pressed=true]{background:#f3d6af}
+.tray{gap:11px}
+#path{display:flex;gap:4px;flex:1;white-space:nowrap}
+#path button{flex:1;display:flex;height:44px;font-size:13px;letter-spacing:.015em;align-items:flex-start;justify-content:flex-start;padding-top:12px;border-top:2px solid #ffffff4f;color:#ffffffb8}
+#path button[aria-current=true],#path button:hover{color:white;border-top-color:var(--pearl)}
+.num{font-variant-numeric:tabular-nums;font-size:11px;opacity:.85;letter-spacing:.05em}
+#next{background:var(--pearl);color:var(--dark)}
+#return{top:var(--top);right:var(--edge)}
+.clear #tools,.clear header,.clear footer,.clear #points,.clear #scrim,.clear #clue,.running #points{visibility:hidden}
+dialog{padding:0;border:none;color:var(--dark);background:var(--paper);max-height:92dvh;max-width:min(94vw,980px);width:94vw;box-shadow:0 20px 120px #12080070;border-radius:20px;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#241a13b5;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+dialog h2{font-size:clamp(32px,3.3vw,46px);margin-top:6px}
+.close{background:#e8dfd4;flex-shrink:0}
+#plan{padding:clamp(18px,3vw,35px)}
+#mapScroll{overflow:auto;margin:24px 0 14px;padding:0 0 8px}
+#mapArea{position:relative;width:100%;min-width:610px}
+#mapArea>svg{width:100%;height:auto;display:block}
+.pin{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px}
+.pin b,.tag{display:grid;place-items:center;width:26px;height:26px;background:var(--dark);color:white;border-radius:50%;border:2px solid white;font-size:12px;font-weight:500;box-shadow:0 1px 6px #32241030;flex-shrink:0}
+.pin[aria-current=true] b,.current .tag{background:#a85930;box-shadow:0 0 0 4px #aa693c45}
+#options{display:flex;gap:8px 20px;flex-wrap:wrap;justify-content:space-between;margin:6px 0 12px}
+#options button{height:44px;font-size:14px}
+.note{font-size:13px;line-height:1.55;color:#6f5c50;border-top:1px solid #e5d8c9;padding:16px 0 0}
+#film{max-width:min(91vw,440px,50dvh);border-radius:16px;background:#1d1714;color:var(--pearl)}
+#film .inrow{padding:9px 12px 9px 18px;gap:10px}
+#film .close{background:#ffffff17}
+video{display:block;max-width:100%;object-fit:contain;width:100%;max-height:76dvh;aspect-ratio:9/16;background:#16110d}
+#msg{color:#eed3b9;font-size:12px}
+#fallback{position:absolute;inset:auto 0 0;padding:40vh var(--edge) 6vh;background:linear-gradient(transparent,#211811);z-index:8}
+#fallback a{color:white}
+@media(max-width:840px){.loc{display:none}#path button{font-size:12px}.num{display:none}#tools{gap:6px}#tools .round{width:44px;height:44px}.row{gap:10px}.glass{font-size:14px;padding:0 13px}.round{padding:0}.eyebrow{font-size:10px;letter-spacing:.17em}#guide{padding:0 16px}}
+@media(max-width:645px){
+:root{--bt:max(env(safe-area-inset-bottom),19px);--top:max(env(safe-area-inset-top),21px)}
+header nav{gap:7px}header .glass{min-height:44px;height:44px;width:44px;padding:0}header nav span{display:none}
+.brand b{font-size:25px}.brand small{font-size:8.5px}.brandrow{gap:0}
+#tools{flex-direction:row;top:auto;bottom:calc(var(--bt) + 57px);transform:none}
+#tools button:not(#hide){display:none}#hide{width:44px;height:44px}
+#clue{font-size:12px;top:calc(var(--top) + 64px)}
+h1{font-size:clamp(33px,9vw,52px);margin-top:5px}
+footer{gap:12px}.row{flex-direction:column;align-items:flex-start;gap:14px}
+#guide{height:44px;font-size:13px}
+#path{gap:5px}#path button{font-size:0;position:relative;padding:0;border:0;height:44px;color:transparent}
+#path button:after{content:"";position:absolute;left:0;right:0;top:21px;height:3px;background:#ffffff54;border-radius:12px}
+#path button[aria-current=true]:after{background:var(--pearl)}
+#path button>*{display:none}.tray{gap:8px}.tray .round{width:45px;height:45px}
+#options{display:grid;grid-template-columns:1fr 1fr;gap:1px 10px}#options button{font-size:13px;justify-content:flex-start}
+#plan{padding:17px}#mapScroll{margin:15px 0 4px}
+#film{max-width:min(91vw,46dvh)}
+#film .inrow{font-size:13px}
+}
+@media(max-height:510px){:root{--top:12px;--bt:12px}footer{gap:7px}#tools,#clue{display:none}h1{font-size:30px}.brand b{font-size:23px}.brand small{font-size:8px}#path button{font-size:12px;height:34px;padding-top:9px}#guide{height:42px}.row{align-items:center;flex-direction:row}#film{max-width:52dvh}#film .inrow{font-size:12px;padding:4px 7px}video{max-height:71dvh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#alt{position:fixed;inset:0;z-index:100;overflow:auto;overscroll-behavior:contain;background:#f8f5f0;color:#30231c}.alt-inner{padding:40px 18px 90px;max-width:860px;margin:auto}#alt h2{font-size:29px;margin:32px 0 12px}#alt video{max-height:65vh;max-width:420px;border-radius:7px}#alt p{max-width:590px;line-height:1.55;margin-top:18px}#alt img{height:60vh;max-width:none;display:block}.alt-pano{overflow-x:auto;overflow-y:hidden;border-radius:8px}
+#film{max-width:min(92vw,435px);max-height:94vh;max-height:94dvh}
+#film .inrow{padding:10px 12px 10px 14px;gap:8px}
+#film video{height:min(75vh,163vw,774px);height:min(calc(94dvh - 142px),163vw,774px);max-height:none}
+#film .filmswitch{display:flex;padding:0 12px 10px;gap:7px}
+.filmswitch button{flex:1;font-size:14px;padding:0 6px;min-height:44px;border:1px solid #ffffff50;border-radius:24px}
+.filmswitch button[aria-pressed="true"]{color:#241d19;background:var(--pearl);font-weight:500}
+#film .inrow>div{min-width:0}
+#film #filmerror{padding:7px 16px 12px;font-size:13px;color:#ffedd7}
+#film #filmerror a{color:inherit}
+@media (max-height:480px) and (orientation:landscape){
+ #film{width:min(94vw,490px);max-width:94vw}
+ #film[open]{display:grid;grid-template-columns:1fr minmax(0,47vh);grid-template-rows:auto 1fr}
+ #film .inrow{grid-column:1;grid-row:1;align-self:start}
+ #film .filmswitch{grid-column:1;grid-row:2;flex-wrap:wrap;align-self:start}
+ #film video{grid-column:2;grid-row:1/3;height:90vh;height:90dvh}
+ #film #filmerror{grid-column:1;grid-row:3}
+}
+</style><style>/* Le Meow back link: smaller on phones so the client header keeps its spacing */@media (max-width:560px){a.lm-back{gap:3px!important}a.lm-back>svg{width:16px!important;height:16px!important;margin-left:-8px}}</style></head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="map" viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z M9 3v16m6 2V5"/></symbol>
+<symbol id="filmicon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="m5 15 7-7 7 7"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="clear" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></symbol>
+<symbol id="returnicon" viewBox="0 0 24 24"><path d="M8 4v5H3m18 0h-5V4m0 16v-5h5M3 15h5v5"/></symbol>
+<symbol id="drag" viewBox="0 0 24 24"><path d="M1 12h22M5 8l-4 4 4 4m14 0 4-4-4-4"/><rect x="9" y="5" height="14" width="6" rx="3" fill="currentColor"/></symbol>
+</defs></svg>
+<main id="app">
+<div id="back"></div>
+<canvas id="view" role="img" tabindex="0" aria-label="360 degree view. Drag or use the arrow keys to look around. Use plus and minus to zoom."></canvas>
+<div id="scrim"></div><div id="points"></div><div id="veil"></div>
+<header>
+<a class="lm-back" href="/360-tours.html#only-holland-village" aria-label="All 360° tours" style="display:flex;align-items:center;gap:10px;pointer-events:auto;color:inherit;text-decoration:none;min-width:0"><svg viewBox="0 0 24 24" aria-hidden="true" style="flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 4px #0007)"><path d="M15 5l-7 7 7 7"/></svg><div class="brandrow"><div class="brand"><b>ONLY</b><small>AESTHETICS</small></div><div class="loc">Holland Village</div></div></a>
+<nav aria-label="Tour extras">
+<button class="glass" id="openplan" aria-label="Floor plan"><svg class="ic"><use href="#map"/></svg><span>Floor plan</span></button>
+<button class="glass" id="openfilm" aria-label="Watch the walkthrough or the original footage"><svg class="ic"><use href="#filmicon"/></svg><span>Watch films</span></button>
+</nav></header>
+<div id="clue"><svg class="ic"><use href="#drag"/></svg>Drag to explore · Tap arrows to move</div>
+<nav id="tools" aria-label="View controls">
+<button class="glass round" id="zoomin" aria-label="Zoom in"><svg class="ic"><use href="#plus"/></svg></button>
+<button class="glass round" id="zoomout" aria-label="Zoom out"><svg class="ic"><use href="#minus"/></svg></button>
+<button class="glass round" id="hide" aria-label="Hide controls"><svg class="ic"><use href="#clear"/></svg></button>
+</nav>
+<button hidden class="glass round" id="return" aria-label="Show controls"><svg class="ic"><use href="#returnicon"/></svg></button>
+<footer>
+<div class="row">
+<div aria-live="polite"><div class="eyebrow"><span class="count" id="count">01 / 05</span> &nbsp; · &nbsp; Holland Village &nbsp; · &nbsp; 360°</div><h1 id="name">Stair landing</h1></div>
+<button id="guide" aria-pressed="false"><svg class="ic"><use href="#play"/></svg>Guided tour</button>
+</div>
+<nav class="tray" aria-label="Walkthrough navigation">
+<button id="prev" class="glass round" aria-label="Previous view"><svg class="ic"><use href="#left"/></svg></button>
+<div id="path"></div>
+<button id="next" class="glass round" aria-label="Next view"><svg class="ic"><use href="#right"/></svg></button>
+</nav>
+</footer>
+
+</main>
+<dialog id="plan" aria-labelledby="plan-heading">
+<div class="inrow"><div><div class="eyebrow">Only Aesthetics &nbsp; / &nbsp; Holland Village</div><h2 id="plan-heading">Explore the floor</h2></div>
+<button class="round close" aria-label="Close floor plan"><svg class="ic"><use href="#cross"/></svg></button></div>
+<div id="mapScroll"><div id="mapArea"><svg xmlns="http://www.w3.org/2000/svg" viewBox="106 1156 1046 324" role="img" aria-label="Holland Village floor plan. Rooms 1 to 3 are left of reception. The consultation room, rooms 4 to 7 and the washrooms are to the right.">
+  <defs>
+    <g id="hv-bed" stroke="#a69582" stroke-width="1.35">
+      <rect width="90" height="35" rx="4" fill="#e4d8c8"/>
+      <rect x="2.5" y="2.5" width="17" height="30" rx="2.5" fill="#fffaf2"/>
+      <path d="M23 1v33" stroke="#c7b8a3"/>
+      <circle cx="-12" cy="17.5" r="9.5" fill="#f1e7db"/>
+    </g>
+    <g id="hv-seat" stroke="#ac9a88" stroke-width="1.2">
+      <rect x="-9" y="-9" width="18" height="18" rx="4.5" fill="#e8dece"/>
+      <rect x="-8" y="-12" width="16" height="4.5" rx="2.25" fill="#c5b29b"/>
+    </g>
+    <g id="hv-wc" stroke="#ab9883" stroke-width="1.3" fill="#fffdf8">
+      <rect x="-13" width="26" height="10" rx="2"/>
+      <path d="M-8 10v12a8 10 0 0 0 16 0V10Z"/>
+      <ellipse cy="21.5" rx="5.5" ry="7" fill="#eae1d6"/>
+    </g>
+    <g id="hv-basin" stroke="#ab9883" stroke-width="1.25" fill="#e7dbcb">
+      <rect width="18" height="26" rx="4"/>
+      <rect x="3" y="3" width="12" height="20" rx="4.5" fill="#fffaf4"/>
+      <path d="M0 13h6" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <g id="hv-swing" stroke="#ac9985" stroke-width="1.45" fill="none">
+      <path d="M0 0v40"/>
+      <path d="M0 40A40 40 0 0 0 40 0" stroke-width="1.15" stroke-dasharray="3 2"/>
+    </g>
+    <g id="hv-case" stroke="#bcac97" stroke-width="1.15" fill="#ded2c1">
+      <rect width="18" height="36"/>
+      <path d="M18 0l10 18-10 18" fill="none" stroke-dasharray="2 1.5"/>
+    </g>
+  </defs>
+  <rect x="118" y="1169" width="1021" height="297" fill="#f9f5ed"/>
+  <g fill="#fffdf8">
+    <path d="M118 1169H335V1283H182Q171 1283 167 1271Q155 1244 118 1244Z"/>
+    <path d="M118 1340H369V1466H118ZM611 1169H719V1283H611ZM719 1169H998V1320H719ZM720 1373H998V1466H720Z"/>
+  </g>
+  <g fill="#eee5d8">
+    <path d="M335 1169H611V1283Q572 1241 502 1237H469C423 1245 420 1279 362 1282H335Z"/>
+    <path d="M998 1169H1139V1262H998ZM999 1373H1063V1314H1139V1466H999ZM369 1403H621V1466H369Z"/>
+  </g>
+  <path d="M136 1312H356C410 1312 440 1298 492 1298H607C674 1298 670 1346 730 1346H1012Q1031 1346 1031 1327V1290" fill="none" stroke="#eadfce" stroke-width="9" stroke-linecap="round" opacity=".9"/>
+  <g fill="#e6daca" stroke="#b3a28f" stroke-width="1.3">
+    <path d="M315 1172H332V1251H315Z"/>
+    <path d="M339 1172H361V1258H339Z"/>
+    <path d="M339 1258H361V1280H339Z" fill="#c6b6a5"/>
+    <path d="M339 1258L361 1280M361 1258L339 1280"/>
+    <path d="M505 1172H608V1192H505ZM556 1172V1192"/>
+    <path d="M584 1192V1261L608 1280V1192Z"/>
+    <path d="M373 1341H397V1400H373Z"/>
+    <path d="M724 1171H743V1212H724Z"/>
+    <path d="M863 1171H879V1273H863ZM863 1273H879V1317H863Z"/>
+    <path d="M878 1303H890V1317H878ZM878 1303L890 1317M890 1303L878 1317"/>
+    <path d="M704 1373H718V1462H704Z"/>
+    <path d="M1064 1316H1084V1400H1024V1439H1136V1462H1002V1377H1064Z"/>
+    <path d="M1064 1383H1084M1064 1377V1400M1002 1439H1024M1046 1439V1462M1092 1439V1462"/>
+    <path d="M1015 1359H1061V1371H1015Z"/>
+    <path d="M122 1306H128V1324H122Z"/>
+  </g>
+  <g fill="none" stroke="#c9b9a3" stroke-width="1.2">
+    <path d="M361 1173l13 21-13 21 13 21-13 21M397 1342l12 29-12 29M505 1192l25 12 26-12 26 12 26-12M743 1173l11 20-11 19M879 1173l10 25-10 25 10 25-10 25M1084 1318l10 16-10 16 10 16-10 16M1003 1439l21-11 22 11 23-11 23 11 22-11 22 11" stroke-dasharray="3 2"/>
+  </g>
+  <use href="#hv-case" transform="translate(331 1280) rotate(180) scale(.88 .8)"/>
+  <use href="#hv-case" transform="translate(122 1343) scale(.95 .83)"/>
+  <use href="#hv-case" transform="translate(246 1343) scale(.95 .83)"/>
+  <use href="#hv-case" transform="translate(724 1212) scale(1 1.46)"/>
+  <use href="#hv-case" transform="translate(724 1265) scale(1 1.44)"/>
+  <g stroke="#b6a68f" stroke-width="1.4">
+    <path d="M374 1403V1463H621V1403Z" fill="#f6eee2"/>
+    <path d="M382 1404V1462M394 1404V1462M407 1404V1462M419 1404V1462M432 1404V1462M444 1404V1462M457 1404V1462M469 1404V1462M482 1404V1462M495 1404V1462M507 1404V1462M520 1404V1462M533 1404V1462M545 1404V1462M558 1404V1462M570 1404V1462M583 1404V1462M596 1404V1462M608 1404V1462M621 1404V1462"/>
+    <path d="M466 1404L475 1436L468 1430L478 1462" stroke-width="2.1" fill="none"/>
+  </g>
+  <use href="#hv-bed" transform="translate(283 1229) rotate(180)"/>
+  <use href="#hv-bed" transform="translate(216 1463) rotate(180)"/>
+  <use href="#hv-bed" transform="translate(340 1463) rotate(180)"/>
+  <use href="#hv-bed" transform="translate(751 1428)"/>
+  <use href="#hv-bed" transform="translate(971 1463) rotate(180)"/>
+  <use href="#hv-bed" transform="translate(813 1202) rotate(90)"/>
+  <g fill="#e5daca" stroke="#ab9883" stroke-width="1.3">
+    <rect x="911" y="1197" width="32" height="81" rx="4"/>
+    <rect x="914" y="1200" width="26" height="24" rx="4" fill="#fffaf3"/>
+    <path d="M927 1198V1211" stroke-width="2.4"/>
+    <circle cx="927" cy="1214" r="4.2" fill="#f4ecdf"/>
+    <rect x="913" y="1231" width="28" height="31" rx="7" fill="#fbf6ee"/>
+    <path d="M911 1228H943M911 1265H943"/>
+  </g>
+  <use href="#hv-wc" transform="translate(1046 1173)"/>
+  <use href="#hv-wc" transform="translate(1092 1173)"/>
+  <use href="#hv-basin" transform="translate(1001 1228)"/>
+  <use href="#hv-basin" transform="translate(1136 1228) scale(-1 1)"/>
+  <use href="#hv-seat" transform="translate(388 1226)"/>
+  <use href="#hv-seat" transform="translate(424 1207)"/>
+  <use href="#hv-seat" transform="translate(570 1228) rotate(-90)"/>
+  <use href="#hv-seat" transform="translate(643 1203) scale(.86)"/>
+  <use href="#hv-seat" transform="translate(633 1264) rotate(180)"/>
+  <use href="#hv-seat" transform="translate(660 1264) rotate(180)"/>
+  <g fill="#e2d4c3" stroke="#9d8977" stroke-width="1.5">
+    <rect x="614" y="1216" width="60" height="30" rx="2"/>
+    <path d="M361 1254C401 1252 414 1215 469 1208V1238C421 1244 411 1278 361 1281Z" fill="#e4d2bc"/>
+    <path d="M362 1275C408 1272 422 1238 464 1233V1209" fill="none" stroke="#fffaf1" stroke-width="2.4"/>
+    <rect x="444" y="1348" width="151" height="51" rx="6" fill="#eee4d9" stroke="#c5b39f"/>
+    <path d="M447 1363A6 6 0 0 1 459 1363Q462 1385 481 1385H558Q576 1385 580 1363A6 6 0 0 1 592 1363Q588 1397 559 1397H480Q453 1397 447 1363Z" fill="#c8b49c"/>
+    <path d="M490 1348V1385M519 1348V1385M548 1348V1385" stroke="#c6b49f" fill="none"/>
+  </g>
+  <g>
+    <use href="#hv-swing" transform="translate(216 1283) scale(1 -1)"/>
+    <use href="#hv-swing" transform="translate(237 1340) scale(-1 1)"/>
+    <use href="#hv-swing" transform="translate(359 1340) scale(-1 1)"/>
+    <use href="#hv-swing" transform="translate(713 1283) scale(-1 -1)"/>
+    <use href="#hv-swing" transform="translate(848 1320) scale(-1 -1)"/>
+    <use href="#hv-swing" transform="translate(987 1320) scale(-1 -1)"/>
+    <use href="#hv-swing" transform="translate(854 1373) scale(-1 1)"/>
+    <use href="#hv-swing" transform="translate(868 1373)"/>
+    <use href="#hv-swing" transform="translate(1060 1262) scale(-.86 -.86)"/>
+    <use href="#hv-swing" transform="translate(1078 1262) scale(.86 -.86)"/>
+    <use href="#hv-swing" transform="translate(1131 1314) scale(-1 1)"/>
+  </g>
+  <g fill="none" stroke="#443931" stroke-linejoin="miter">
+    <path d="M118 1274V1169H1139V1266M1139 1314V1356M1139 1425V1466H118V1429M118 1369V1337" stroke-width="8"/>
+    <path d="M118 1274V1337M118 1369V1429M1139 1266V1314M1139 1356V1425" stroke-width="2.8"/>
+    <path d="M1139 1266V1314M1139 1356V1425M118 1274V1337M118 1369V1429" stroke="#ab9883" stroke-width="1"/>
+    <path d="M118 1244Q151 1243 165 1270Q170 1283 183 1283H215M258 1283H374M335 1169V1283M119 1340H195M238 1340H319M243 1340V1466M361 1340H397" stroke-width="4.8"/>
+    <path d="M369 1338V1466M998 1169V1323M1069 1169V1262M998 1262H1026M1061 1262H1077M1113 1262H1139" stroke-width="8.7"/>
+    <path d="M369 1402H622M502 1221V1237Q564 1239 611 1283H673M611 1169V1283M713 1283H720M720 1169V1320H807M849 1320H946M858 1169V1320M987 1320H998M721 1466V1373H813M855 1373H868M861 1373V1466M910 1373H1062V1314H1090M999 1373V1466" stroke-width="4.8"/>
+  </g>
+  <g fill="#44362c" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="600">
+    <g font-size="21">
+      <text x="228" y="1219">1</text>
+      <text x="159" y="1453">2</text>
+      <text x="283" y="1453">3</text>
+      <text x="808" y="1453">4</text>
+      <text x="914" y="1453">5</text>
+      <text x="795" y="1265">6</text>
+      <text x="927" y="1254">7</text>
+    </g>
+    <g font-size="14" stroke="#f9f5ed" stroke-width="4" stroke-linejoin="round" paint-order="stroke" letter-spacing=".1">
+      <text x="418" y="1189">Reception</text>
+      <text x="544" y="1211">Office</text>
+      <text x="666" y="1189">Consultation</text>
+      <text x="494" y="1326">Lounge</text>
+      <text x="544" y="1439">Stairs</text>
+      <text x="1032" y="1222">WC 1</text>
+      <text x="1104" y="1222">WC 2</text>
+      <text x="1080" y="1419">Staff pantry</text>
+    </g>
+  </g>
+</svg>
+</div></div>
+<div id="options"></div><p class="note">These five 360° views recreate the clinic from video and a floor plan. The plan shows all seven rooms. The treatment room illustrates the finishes shown in the footage. Select the film icon to compare the reconstruction with the original on-site footage.</p>
+</dialog>
+<dialog id="film" aria-label="Holland Village films"><div class="inrow"><div>Holland Village<br><span id="msg" aria-live="polite">AI reconstruction · 24 sec</span></div><button class="round close" aria-label="Close films"><svg class="ic"><use href="#cross"/></svg></button></div>
+<div class="filmswitch" role="group" aria-label="Choose film">
+<button id="pickWalk" type="button" aria-pressed="true" aria-controls="filmWalk">Walkthrough</button>
+<button id="pickReal" type="button" aria-pressed="false" aria-controls="filmReal">On site</button>
+</div>
+<p id="filmerror" hidden role="status"></p>
+</dialog>
+<section id="alt"><div class="alt-inner"><div class="eyebrow">ONLY AESTHETICS &nbsp; / &nbsp; SINGAPORE</div><h1>Holland Village</h1><p>Open this tour in your web browser for interactive 360° views. Watch either film or swipe through the panoramas below.</p>
+<h2>Walkthrough</h2><p>AI reconstruction · 24 sec</p><video id="filmWalk" aria-label="Reconstructed walkthrough" controls muted playsinline preload="none" referrerpolicy="no-referrer" poster="assets/lobby.jpg" src="assets/walkthrough.mp4"></video>
+<h2>On site</h2><p>Original footage · 18 sec</p><video id="filmReal" aria-label="Original on-site footage" controls muted playsinline preload="none" poster="assets/lobby.jpg" src="assets/film.mp4"></video>
+<h2>Stair landing</h2><div class="alt-pano"><img alt="Stair landing • 360 degree reconstruction" src="assets/arrival.jpg"></div><h2>Reception &amp; lounge</h2><div class="alt-pano"><img alt="Reception &amp; lounge • 360 degree reconstruction" src="assets/lounge.jpg"></div><h2>Consultation</h2><div class="alt-pano"><img alt="Consultation • 360 degree reconstruction" src="assets/consult.jpg"></div><h2>Treatment corridor</h2><div class="alt-pano"><img alt="Treatment corridor • 360 degree reconstruction" src="assets/hall.jpg"></div><h2>Treatment room</h2><div class="alt-pano"><img alt="Treatment room • 360 degree reconstruction" src="assets/treatment.jpg"></div><p>Five reconstructed views based on a site plan and video footage. The treatment room is representative.</p></div></section><script>
+'use strict';
+const media=Array.from(document.querySelectorAll('#alt img'),i=>i.getAttribute('src'));
+const $=id=>document.getElementById(id),app=$('app'),cv=$('view'),deg=Math.PI/180,cap=(v,a,b)=>Math.max(a,Math.min(v,b)),two=n=>String(n).padStart(2,'0');
+const rooms=[
+ {name:'Stair landing',short:'Landing',xy:[652,1435],start:[11,13],path:[[25,13],[10,11],[-56,-4]],links:[[1,-67,-15]]},
+ {name:'Reception & lounge',short:'Reception',xy:[488,1280],start:[36,-9],path:[[-45,9],[1,-4],[47,-8],[107,-6]],links:[[0,-106,-14],[2,120,-17],[3,149,-21]]},
+ {name:'Consultation',short:'Consultation',xy:[688,1231],start:[-9,-12],path:[[-24,-16],[-5,-7],[18,5]],links:[[1,156,-10],[3,103,-18]]},
+ {name:'Treatment corridor',short:'Corridor',xy:[768,1345],start:[-17,-6],path:[[22,-7],[0,-4],[-32,-5]],links:[[4,-36,-21],[1,-164,-14]]},
+ {name:'Treatment room',short:'Treatment',xy:[823,1244],start:[-44,-16],path:[[-67,-13],[-20,-22],[12,-20],[44,-12]],links:[[3,135,-15]]}
+];
+const vertex=`attribute vec2 a;
+varying vec2 v;
+void main(){v=a;gl_Position=vec4(a,0.0,1.0);}`;
+const fragment=`precision highp float;
+varying vec2 v;
+uniform sampler2D photo;
+uniform vec2 span;
+uniform vec2 angle;
+void main(){
+ vec2 t=span*v;
+ float cp=cos(angle.y),sp=sin(angle.y);
+ vec3 ray=normalize(vec3(t.x,t.y*cp+sp,cp-t.y*sp));
+ float u=fract(0.5+(atan(ray.x,ray.z)+angle.x)*0.15915494309);
+ float y=0.5-asin(clamp(ray.y,-1.,1.))*0.31830988618;
+ vec4 c=texture2D(photo,vec2(u,y));
+ float d=min(u,1.0-u);
+ if(d<0.008){
+  vec4 opposite=texture2D(photo,vec2(1.0-u,y));
+  c=mix(c,opposite,0.5*(1.0-smoothstep(0.0,0.008,d)));
+ }
+ gl_FragColor=c;
+}`;
+let gl,prog,tex,sa,aa,src=-1,cur=0,yaw=11,pitch=13,zoom=1,w=1,h=1,sx=1,sy=1,ready=false,frame=0,enter=0,change=0;
+let guide=false,gStart=0,autoFrame=0,autoCount=0,hidden=false,pointers=new Map(),pinch;
+const btns=[],pins=[],opts=[],viewpoints=[],img=media.map((s,i)=>{let im=new Image();im.onload=()=>{if(i===cur)redraw()};im.src=s;return im});
+
+const films=[$('filmWalk'),$('filmReal')],choices=[$('pickWalk'),$('pickReal')],msg=$('msg');
+const descriptions=['AI reconstruction · 24 sec','Original footage · 18 sec'];
+let video=films[0];
+function filmFailure(v){
+ if(video!==v)return;
+ $('filmerror').textContent=v===films[0]?"The walkthrough could not play. Select On site to try the original film.":'This player could not open the on-site film. Try the Walkthrough option.';
+ $('filmerror').hidden=false;
+}
+function playFilm(index){
+ const v=films[index];
+ $('filmerror').hidden=true;
+ films.forEach((item,i)=>{item.pause();item.hidden=index!==i;choices[i].setAttribute('aria-pressed',String(index===i))});
+ video=v;msg.textContent=descriptions[index];
+ if(v.error)v.load();
+ v.currentTime=0;
+ const started=v.play();
+ if(started)started.catch(e=>{if(e.name==='NotSupportedError')filmFailure(v)});
+}
+films.forEach((v,i)=>{
+ v.hidden=i!==0;
+ $('film').append(v);
+ v.addEventListener('error',()=>filmFailure(v));
+ choices[i].onclick=()=>playFilm(i);
+});
+
+function setup(){
+ try{gl=cv.getContext('webgl',{alpha:false,antialias:false,depth:false,stencil:false,preserveDrawingBuffer:true});}catch(e){gl=null}
+ if(!gl)return;
+ try{
+ const shader=(type,code)=>{let s=gl.createShader(type);gl.shaderSource(s,code);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s};
+ prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,vertex));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fragment));gl.linkProgram(prog);
+ if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error('Unable to link shader');
+ gl.useProgram(prog);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ let loc=gl.getAttribLocation(prog,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+ aa=gl.getUniformLocation(prog,'angle');sa=gl.getUniformLocation(prog,'span');
+ gl.uniform1i(gl.getUniformLocation(prog,'photo'),0);tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+ for(const f of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,f,gl.CLAMP_TO_EDGE);
+ for(const f of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,f,gl.LINEAR);
+ src=-1;
+ }catch(e){gl=null}
+}
+let soft=null,pix=null,out=null;
+function software(im){
+ if(!soft){
+  soft=document.createElement('canvas');cv.after(soft);soft.style.pointerEvents='none';cv.style.opacity='0';
+ }
+ const ctx=soft.getContext('2d',{alpha:false}),factor=Math.min(1,820/Math.max(w,h));
+ const W=Math.round(w*factor),H=Math.round(h*factor);
+ if(soft.width!==W||soft.height!==H||!out){soft.width=W;soft.height=H;out=ctx.createImageData(W,H)}
+ const iw=im.naturalWidth,ih=im.naturalHeight;
+ if(src!==cur||!pix){let buff=document.createElement('canvas');buff.width=iw;buff.height=ih;let c=buff.getContext('2d');c.drawImage(im,0,0);pix=new Uint32Array(c.getImageData(0,0,iw,ih).data.buffer);src=cur}
+ const p=new Uint32Array(out.data.buffer),cp=Math.cos(pitch*deg),sp=Math.sin(pitch*deg),d=iw/(2*Math.PI);
+ for(let j=0,k=0;j<H;j++){
+  const y=(1-(j+.5)*2/H)*sy,b=y*cp+sp,z=cp-y*sp;
+  for(let i=0;i<W;i++,k++){
+   const x=((i+.5)*2/W-1)*sx;
+   const u=Math.floor(iw*(1.5+yaw/360)+d*Math.atan2(x,z))%iw;
+   const v=cap(Math.floor(ih/2-d*Math.atan2(b,Math.sqrt(x*x+z*z))),0,ih-1);
+   p[k]=pix[v*iw+u];
+  }
+ }
+ ctx.putImageData(out,0,0);
+}
+function paint(){
+ frame=0;
+ const im=img[cur];if(!im.naturalWidth)return;
+ w=Math.max(1,cv.clientWidth);h=Math.max(1,cv.clientHeight);
+ const aspect=w/h;
+ sx=cap(1.19*Math.pow(aspect/1.67,.39),.617,1.48)/zoom;
+ sy=Math.min(1.48/zoom,sx/aspect);sx=sy*aspect;
+ if(gl){
+  const d=Math.min(window.devicePixelRatio||1,2.0,2060/Math.max(w,h));
+  if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+  gl.viewport(0,0,cv.width,cv.height);
+  if(src!==cur){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);src=cur}
+  gl.uniform2f(sa,sx,sy);gl.uniform2f(aa,yaw*deg,pitch*deg);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+ }else software(im);
+ const cp=Math.cos(pitch*deg),sp=Math.sin(pitch*deg);
+ const limit=$('name').getBoundingClientRect().top-56;
+ let prevX=-999,prevY=-999;
+ for(const item of viewpoints){
+  let [el,az,elv]=item,delta=(az-yaw)*deg,ry=Math.sin(elv*deg),rx=Math.sin(delta)*Math.cos(elv*deg),rz=Math.cos(delta)*Math.cos(elv*deg),depth=sp*ry+cp*rz;
+  let x=w*.5*(1+rx/(depth*sx)),y=h*.5*(1-(cp*ry-sp*rz)/(depth*sy));
+  const show=depth>.05&&x>54&&x<w-54&&y>104&&y<limit&&(Math.abs(prevX-x)>110||Math.abs(prevY-y)>73);
+  el.hidden=!show;if(show){el.style.left=x+'px';el.style.top=y+'px';prevX=x;prevY=y}
+ }
+}
+function redraw(){if(!frame)frame=requestAnimationFrame(paint)}
+function stop(){if(guide)$('veil').classList.remove('active');guide=false;cancelAnimationFrame(autoFrame);app.classList.remove('running');$('guide').setAttribute('aria-pressed','false');$('guide').innerHTML='<svg class="ic"><use href="#play"/></svg>Guided tour'}
+function quiet(){stop();$('clue').style.opacity=0}
+function select(i,manual=true){
+ if(manual)quiet();
+ cur=(i+rooms.length)%rooms.length;
+ const r=rooms[cur];[yaw,pitch]=r.start;zoom=1;
+ $('name').textContent=r.name;$('count').textContent=two(cur+1)+' / '+two(rooms.length);
+ cv.setAttribute('aria-label',r.name+' · 360 degree reconstruction. Use arrow keys or drag to pan.');
+ btns.forEach((b,j)=>{b.setAttribute('aria-current',String(cur===j));pins[j].setAttribute('aria-current',String(cur===j));opts[j].classList.toggle('current',cur===j)});
+ $('points').replaceChildren();viewpoints.length=0;
+ for(const [target,a,b] of r.links){
+  const el=document.createElement('button');el.hidden=true;
+  el.innerHTML='<i><svg class="ic"><use href="#up"/></svg></i><span>'+rooms[target].short+'</span>';
+  el.onclick=()=>go(target);$('points').append(el);viewpoints.push([el,a,b]);
+ }
+ redraw()
+}
+function go(i){quiet();clearTimeout(change);clearTimeout(enter);
+ $('veil').classList.add('active');
+ change=setTimeout(()=>{select(i);enter=setTimeout(()=>$('veil').classList.remove('active'),60)},165)
+}
+function auto(t){
+ if(!guide)return;
+ let dt=Math.max(0,(t-gStart)/7400);
+ if(dt>=1){
+  if(++autoCount>=rooms.length){stop();$('veil').classList.remove('active');return}
+  select((cur+1)%rooms.length,false);gStart=t;dt=0;
+ }
+ const path=rooms[cur].path,s=dt*(path.length-1),k=Math.min(path.length-2,Math.floor(s)),u=.5-.5*Math.cos((s-k)*Math.PI);
+ yaw=path[k][0]*(1-u)+path[k+1][0]*u;pitch=path[k][1]*(1-u)+path[k+1][1]*u;
+ $('veil').classList.toggle('active',dt>.972&&autoCount<rooms.length-1);
+ redraw();autoFrame=requestAnimationFrame(auto)
+}
+function toggleGuide(){const run=!guide;quiet();$('veil').classList.remove('active');clearTimeout(change);if(!run)return;
+ guide=true;zoom=1;autoCount=0;gStart=performance.now();app.classList.add('running');
+ $('guide').innerHTML='<svg class="ic"><use href="#pause"/></svg>Pause tour';$('guide').setAttribute('aria-pressed','true');autoFrame=requestAnimationFrame(auto)
+}
+function clearView(value){quiet();hidden=value;app.classList.toggle('clear',hidden);$('return').hidden=!hidden;redraw()}
+function closeModal(d){if(d===$('film'))video.pause();if(d.close)d.close();else d.removeAttribute('open')}
+function modal(d){
+ quiet();if(d.showModal)d.showModal();else d.setAttribute('open','');
+ if(d===$('film')){playFilm(0)}
+ else{$('mapScroll').scrollLeft=($('mapArea').scrollWidth*(rooms[cur].xy[0]-106)/1046)-$('mapScroll').clientWidth/2}
+}
+function ui(){
+ rooms.forEach((r,i)=>{
+ const b=document.createElement('button');b.innerHTML='<span class="num">'+two(i+1)+'</span><span>'+r.short+'</span>';b.setAttribute('aria-label',r.name);b.onclick=()=>go(i);
+ $('path').append(b);btns.push(b);
+ const pin=document.createElement('button');pin.className='pin';pin.style.left=(r.xy[0]-106)/10.46+'%';pin.style.top=(r.xy[1]-1156)/3.24+'%';
+ pin.setAttribute('aria-label',r.name);pin.innerHTML='<b>'+String.fromCharCode(65+i)+'</b>';
+ const opt=document.createElement('button');opt.innerHTML='<span class="tag">'+String.fromCharCode(65+i)+'</span>'+r.short;
+ pin.onclick=opt.onclick=()=>{closeModal($('plan'));go(i)};$('mapArea').append(pin);$('options').append(opt);opts.push(opt);pins.push(pin)
+ });
+ for(const d of [$('plan'),$('film')]){
+  d.querySelector('.close').onclick=()=>closeModal(d);
+  d.addEventListener('close',()=>{if(d===$('film'))video.pause()});
+  d.onclick=e=>{if(e.target===d){let r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeModal(d)}}
+ }
+ $('openplan').onclick=()=>modal($('plan'));$('openfilm').onclick=()=>modal($('film'));
+ $('next').onclick=()=>go(cur+1);$('prev').onclick=()=>go(cur-1);
+ $('hide').onclick=()=>clearView(true);$('return').onclick=()=>clearView(false);$('guide').onclick=toggleGuide;
+ $('zoomin').onclick=()=>magnify(1.16);$('zoomout').onclick=()=>magnify(1/1.16);
+}
+function magnify(scale){quiet();zoom=cap(zoom*scale,.77,2.3);redraw()}
+function turn(dx,dy){yaw=((yaw+dx+540)%360)-180;pitch=cap(pitch+dy,-77,77);redraw()}
+function dist(){const p=[...pointers.values()];return Math.max(1,Math.hypot(p[1][0]-p[0][0],p[1][1]-p[0][1]))}
+cv.addEventListener('pointerdown',e=>{quiet();cv.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);if(pointers.size===2)pinch=dist()});
+cv.addEventListener('pointermove',e=>{
+ if(!pointers.has(e.pointerId))return;
+ const [x,y]=pointers.get(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pointers.size===2){let length=dist();magnify(length/pinch);pinch=length}
+ else if(pointers.size===1)turn((x-e.clientX)*2*Math.atan(sx)/deg/w,(e.clientY-y)*2*Math.atan(sy)/deg/h);
+});
+for(const name of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(name,e=>pointers.delete(e.pointerId));
+cv.addEventListener('wheel',e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.0012))},{passive:false});
+cv.addEventListener('dblclick',()=>magnify(zoom>1.2?1/zoom:1.55));
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();gl=null;src=-1;redraw()});
+window.addEventListener('keydown',e=>{
+ if($('plan').hasAttribute('open')||$('film').hasAttribute('open'))return;
+ const move={ArrowRight:[8,0],ArrowLeft:[-8,0],ArrowUp:[0,6],ArrowDown:[0,-6]};
+ if(e.key in move){e.preventDefault();quiet();turn(...move[e.key])}
+ if(e.key==='+'||e.key==='=')magnify(1.12);if(e.key==='-')magnify(.89);
+ if(e.key==='Escape')clearView(false);if(e.key==='PageDown')go(cur+1);if(e.key==='PageUp')go(cur-1);
+});
+window.addEventListener('resize',redraw);document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();video.pause();$('veil').classList.remove('active')}});
+ui();setup();select(0,false);$('alt').hidden=true;setTimeout(()=>$('clue').style.opacity=0,4300);
+</script></body></html>

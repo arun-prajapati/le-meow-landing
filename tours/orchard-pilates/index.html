@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#372a20">
+<meta name="referrer" content="no-referrer">
+<title>Pilates studio · Orchard, Singapore · 360° walkthrough</title>
+<link rel="preload" href="assets/reception.jpg" as="image">
+<style>
+:root{--ink:#312419;--paper:#fffaf3;--line:#fff7e966;--edge:clamp(20px,4.5vw,78px);--head:max(22px,env(safe-area-inset-top));--foot:max(20px,env(safe-area-inset-bottom));color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none;font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--paper);background:#4c3829}
+button,a{color:inherit;cursor:pointer;touch-action:manipulation}
+button{border:0;background:none;padding:0;margin:0;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;font:inherit;font-size:.94rem}
+:focus-visible{outline:3px solid #ffd597;outline-offset:3px}
+[hidden]{display:none!important}
+svg{display:block;flex-shrink:0;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linejoin:round;stroke-linecap:round;width:20px;height:20px}
+#stage,canvas,#shade{position:fixed;inset:0;width:100%;height:100%}
+#stage{background:#755940 url('assets/reception.jpg') 33% 55% / cover no-repeat}
+canvas{touch-action:none;cursor:grab;outline:0}canvas:active{cursor:grabbing}
+#sphere{position:absolute;top:0;left:0;width:2px;height:1px;pointer-events:none;opacity:.001}
+#shade{background:linear-gradient(180deg,#231506ac,transparent 24%,transparent 52%,#22150845 65%,#22160ce0 100%);pointer-events:none}
+header,footer,#tools,#show,#hint,#notice{position:absolute}
+header,footer{left:max(var(--edge),env(safe-area-inset-left));right:max(var(--edge),env(safe-area-inset-right));pointer-events:none}
+header{top:var(--head);display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1,h2,p{margin:0;font-weight:400}
+h1{font:400 clamp(26px,2.6vw,45px)/1.1 "Iowan Old Style",Baskerville,Georgia,serif;letter-spacing:-.035em;text-shadow:0 1px 7px #36231340}
+.micro{text-transform:uppercase;font-weight:500;font-size:.75rem;letter-spacing:.18em}
+header p{margin-top:6px}
+.glass{border:1px solid var(--line);background:#34251660;border-radius:32px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.glass:hover{background:#392818b0}
+button.glass{pointer-events:auto}
+.round{width:46px;height:46px;border-radius:50%;flex-shrink:0}
+#films{padding:0 19px;font-size:1rem}
+#hint,#notice{top:calc(var(--head) + 77px);left:50%;transform:translateX(-50%);max-width:90vw;width:max-content;padding:10px 17px;pointer-events:none;display:flex;align-items:center;gap:8px;font-size:.88rem;text-align:center;background:#291a10a3}
+#hint{transition:opacity .5s}
+#tools,#show{right:max(var(--edge),env(safe-area-inset-right));top:50%;transform:translateY(-50%)}
+#tools{display:flex;flex-direction:column;gap:9px}
+#show{top:var(--head);transform:none}
+footer{bottom:var(--foot);display:flex;flex-direction:column;gap:12px}
+#caption{display:flex;flex-direction:column;gap:4px}
+h2{font:400 clamp(42px,4.8vw,78px)/1.12 "Iowan Old Style",Baskerville,Georgia,serif;letter-spacing:-.045em;text-shadow:0 2px 10px #180f0a40}
+#transport,#chapters{display:flex;align-items:center;gap:17px;pointer-events:auto}
+#transport{margin-top:7px}
+#play{height:52px;min-width:149px;border-radius:30px;background:var(--paper);color:var(--ink);padding:0 18px;font-size:1rem;font-weight:500;white-space:nowrap;flex-shrink:0}
+#play:hover{background:#f3dfc5}
+#play svg{width:17px;height:17px;fill:currentColor;stroke:none}
+#clock{white-space:nowrap;font-size:.9rem;font-variant-numeric:tabular-nums}
+#clock i{opacity:.65;font-style:normal}
+#restart{width:44px;flex-shrink:0}
+#seek{--progress:0%;appearance:none;-webkit-appearance:none;flex:1;min-width:0;width:100%;height:44px;margin:0;border:0;cursor:pointer;touch-action:none;background:linear-gradient(to right,#fffaf3 var(--progress),#fff7ea56 var(--progress)) no-repeat center/100% 4px}
+#seek::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:var(--paper);box-shadow:0 1px 5px #23160988}
+#seek::-moz-range-thumb{border:none;width:15px;height:15px;border-radius:50%;background:var(--paper)}
+#chapters{justify-content:flex-start;gap:30px}
+#chapters button{font-size:.96rem;color:#fffbf4c4;justify-content:flex-start}
+#chapters button:before{content:"";width:7px;height:7px;border-radius:50%;border:1px solid currentColor}
+#chapters button[aria-current=true],#chapters button:hover{color:#fff}
+#chapters button[aria-current=true]:before{background:#fff7df}
+.clean #shade,.clean header,.clean footer,.clean #tools,.clean #hint{display:none}
+dialog{padding:0;overflow:auto;max-height:94vh;max-height:94dvh;width:min(94vw,510px);max-width:none;border:1px solid #ffffff33;background:#241c17;color:var(--paper);border-radius:20px;box-shadow:0 20px 100px #180b06aa}
+dialog::backdrop{background:#21170fb8;-webkit-backdrop-filter:blur(13px);backdrop-filter:blur(13px)}
+.modalHead,.modalFoot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px}
+.modalHead h2{font-size:1.75rem;letter-spacing:-.02em}
+#close{background:#ffffff16}
+#clips{display:flex;padding:0 15px 12px;gap:6px}
+#clips button{flex:1;min-height:44px;border-radius:24px;font-size:.88rem;background:#ffffff0d}
+#clips button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+#regular{display:block;object-fit:contain;background:#17120e;width:100%;height:58vh;height:58dvh}
+.modalFoot,#problem{font-size:.88rem;line-height:1.4}
+.modalFoot a{display:inline-flex;align-items:center;gap:6px;min-height:44px;text-decoration:none}
+#problem{padding:12px 16px;color:#ffdfc2}
+noscript{position:fixed;z-index:5;inset:0;background:#251b14;padding:30px}
+@media(max-width:680px){
+ :root{--edge:19px}
+ header p{margin-top:5px}#films{padding:0 15px;font-size:.94rem}
+ #tools{flex-direction:row;top:auto;bottom:calc(var(--foot) + 149px);transform:none;z-index:1}
+ .zoom{display:none}
+ footer{gap:5px}
+ #transport{gap:10px;display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:36px 48px;row-gap:4px;margin-top:0}
+ #seek{grid-column:1/-1;grid-row:1}
+ #clock{text-align:right}
+ #play{height:46px;min-width:135px;padding:0 13px}
+ #chapters{gap:10px;justify-content:space-between}
+ #chapters button{font-size:.87rem;gap:6px}
+ #chapters button:before{width:6px;height:6px}
+ #caption .micro{font-size:.7rem;letter-spacing:.14em}
+ h2{font-size:clamp(35px,9.5vw,47px)}
+ #hint,#notice{font-size:.85rem;top:calc(var(--head) + 71px)}
+}
+@media(max-width:365px){
+ #tools{gap:4px}#chapters button{font-size:.81rem}#chapters{gap:7px}
+ #caption .micro{font-size:.65rem}h1{font-size:24px}h2{font-size:31px}
+ #play{min-width:122px;font-size:.93rem}#clock{font-size:.81rem}
+}
+@media(max-height:540px) and (orientation:landscape){
+ :root{--head:12px;--foot:6px;--edge:24px}
+ header p,#hint,#caption .micro,.zoom{display:none}
+ header h1{font-size:26px}
+ #transport{display:flex;gap:14px;margin:0}#play{height:46px;min-width:137px}
+ footer{gap:1px}h2{font-size:32px}
+ #tools{flex-direction:row;top:45%;bottom:auto;transform:translateY(-50%)}
+ #chapters{justify-content:center;gap:40px}
+ #regular{height:48dvh}
+ .modalHead,.modalFoot{padding:3px 14px}#clips{padding-bottom:6px}
+}
+@media(prefers-reduced-motion:reduce){#hint{transition:none}}
+.vr-download{display:flex;gap:9px;align-items:center;justify-content:center;min-height:48px;font-size:.875rem;border-top:1px solid #ffffff28;text-decoration:none;background:#ffffff0a}
+@media(max-height:680px){#regular{height:49dvh}}
+@media(max-height:500px){#regular{height:43dvh}}
+@media(max-width:365px){#tools{bottom:calc(var(--foot) + 149px)}#tools button{min-height:42px;width:42px;height:42px}}
+</style>
+<style>/* Le Meow back link: smaller on phones so the client header keeps its spacing */@media (max-width:560px){a.lm-back{gap:3px!important}a.lm-back>svg{width:16px!important;height:16px!important;margin-left:-8px}}</style></head>
+<body>
+<main id="stage">
+<video id="sphere" muted playsinline webkit-playsinline preload="metadata" tabindex="-1" aria-hidden="true" src="assets/spherical.mp4"></video>
+<canvas id="view" tabindex="0" role="img" aria-label="Interactive 360° view of the reception. Drag or use the arrow keys to look around."></canvas>
+<div id="shade"></div>
+<header>
+<a class="lm-back" href="/360-tours.html#orchard-pilates" aria-label="All 360° tours" style="display:flex;align-items:center;gap:10px;pointer-events:auto;color:inherit;text-decoration:none;min-width:0"><svg viewBox="0 0 24 24" aria-hidden="true" style="flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 4px #0007)"><path d="M15 5l-7 7 7 7"/></svg><div><h1>Pilates studio</h1><p class="micro">Orchard · Singapore</p></div></a>
+<button id="films" class="glass" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>Films</button>
+</header>
+<p id="hint" class="glass"><svg viewBox="0 0 24 24"><rect x="8" y="5" width="8" height="14" rx="4"/><path d="M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg>Drag to look around</p>
+<p id="notice" class="glass" role="status" hidden></p>
+<nav id="tools" aria-label="Camera">
+<button id="plus" class="round glass zoom" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button>
+<button id="minus" class="round glass zoom" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
+<button id="center" class="round glass" aria-label="Reset view"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/><circle cx="12" cy="12" r="2"/></svg></button>
+<button id="hide" class="round glass" aria-label="Hide controls"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></svg></button>
+</nav>
+<button id="show" class="round glass" hidden aria-label="Show controls"><svg viewBox="0 0 24 24"><path d="M8 4v5H3m18 0h-5V4m0 16v-5h5M3 15h5v5"/></svg></button>
+<footer>
+<div id="caption"><p class="micro">360° reconstruction</p><h2 id="room" aria-live="polite">Reception</h2></div>
+<div id="transport">
+<button id="play"><svg viewBox="0 0 24 24"><path id="playIcon" d="M5 2v20l16-10z"/></svg><span id="playLabel">Play 360°</span></button>
+<input id="seek" type="range" min="0" max="36" value="0" step=".05" aria-label="Tour position">
+<div id="clock"><span id="time">0:00</span><i> / </i><span id="length">0:36</span></div>
+<button id="restart" aria-label="Restart 360° tour"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></svg></button>
+</div>
+<nav id="chapters" aria-label="Choose a space">
+<button aria-current="true">Reception</button><button>The archway</button><button>The studio</button>
+</nav>
+</footer>
+</main>
+<dialog id="library" aria-labelledby="filmTitle">
+<div class="modalHead"><h2 id="filmTitle">Studio films</h2><button id="close" class="round" aria-label="Close films"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></svg></button></div>
+<nav id="clips" aria-label="Choose a film"><button aria-pressed="true">Guided tour</button><button>Site visit</button><button>Limewash</button></nav>
+<video id="regular" muted playsinline webkit-playsinline controls preload="none"></video>
+<p id="problem" role="alert" hidden>Playback is unavailable. Try another film or download this one.</p>
+<div class="modalFoot"><span id="filmInfo"></span><a id="download" download><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save</a></div>
+<a class="vr-download" href="assets/spherical.mp4" download="Orchard_Pilates_360.mp4"><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save 360° video for a VR player · 14.5 MB</a>
+</dialog>
+<noscript>Enable JavaScript to look around or <a href="assets/guided.mp4">watch the guided walkthrough</a>.</noscript>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),deg=Math.PI/180,clamp=(x,l,h)=>Math.max(l,Math.min(h,x));
+const canvas=$('view'),sphere=$('sphere'),seek=$('seek'),dialog=$('library'),regular=$('regular');
+const spaces=[...$('chapters').children],clips=[...$('clips').children];
+const scenes=[
+ {file:'reception',yaw:-40,pitch:-11},
+ {file:'arch',yaw:-34,pitch:-3},
+ {file:'studio',yaw:0,pitch:-6}
+];
+const films=[['guided','Guided walkthrough'],['visit','Original site footage'],['limewash','Original limewash footage']];
+const image=scenes.map(s=>{let p=new Image();p.decoding='async';p.src='assets/'+s.file+'.jpg';return p});
+let duration=36,current=0,staticView=true,pending=null,yaw=-40,pitch=-11,zoom=1,dirty=true,uploaded=null,frame=0,mediaFrame=0,previousTime=-1;
+let sx=1,sy=1,g=null,renderGPU=null,ctx=null,cache=null,softData=null,lastSoft=0,noticeTimer=0,failed=false;
+const vert='attribute vec2 a;varying vec2 v;void main(){v=a;gl_Position=vec4(a,0.,1.);}';
+const frag='precision highp float;varying vec2 v;uniform sampler2D source;uniform vec2 span;uniform vec2 look;void main(){vec2 d=v*span;float c=cos(look.y),s=sin(look.y);vec3 r=normalize(vec3(d.x,c*d.y+s,c-s*d.y));float u=fract(.5+(atan(r.x,r.z)+look.x)*.15915494309);float t=.5-asin(clamp(r.y,-1.,1.))*.31830988618;vec4 pic=texture2D(source,vec2(u,t));float edge=min(u,1.-u);if(edge<.005){pic=mix(pic,texture2D(source,vec2(1.-u,t)),.5*(1.-smoothstep(0.,.005,edge)));}gl_FragColor=pic;}';
+function setup(){
+ try{
+  const gl=canvas.getContext('webgl',{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'low-power'});
+  if(!gl)return;
+  const program=gl.createProgram();
+  for(const [type,code] of [[gl.VERTEX_SHADER,vert],[gl.FRAGMENT_SHADER,frag]]){
+   const shader=gl.createShader(type);gl.shaderSource(shader,code);gl.compileShader(shader);
+   if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error('Shader unavailable');
+   gl.attachShader(program,shader);
+  }
+  gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error('Projection unavailable');
+  gl.useProgram(program);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  let pos=gl.getAttribLocation(program,'a');gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0);
+  const look=gl.getUniformLocation(program,'look'),span=gl.getUniformLocation(program,'span');
+  gl.uniform1i(gl.getUniformLocation(program,'source'),0);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+  for(const wrap of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,wrap,gl.CLAMP_TO_EDGE);
+  for(const filter of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,filter,gl.LINEAR);
+  const maxTex=gl.getParameter(gl.MAX_TEXTURE_SIZE);
+  renderGPU=(source,w,h)=>{
+   let scale=Math.min(window.devicePixelRatio||1,2,1920/Math.max(w,h));
+   let W=Math.max(1,Math.round(w*scale)),H=Math.max(1,Math.round(h*scale));
+   if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H;gl.viewport(0,0,W,H)}
+   if(source!==uploaded||dirty){
+    if((source.videoWidth||source.naturalWidth)>maxTex)throw Error('Texture too large');
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,source);
+    uploaded=source;dirty=false;
+   }
+   gl.uniform2f(look,yaw*deg,pitch*deg);gl.uniform2f(span,sx,sy);gl.drawArrays(gl.TRIANGLES,0,3);
+  };
+  g=gl;
+ }catch(e){g=null}
+}
+function software(source,w,h){
+ if(!ctx){
+  const soft=document.createElement('canvas');soft.style.pointerEvents='none';canvas.after(soft);canvas.style.opacity=0;
+  ctx=soft.getContext('2d',{alpha:false});cache=document.createElement('canvas');cache.width=2048;cache.height=1024;
+  uploaded=null;
+ }
+ const W=Math.max(1,Math.round(w*896/Math.max(w,h))),H=Math.max(1,Math.round(h*896/Math.max(w,h)));
+ if(!softData||ctx.canvas.width!==W||ctx.canvas.height!==H){
+  ctx.canvas.width=W;ctx.canvas.height=H;
+  const out=ctx.createImageData(W,H);
+  softData={out,pixels:new Uint32Array(out.data.buffer),map:new Uint32Array(W*H),frac:new Uint16Array(W*H)};uploaded=null;
+ }
+ if(source!==uploaded||dirty){
+  const buf=cache.getContext('2d',{willReadFrequently:true});buf.drawImage(source,0,0,2048,1024);
+  softData.src=new Uint32Array(buf.getImageData(0,0,2048,1024).data.buffer);
+  uploaded=source;dirty=false;
+ }
+ const {out,pixels,map,src,frac}=softData,key=[yaw,pitch,sx,sy].join('/');
+ if(softData.key!==key){
+  const c=Math.cos(pitch*deg),s=Math.sin(pitch*deg),dist=1024/Math.PI;
+  for(let j=0,k=0;j<H;j++){
+   const y=(1-(j+.5)*2/H)*sy,b=y*c+s,z=c-y*s;
+   for(let i=0;i<W;i++,k++){
+    const x=((i+.5)*2/W-1)*sx;
+    const u=(2048*(1.5+yaw/360)+dist*Math.atan2(x,z)-.5)%2048;
+    const v=clamp(511.5-dist*Math.atan2(b,Math.sqrt(x*x+z*z)),0,1022.999);
+    map[k]=(v|0)*2048+(u|0);
+    frac[k]=(((v%1)*256|0)<<8)|((u%1)*256|0);
+   }
+  }
+  softData.key=key;
+ }
+ function interp(l,r,k){
+  const a=256-k;
+  return (((((l&16711935)*a+(r&16711935)*k)>>>8)&16711935) | ((((l&65280)*a+(r&65280)*k)>>>8)&65280) | 0xff000000)>>>0;
+ }
+ for(let i=0;i<map.length;i++){
+  const x=map[i],nx=(x&2047)===2047?x-2047:x+1,q=frac[i],f=q&255;
+  pixels[i]=interp(interp(src[x],src[nx],f),interp(src[x+2048],src[nx+2048],f),q>>>8);
+ }
+ ctx.putImageData(out,0,0);
+}
+function draw(){
+ frame=0;
+ let source=staticView?image[current]:sphere;
+ if(staticView?!source.naturalWidth:(!sphere.videoWidth||sphere.readyState<2||sphere.seeking||pending!==null))return;
+ const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight),aspect=w/h;
+ sx=clamp(1.06*Math.pow(aspect/1.7,.43),.59,1.42)/zoom;
+ sy=Math.min(1.36/zoom,sx/aspect);sx=sy*aspect;
+ try{
+  if(g){try{renderGPU(source,w,h);return}catch(e){g=null}}
+  software(source,w,h);
+ }catch(e){unavailable()}
+}
+function paint(){if(!frame)frame=requestAnimationFrame(draw)}
+function hideHint(){$('hint').style.opacity=0}
+function message(s,delay=3200){
+ hideHint();clearTimeout(noticeTimer);$('notice').textContent=s;$('notice').hidden=!s;
+ if(s&&delay)noticeTimer=setTimeout(()=>$('notice').hidden=true,delay);
+}
+function unavailable(){
+ if(failed)return;
+ failed=true;sphere.pause();staticView=true;pending=null;reset();
+ $('playLabel').textContent='Watch tour';seek.disabled=true;$('restart').hidden=true;
+ message('360° playback is unavailable here. Watch the guided tour instead.',5000);
+}
+function reset(){
+ yaw=staticView?scenes[current].yaw:0;pitch=staticView?scenes[current].pitch:-6;zoom=1;paint();
+}
+function select(i){
+ current=i;
+ $('room').textContent=spaces[i].textContent;
+ spaces.forEach((button,j)=>button.setAttribute('aria-current',String(j===i)));
+ canvas.setAttribute('aria-label',spaces[i].textContent+' · 360° reconstruction. Drag or use arrow keys to look around.');
+}
+function stamp(t){
+ const n=Math.floor(t+.001);return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+}
+function update(t){
+ t=clamp(t,0,duration);
+ seek.value=t;seek.style.setProperty('--progress',(100*t/duration)+'%');
+ $('time').textContent=stamp(t);seek.setAttribute('aria-valuetext',stamp(t)+' of '+stamp(duration));
+ const i=Math.min(2,Math.floor(t*3/duration));
+ if(i!==current)select(i);
+}
+function atScene(i){return i?duration*i/3+1:0}
+function state(){
+ if(failed)return;
+ const pause=sphere.paused||sphere.ended;
+ $('playLabel').textContent=pause?(sphere.ended&&!staticView?'Replay 360°':'Play 360°'):'Pause';
+ $('playIcon').setAttribute('d',pause?'M5 2v20l16-10z':'M5 3h5v18H5zM14 3h5v18h-5z');
+}
+function movieView(){
+ if(staticView){
+  yaw=(yaw-scenes[current].yaw+540)%360-180;
+  pitch=clamp(pitch-scenes[current].pitch-6,-80,80);
+  staticView=false;dirty=true;
+ }
+}
+function jumpTo(t){
+ movieView();update(t);pending=t;
+ if(sphere.readyState>=1){
+  sphere.currentTime=t;pending=null;
+ }else if(sphere.networkState===0)sphere.load();
+ dirty=true;paint();
+}
+function start(restart=false){
+ message('');
+ if(failed){openFilms();return}
+ if(restart||(!staticView&&sphere.ended)){jumpTo(0);reset()}
+ else if(staticView)jumpTo(atScene(current));
+ sphere.muted=true;
+ const p=sphere.play();
+ if(p)p.catch(e=>{if(e.name==='NotSupportedError')unavailable();else if(e.name!=='AbortError')message('Tap Play 360° to start playback.');state()});
+ state();
+}
+function onFrame(){
+ mediaFrame=0;
+ if(!staticView&&!failed){
+  if(g||performance.now()-lastSoft>54){
+   if(previousTime!==sphere.currentTime||sphere.requestVideoFrameCallback){dirty=true;previousTime=sphere.currentTime;paint()}
+   lastSoft=performance.now();
+  }
+  if(!sphere.paused&&!sphere.ended)schedule();
+ }
+}
+function schedule(){
+ if(mediaFrame)return;
+ mediaFrame=sphere.requestVideoFrameCallback?sphere.requestVideoFrameCallback(onFrame):requestAnimationFrame(onFrame);
+}
+function seekReady(){
+ if(staticView||pending!==null)return;
+ dirty=true;paint();update(sphere.currentTime);
+}
+sphere.addEventListener('loadedmetadata',()=>{
+ if(Number.isFinite(sphere.duration)&&sphere.duration>0){
+  duration=sphere.duration;seek.max=duration;$('length').textContent=stamp(duration);
+ }
+ if(pending!==null){sphere.currentTime=clamp(pending,0,duration);pending=null}
+ else if(staticView)update(atScene(current));
+});
+sphere.addEventListener('playing',()=>{message('');state();seekReady();schedule()});
+sphere.addEventListener('play',state);
+sphere.addEventListener('timeupdate',()=>{
+ if(staticView||pending!==null||sphere.seeking)return;
+ update(sphere.currentTime);
+ if(Math.abs(sphere.currentTime-previousTime)>.18){dirty=true;paint()}
+});
+sphere.addEventListener('pause',()=>{message('');state();seekReady()});
+sphere.addEventListener('ended',()=>{state();clean(false);seekReady()});
+sphere.addEventListener('waiting',()=>{if(!sphere.paused&&!staticView)message('Loading 360° video…',0)});
+sphere.addEventListener('seeked',()=>{message('');seekReady();if(!sphere.paused)schedule()});
+sphere.addEventListener('loadeddata',seekReady);
+sphere.addEventListener('error',unavailable);
+$('play').onclick=()=>{if(sphere.paused||sphere.ended||failed)start();else sphere.pause()};
+$('restart').onclick=()=>start(true);
+seek.oninput=()=>{hideHint();jumpTo(Number(seek.value))};
+spaces.forEach((button,i)=>button.onclick=()=>{
+ message('');
+ if(!sphere.paused&&!failed){jumpTo(atScene(i));reset()}
+ else{staticView=true;pending=null;select(i);update(atScene(i));reset();state()}
+});
+function clean(on){
+ hideHint();$('stage').classList.toggle('clean',on);$('show').hidden=!on;
+}
+$('show').onclick=()=>clean(false);$('hide').onclick=()=>clean(true);
+$('center').onclick=reset;
+function magnify(n){zoom=clamp(zoom*n,.76,2.5);paint()}
+function turn(x,y){
+ yaw=((yaw+x)%360+540)%360-180;pitch=clamp(pitch+y,-80,80);paint();
+}
+$('plus').onclick=()=>magnify(1.2);$('minus').onclick=()=>magnify(1/1.2);
+const pointers=new Map();
+function distance(){const [a,b]=pointers.values();return Math.max(1,Math.hypot(a[0]-b[0],a[1]-b[1]))}
+canvas.onpointerdown=e=>{
+ hideHint();canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);
+};
+canvas.onpointermove=e=>{
+ if(!pointers.has(e.pointerId))return;
+ const [x,y]=pointers.get(e.pointerId),d=pointers.size===2?distance():1;
+ pointers.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pointers.size===2)magnify(distance()/d);
+ else if(pointers.size===1)turn((x-e.clientX)*2*Math.atan(sx)/deg/canvas.clientWidth,(e.clientY-y)*2*Math.atan(sy)/deg/canvas.clientHeight);
+};
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,e=>pointers.delete(e.pointerId));
+canvas.addEventListener('wheel',e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.0012))},{passive:false});
+canvas.ondblclick=()=>magnify(zoom>1.1?1/zoom:1.55);
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();g=null;uploaded=null;paint()});
+function watch(i){
+ regular.pause();$('problem').hidden=true;
+ clips.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ const path='assets/'+films[i][0]+'.mp4';
+ $('download').href=path;$('download').download='Orchard_Pilates_'+films[i][0]+'.mp4';
+ $('filmInfo').textContent=films[i][1];regular.setAttribute('aria-label',films[i][1]);
+ regular.muted=true;regular.src=path;
+ const p=regular.play();if(p)p.catch(e=>{if(e.name==='NotSupportedError')$('problem').hidden=false});
+}
+function openFilms(){
+ hideHint();sphere.pause();if(!dialog.open)dialog.showModal();watch(0);
+}
+regular.onerror=()=>{if(dialog.open)$('problem').hidden=false};
+$('films').onclick=openFilms;
+clips.forEach((b,i)=>b.onclick=()=>watch(i));
+$('close').onclick=()=>dialog.close();dialog.onclose=()=>{regular.pause();regular.removeAttribute('src');regular.load()};
+dialog.onclick=e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}};
+window.addEventListener('keydown',e=>{
+ if(dialog.open||e.target===seek)return;
+ const moves={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,7],ArrowDown:[0,-7]};
+ if(e.key in moves){e.preventDefault();hideHint();turn(...moves[e.key])}
+ if(e.key==='Escape')clean(false);
+ if(e.key==='='||e.key==='+')magnify(1.1);if(e.key==='-')magnify(.9);
+ if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('play').click()}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){sphere.pause();regular.pause()}else paint()});
+window.addEventListener('resize',paint);
+setup();
+image.forEach((im,i)=>{im.onload=()=>{if(staticView&&current===i)paint()}});
+if(sphere.error)unavailable();
+reset();setTimeout(hideHint,5200);
+</script>
+</body></html>
