@@ -21,8 +21,6 @@ ErrorDocument 404 /404.html
     RewriteCond %{QUERY_STRING} (?:^|&)slug=([a-z0-9-]+)(?:&|$)
     RewriteCond %{DOCUMENT_ROOT}/blogs/%1.html -f
     RewriteRule ^blog-post\.html$ /blogs/%1.html? [R=301,L]
-    # Any other /blog-post.html (missing or unknown slug) is not a page: 404 (SEO audit 27 Dec 2.5; same rule as nginx)
-    RewriteRule ^blog-post\.html$ - [R=404,L]
 </IfModule>
 
 # Set correct Content-Type for deep-link files
@@ -30,4 +28,13 @@ ErrorDocument 404 /404.html
     <FilesMatch "^(apple-app-site-association(?:\.json)?|assetlinks\.json)$">
         Header set Content-Type "application/json"
     </FilesMatch>
+</IfModule>
+
+# /blog-post.html left over after the 301 above (no slug, or a post the generator has not built yet): the page still
+# works for new posts, but is kept out of search with a noindex header (SEO audit 27 Dec 2.5; same rule as nginx).
+# Not a meta tag in blog-post.html: every generated post is built from that file.
+<IfModule mod_headers.c>
+    <Files "blog-post.html">
+        Header set X-Robots-Tag "noindex"
+    </Files>
 </IfModule>
