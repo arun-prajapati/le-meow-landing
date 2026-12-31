@@ -111,10 +111,10 @@ function clip(text, max) {
   return `${(space > max / 2 ? cut.slice(0, space) : cut).replace(/[,:;.\-–]+$/, "")}…`;
 }
 
-// "Post title - Brand" when it fits in 60 characters, otherwise the post title alone.
+// "Post title - Brand" when it fits in 60 characters, otherwise the whole post title (never cut with "…").
 function seoTitle(title) {
   const full = `${title} - ${CONFIG.BRAND}`;
-  return full.length <= MAX_TITLE ? full : clip(title, MAX_TITLE);
+  return full.length <= MAX_TITLE ? full : title;
 }
 
 const isPublished = (b) => !b.status || b.status === "published" || b.pivot?.status === "published";
