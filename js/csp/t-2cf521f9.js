@@ -1,0 +1,1 @@
+const filters=document.querySelectorAll("nav button");for(const btn of filters)btn.onclick=()=>{for(const b of filters)b.setAttribute("aria-pressed",String(btn===b));for(const a of document.querySelectorAll("article"))a.hidden=btn.dataset.filter!=="all"&&a.dataset.category!==btn.dataset.filter}
