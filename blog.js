@@ -230,7 +230,7 @@
     <div class="j-empty">
       <p><strong>${title}</strong></p>
       <p>${text}</p>
-      ${retry ? `<button type="button" class="pill" id="blogRetry" style="margin-top:16px">Try again</button>` : ""}
+      ${retry ? `<button type="button" class="pill s-1b0f4999" id="blogRetry">Try again</button>` : ""}
     </div>`;
   const loading = (text) => `<div class="page-state" data-state="loading"><span class="spinner" aria-hidden="true"></span>${text}</div>`;
 

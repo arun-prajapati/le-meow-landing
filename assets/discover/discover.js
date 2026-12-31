@@ -55,7 +55,7 @@
       fill ? "currentColor" : "none"
     }" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-${name}" aria-hidden="true">${NODES[name]}</svg>`;
   const lm = (name, size = 24) =>
-    `<span aria-hidden="true" class="lm-icon" style="width:${size}px;height:${size}px;mask-image:url(${A}icons/${name}.svg);-webkit-mask-image:url(${A}icons/${name}.svg)"></span>`;
+    `<span aria-hidden="true" class="lm-icon lm-s-${size} lm-i-${name}"></span>`;
 
   /* ---------- data ---------- */
   const C = [
@@ -763,7 +763,7 @@
         solo ? "Get in touch" : esc(brand.title)
       }</h2><p class="summary">${esc(brand.summary)}</p><form class="lead"><fieldset>${serviceSel}<label>I'm interested in<select name="topic">${options(brand)
         .map((o) => `<option${o === topic ? " selected" : ""}>${esc(o)}</option>`)
-        .join("")}</select></label><label>Your name<input name="name" autocomplete="name" required maxlength="100" placeholder="Full name"></label><label>Email or phone number<input name="contact" autocomplete="email" required maxlength="254" placeholder="Email or mobile" autocapitalize="none" spellcheck="false"></label><label>Message <span>(optional)</span><textarea name="message" rows="2" maxlength="1500" placeholder="How can we help?"></textarea></label><div style="position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden;" aria-hidden="true"><label>Website <input type="text" name="hp_website" tabindex="-1" autocomplete="off" value=""></label></div><label class="consent"><input type="checkbox" required name="consent"><span>I agree that Le Meow may contact me about this enquiry. <a href="${PRIVACY}" rel="noopener noreferrer" target="_blank">Privacy policy</a></span></label>${TURNSTILE_SITE_KEY ? `<div class="turnstile" data-turnstile></div>` : ""}<p class="error" role="alert" hidden></p><button class="pill" type="submit">Send enquiry</button></fieldset></form>`;
+        .join("")}</select></label><label>Your name<input name="name" autocomplete="name" required maxlength="100" placeholder="Full name"></label><label>Email or phone number<input name="contact" autocomplete="email" required maxlength="254" placeholder="Email or mobile" autocapitalize="none" spellcheck="false"></label><label>Message <span>(optional)</span><textarea name="message" rows="2" maxlength="1500" placeholder="How can we help?"></textarea></label><div class="s-20e57db9" aria-hidden="true"><label>Website <input type="text" name="hp_website" tabindex="-1" autocomplete="off" value=""></label></div><label class="consent"><input type="checkbox" required name="consent"><span>I agree that Le Meow may contact me about this enquiry. <a href="${PRIVACY}" rel="noopener noreferrer" target="_blank">Privacy policy</a></span></label>${TURNSTILE_SITE_KEY ? `<div class="turnstile" data-turnstile></div>` : ""}<p class="error" role="alert" hidden></p><button class="pill" type="submit">Send enquiry</button></fieldset></form>`;
       const form = $("form", panel);
       form.addEventListener("focusin", () => (touched = true));
       $("select[name=topic]", panel).addEventListener("change", (e) => {
