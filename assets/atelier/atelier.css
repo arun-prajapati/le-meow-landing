@@ -59,6 +59,7 @@
 
 /* ---------- categories / highlights / privileges ---------- */
 .atl-section { padding-top: clamp(40px, 4.6vw, 76px); }
+#fll-2027 { padding-bottom: clamp(40px, 4.6vw, 76px); }
 .atl-cats, .atl-feats { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(12px, 1.3vw, 22px); }
 .atl-cats { grid-auto-flow: column; grid-auto-columns: calc((100% - 4 * clamp(12px, 1.3vw, 22px)) / 5); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .atl-cats::-webkit-scrollbar { display: none; }
