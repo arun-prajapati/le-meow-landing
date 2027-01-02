@@ -5,6 +5,7 @@
             {
                 "appID": "Y23V8N595W.com.meow.lemeow",
                 "paths": [
+                    "/openapp",
                     "/openapp/*",
                     "/payment/result*"
                 ]
